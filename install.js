@@ -1,0 +1,1 @@
+if ('serviceWorker' in navigator && window.isSecureContext && location.protocol!=='file:') navigator.serviceWorker.register('./service-worker.js').catch(()=>console.warn('تعذّر تجهيز وضع عدم الاتصال'));

@@ -1,0 +1,325 @@
+'use strict';
+const log6=(()=>{
+ let data={events:[],base:147,mode:0,range:null,shelf8:{pos:{},last:'',favs:[]},examples8:[]};
+ function clean(v){
+  if(!v||!Array.isArray(v.events))return [];
+  return v.events.filter(x=>x&&Number.isSafeInteger(x.at)&&x.at>0&&x.at<8640000000000000&&['ear','voice','scale'].includes(x.type)&&Number.isFinite(x.n)&&Number.isFinite(x.total)&&Number.isInteger(x.m)&&x.m>=0&&x.m<s6List.length&&Number.isInteger(x.weak)&&x.weak>=0&&x.weak<=7).slice(-500);
+ }
+ function saveIt(){try{localStorage.setItem('mq.practice.6',JSON.stringify(data))}catch{$('memory6').hidden=false}}
+ function merge(o){
+  if(!o)return;mergeShelf8(data,o);
+  if(!data.events.length){
+   if(Number.isInteger(o.base)&&o.base>=78&&o.base<=320)data.base=o.base;
+   if(Array.isArray(o.range)&&o.range.length===2&&o.range.every(x=>Number.isFinite(x)&&x>=60&&x<=880))data.range=o.range;
+   if(Number.isInteger(o.mode)&&s6List[o.mode])data.mode=o.mode;
+   $('key6').value=data.base;$('modeL6').value=data.mode;
+  }
+  const ids=new Set(data.events.map(x=>x.at+x.type));
+  data.events=data.events.concat(clean(o).filter(x=>!ids.has(x.at+x.type))).sort((a,b)=>a.at-b.at).slice(-500);saveIt();
+ }
+ function log(type,n=1,total=1,m=0,weak=0,extra={}){data.events.push({type,n,total,m,weak,at:Date.now(),...extra});data.events=data.events.slice(-500);saveIt()}
+ function show(){
+  const date=d=>new Date(d).toDateString();
+  const recent=data.events.slice().reverse(),day=recent.filter(x=>date(x.at)===date(Date.now()));
+  const taskList=[['scale','أكمل سلّمًا واحدًا',1,'ladder'],['ear','أجب عن ثلاثة أسئلة سمعية',3,'training'],['voice','كرّر تلاوة قصيرة مرتين',2,'studio']];
+  $('plan6').replaceChildren();
+  for(const [type,name,n,page] of taskList){
+   const btn=document.createElement('button'),count=day.filter(e=>e.type===type&&(type!=='scale'||e.n===e.total)).length;
+   btn.textContent=(count>=n?'✓ ':'')+name+' · '+count+' / '+n;btn.className='mini5';
+   btn.onclick=()=>{$('day6').close();switchTo(page);if(page==='ladder'){$('drill6').value='up';ladder6.reset()}};$('plan6').append(btn);
+  }
+  const sc=recent.filter(e=>e.type==='scale'),weak=sc.slice(0,8).filter(e=>e.weak>0);
+  $('progress6').textContent=weak.length?'اقتراح اليوم — تمرّن على '+scaleName6[weak[0].weak]+' في '+s6List[weak[0].m].name+' ثم أعد التمرين.':'ابدأ بالسلم على طبقة مريحة ثم طبّقه في جملة قصيرة.';
+  $('metric6').replaceChildren();
+  for(const days of [7,30]){
+   const a=recent.filter(x=>x.at>Date.now()-days*86400000),text=document.createElement('div');
+   text.textContent='خلال '+days+(days===7?' أيام':' يومًا')+' · '+a.filter(x=>x.type==='scale').length+' تمارين سلّم، '+a.filter(x=>x.type==='voice').length+' محاولات، '+a.filter(x=>x.type==='ear'&&x.n).length+' إجابات صحيحة من '+a.filter(x=>x.type==='ear').length;
+   $('metric6').append(text);
+  }
+  $('past6').replaceChildren();
+  for(const x of recent.slice(0,9)){const p=document.createElement('p');p.textContent=new Date(x.at).toLocaleDateString('ar-EG')+' · '+(x.type==='voice'?'محاكاة تلاوة':x.type==='ear'?'اختبار سمع '+(x.n?'✓':'· راجع السؤال'):s6List[x.m].name+' · '+x.n+' من '+x.total+' درجات');$('past6').append(p)}
+  $('day6').showModal();
+ }
+ $('openDay6').onclick=()=>{ladder6.stop();show()};
+ return {data,merge,log,show,saveIt};
+})();
+
+const ladder6=(()=>{
+ let mic=null,shown=-1,jobs=0;
+ const opts=a=>a.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');
+ $('modeL6').innerHTML=opts(s6List.map(v=>v.name));
+ $('fromD6').innerHTML=$('toD6').innerHTML=opts(scaleName6);$('toD6').value=1;
+ $('key6').value=147;
+ try{log6.merge(JSON.parse(localStorage.getItem('mq.practice.6')))}catch{}
+ const kind=()=>$('drill6').value;
+ let seed7=Date.now()>>>0,lastNote7=null;
+$('other7').innerHTML=opts(s6List.map(l=>l.name));$('other7').value='1';
+function guide7(v,ans){
+ const track=$('pin7');
+ track.hidden=!ans||v.exam;
+ if(track.hidden){$('needle7').textContent='—';return}
+ track.style.left=clip(50+ans.diff/4,1,99)+'%';
+ track.style.background=ans.ok?'#03765e':'#b94e27';
+ $('needle7').textContent=(ans.diff>0?'+':'')+Math.round(ans.diff)+' ¢';
+ if(v.buffer.length>=3&&Math.max(...v.buffer)-Math.min(...v.buffer)<44){
+  lastNote7={pitch:ans.pitch,target:ans.target};
+  $('check7').disabled=false;
+ }
+}
+$('check7').onclick=()=>{
+ if(!lastNote7||mic?.exam||mic?.cal)return;
+ const {pitch,target:goal}=lastNote7;
+ cutAudio();
+ if(mic){mic.block=true;mic.start=null;mic.buffer=[]}
+ const release=()=>{if(mic){mic.block=false;mic.until=performance.now()+380}};
+ sound($('check7'),[pitch-goal,0],{base:asHz(goal),beat:.92,mark:i=>message(i?'الدرجة المطلوبة':'آخر نغمة ثابتة منك',Math.round(asHz(i?goal:pitch))+' هرتز · إعادة توليد النغمة فقط'),finish:()=>{release();message(direction6(pitch-goal,kind()==='quarter'?Math.min(18,+$('strict6').value):+$('strict6').value),'الفرق '+Math.round(Math.abs(pitch-goal))+' سنت')},cancel:release});
+};
+$('shuffle7').onclick=()=>{seed7=(seed7+12345)>>>0;reset()};
+$('other7').onchange=reset;
+function reset7(seq,notes,k){
+ $('second7').hidden=k!=='cross';$('shuffle7').hidden=k!=='random';
+ $('route7').hidden=k==='exam';$('route7').textContent=seq.map(i=>k==='quarter'?['0','¼','½'][i]:i+1).join('  ›  ');
+ $('pin7').hidden=true;$('gauge7').hidden=k==='exam';$('needle7').textContent='—';
+ $('gauge7').style.setProperty('--w7',((k==='quarter'?Math.min(18,+$('strict6').value):+$('strict6').value)/2)+'%');
+ $('check7').disabled=true;lastNote7=null;
+ if(k==='cross'){
+  const l=getL6(),other=s6List[+$('other7').value]||s6List[0];
+  $('lname6').textContent=l.name+' ثم '+other.name;
+  $('teach6').textContent='قارن أول أربع درجات من السلّمين على قرار واحد. الأرقام تخصّ الدرجات المجمّعة في هذا التمرين. ارجع إلى القرار ثم بدّل السلم. هذا تمرين سمعي ولا يصف تحويلًا مقاميًا كاملًا.'+(l.notes.slice(0,4).every((n,i)=>n===other.notes[i])?' البدايتان متطابقتان هنا، اختر مقامًا آخر لسماع الفرق.':'');
+ }
+ if(k==='random')$('teach6').textContent='احفظ الترتيب من اليسار إلى اليمين. اسمعه مرتين، ثم ردّده ببطء. بدّل الجملة عندما تتقنها.';
+ if(k==='turn')$('teach6').textContent='تدرّب على الرجوع من الرابعة إلى الثالثة ثم العودة للرابعة دون تغيير شدّة الصوت. ابدأ ببطء.';
+ if(k==='end')$('teach6').textContent='انزل تدريجيًا من الخامسة، ثم ارجع إلى القرار واستقرّ عليه. هذه قفلة تدريبية مبسّطة.';
+}
+
+ const current=()=>tasks7(getL6(),kind(),+$('fromD6').value,+$('toD6').value,seed7,s6List[+$('other7').value]||s6List[0]);
+ const hz=d=>Math.round(base6()*2**(d/1200));
+ function message(a,b='',state=''){$('guide6').textContent=a;$('guide6').className=state;$('detail6').textContent=b}
+ function target(k){
+  const {notes}=current();shown=k;
+  const buttons=all('#stairs6 button');
+  buttons.forEach((x,i)=>x.classList.toggle('lit6',k===i));
+  $('stepHz6').textContent=k==null?'':(kind()==='quarter'?['البداية','ربع طن','نصف طن'][k]:scaleName6[k])+' · '+hz(notes[k])+' هرتز';
+ }
+ function playSeq(btn,seq){
+  if(mic?.cal)return;
+  const notes=current().notes;
+  if(mic){mic.block=true;mic.start=null;mic.buffer=[]}
+  const release=()=>{if(mic){mic.block=false;mic.until=performance.now()+360;target(mic.seq[mic.pos])}else target(seq[0])};
+  sound(btn,seq.map(x=>notes[x]),{base:base6(),beat:seq.length===1?.93:.61,mark:i=>target(seq[i]),finish:release,cancel:release});
+ }
+ function draw(){
+  const l=getL6(),{seq,notes}=current(),k=kind();
+  $('lname6').textContent=k==='quarter'?'مختبر ربع الطن':l.name;
+  $('count6').textContent='0 / '+seq.length;
+  $('hzLabel6').textContent=base6()+' Hz';
+  $('fromPair6').hidden=!['hold','pair'].includes(k);$('toPair6').hidden=k!=='pair';
+  const el=$('stairs6');el.replaceChildren();el.style.setProperty('--steps6',notes.length);
+  for(let i=0;i<notes.length;i++){
+   const btn=document.createElement('button'),note=notes[i],label=k==='quarter'?['0','¼','½'][i]:i+1;
+   btn.type='button';btn.style.setProperty('--lift6',(note/notes.at(-1)*65+14)+'%');
+   btn.innerHTML='<span>'+label+'</span><b>'+hz(note)+'</b>';btn.setAttribute('aria-label','سماع '+(k==='quarter'?label:scaleName6[i])+' عند '+hz(note)+' هرتز');
+   btn.onclick=()=>{if(!mic||(!mic.exam&&!mic.cal))playSeq(btn,[i])};el.append(btn);
+  }
+  target(seq[0]);
+  $('teach6').textContent=k==='quarter'?'استمع للفارق بين 0 و50 و100 سنت. الهدف الأوسط يقع تمامًا بين طرفي نصف الطن.':l.tip;
+  reset7(seq,notes,k);
+  $('stepsL6').textContent='الفواصل المتتابعة بالسنت من القرار — '+notes.slice(1).map((x,i)=>x-notes[i]).join('، ')+'.';
+  $('measure6').textContent=k==='quarter'?'نصف الطن 100 سنت. نستخدم هنا هامشًا أقصى قدره 18 سنت.':'نصف الطن 100 سنت. السلم تقريب تدريبي لصيغة واحدة. قد يتغيّر ضبط الدرجات والسير بين القرّاء. الرقم أسفل الدرجة تردّدها بالهرتز.';
+  $('refL6').hidden=k==='quarter';$('refL6').href=l.id==='panjgah'?amr6:refLink(l.id);
+  const range=log6.data.range;
+  $('rangeText6').textContent=range?'المدى الملتقط '+range[0]+' – '+range[1]+' هرتز. '+(hz(notes.at(-1))>range[1]||base6()<range[0]?'بعض الدرجات خارج ما سجّلته. جرّب درجتين فقط دون إجهاد.':'التمرين ضمن المدى الملتقط.'):'ابدأ بنغمة مريحة. يمكنك تغيير طبقة السلّم يدويًا.';
+  message('اسمع ثم ردّد',k==='exam'?'ردّد السلّم صعودًا وهبوطًا. تظهر النتيجة في النهاية.':k==='hold'?'ثبّت نغمتك ثانيتين.':'ثبّت كل درجة نصف ثانية حتى تضيء التالية.');
+ }
+ function lock(on){
+  for(const id of ['other7','shuffle7','drill6','modeL6','key6','strict6','fromD6','toD6','listenL6'])$(id).disabled=on;
+  $('sing6').disabled=!!mic?.cal;$('cal6').disabled=on&&!mic?.cal;$('targetL6').disabled=!!mic?.exam||!!mic?.cal;
+  $('sing6').querySelector('span').textContent=on&&!mic?.cal?'إيقاف التمرين':'ابدأ الترديد';
+  $('cal6').querySelector('span').textContent=mic?.cal?'إنهاء القياس':'قياس طبقتي ومدى صوتي';
+  $('scaleBox6').classList.toggle('exam6',!!mic?.exam);
+ }
+ function stop(summary=false){
+  jobs++;const v=mic;mic=null;cutAudio();
+  if(!v)return;
+  clearInterval(v.timer);if(v.stream)for(const t of v.stream.getTracks()){t.onended=null;t.stop()}
+  try{v.node?.disconnect()}catch{}
+  $('bubble6').hidden=true;lock(false);$('pin7').hidden=true;
+  if(!v.cal&&v.f>2){
+   const weak=v.misses.indexOf(Math.max(...v.misses));
+   log6.log('scale',v.pos,v.seq.length,+$('modeL6').value,v.misses[weak]>6?weak:0,{hadMiss:v.misses[weak]>6,drill:kind()});
+   if(summary){
+    const tip=v.misses[weak]>6?'راجع '+(kind()==='quarter'?'النغمة '+(weak+1):scaleName6[weak])+' ببطء. '+(v.high>v.low*1.6?'تميل إلى الارتفاع عن الهدف.':v.low>v.high*1.6?'تميل إلى الانخفاض عن الهدف.':''):'أعد الجملة بطبقة مريحة.';
+    message(v.pos===v.seq.length?'✓ أكملت التمرين':'ثبّتَّ '+v.pos+' من '+v.seq.length,tip,v.pos===v.seq.length?'on6':'');
+   }
+  }else if(summary)message('توقّف التمرين','لم يُلتقط صوت مستقر كافٍ.');
+ }
+ function reset(){
+  stop();log6.data.base=base6();log6.data.mode=+$('modeL6').value;log6.saveIt();draw();
+ }
+ function finishRange(){
+  if(!mic?.cal)return;
+  const a=mic.values.sort((a,b)=>a-b);stop();
+  if(a.length<29){message('لم نلتقط نغمة واضحة','جرّب بهدوء وبصوت منفرد.');return}
+  const lo=Math.round(quantile(a,.08)),hi=Math.round(quantile(a,.92));
+  const chosen=Math.round(hi/lo>=1.98?Math.sqrt(lo*hi*.5):lo);
+  $('key6').value=clip(chosen,78,320);log6.data.range=[lo,hi];reset();
+  message('بداية مقترحة عند '+base6()+' هرتز','هذا مدى العيّنة فقط. إذا لم ترتح فعدّل الطبقة أو اختصر التمرين.');
+ }
+ function showBubble(v,ans){
+  const b=$('bubble6');b.hidden=!ans||v.exam;if(b.hidden)return;
+  const x=(v.seq[v.pos]+.5)/v.notes.length;
+  b.style.left=(x*100)+'%';b.style.bottom=clip(14+65*(ans.pitch-v.key)/v.notes.at(-1),5,95)+'%';
+  b.style.background=ans.ok?'#008262':'#cb512e';b.style.setProperty('--p',ans.progress);
+ }
+ async function start(cal=false){
+  if(mic){if(mic.cal)finishRange();else stop(true);return}
+  cutAudio();draw();
+  if(!navigator.mediaDevices?.getUserMedia||!window.isSecureContext){message('تعذّر الوصول للميكروفون','افتح الملف في متصفّح مستقل يسمح بالتسجيل.');return}
+  const v=mic={...current(),cal,exam:!cal&&kind()==='exam',pos:0,key:6900+1200*Math.log2(base6()/440),required:kind()==='hold'?2000:485,tol:kind()==='quarter'?Math.min(18,+$('strict6').value):+$('strict6').value,values:[],misses:Array(8).fill(0),f:0,low:0,high:0,buffer:[],until:0};
+  lock(true);message('اسمح بالميكروفون','تُحلّل النغمات على جهازك دون حفظ صوت هذا التمرين.');
+  $('scaleBox6').scrollIntoView({block:'nearest'});
+  try{
+   const ac=audioContext(),resume=ac.resume();
+   const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,autoGainControl:false,noiseSuppression:false}});
+   if(v!==mic){stream.getTracks().forEach(t=>t.stop());return}
+   v.stream=stream;await resume;if(mic!==v)return;
+   if(ac.state!=='running')throw Error();
+   v.node=ac.createMediaStreamSource(stream);const analyser=ac.createAnalyser(),pitch=makePitch(ac.sampleRate,.0019);
+   analyser.fftSize=2**Math.ceil(Math.log2(pitch.size));const data=new Float32Array(analyser.fftSize);v.node.connect(analyser);
+   stream.getAudioTracks()[0].onended=()=>{if(mic===v){stop();message('انقطع الميكروفون','أعد المحاولة.')}};
+   const started=performance.now();let lastMsg=0;
+   v.timer=setInterval(()=>{
+    if(mic!==v||v.block)return;const now=performance.now();if(now<v.until)return;
+    analyser.getFloatTimeDomainData(data);let p=pitch.read(data,data.length-pitch.size);if(p?.quality<.78)p=null;
+    if(cal){
+     const s=(now-started)/1000;if(s>=10){finishRange();return}
+   if(p)v.values.push(p.hz);
+     if(now-lastMsg>120){lastMsg=now;message(s<3?'ابدأ من نغمة مريحة':s<6?'انزل برفق إلى نغمة مريحة':'اصعد برفق دون إجهاد',(p?Math.round(p.hz)+' هرتز · ':'')+'بقي '+Math.ceil(10-s)+' ثوانٍ')}
+     return;
+    }
+    if(now-started>180000){stop(true);return}
+    const ans=stepState6(v,p,now);guide7(v,ans);
+    if(ans?.passed){
+     $('count6').textContent=v.pos+' / '+v.seq.length;$('bubble6').hidden=true;
+     const prev=v.seq[v.pos-1];$('stairs6').children[prev]?.classList.add('good6');
+     if(ans.done){stop(true);target(null);return}
+     v.until=now+140;target(v.seq[v.pos]);$('pin7').hidden=true;$('needle7').textContent='—';
+    }else showBubble(v,ans);
+    if(now-lastMsg>95||ans?.passed){
+     lastMsg=now;
+     if(v.exam)message('ردّد من الذاكرة','تقدّم درجة في كل مرة. يمكنك إنهاء الاختبار متى شئت.');
+     else if(ans?.passed)message('✓ أحسنت',v.seq[v.pos]>v.seq[v.pos-1]?'اصعد إلى الدرجة التالية':'انزل إلى الدرجة التالية','on6');
+     else if(!ans)message('دورك الآن','ردّد النغمة المضيئة أو اضغط «اسمع الدرجة المطلوبة».');
+     else message(direction6(ans.diff,v.tol),Math.round(asHz(ans.pitch))+' هرتز · '+(ans.ok?'ثبات '+Math.round(100*ans.progress)+'٪':'الفرق '+Math.round(Math.abs(ans.diff))+' سنت'),ans.ok?'on6':'off6');
+    }
+   },36);
+  }catch(e){if(mic===v){stop();message('تعذّر تشغيل الميكروفون','تحقّق من الإذن، ثم افتح الملف في متصفّح مستقل.')}} 
+ }
+ for(const id of ['modeL6','drill6','fromD6','toD6','strict6'])$(id).onchange=reset;
+ $('key6').oninput=reset;
+ $('listenL6').onclick=()=>playSeq($('listenL6'),current().seq);$('sing6').onclick=()=>start();
+ $('cal6').onclick=()=>start(true);$('againL6').onclick=reset;
+ $('targetL6').onclick=()=>playSeq($('targetL6'),[mic?mic.seq[mic.pos]:shown??current().seq[0]]);
+ $('sendL6').onclick=()=>switchTo('studio');
+ function open(id){
+  stop();$('modeL6').value=id;$('drill6').value='up';log6.data.mode=id;log6.saveIt();switchTo('ladder');
+ }
+ $('openL6').onclick=()=>open(chosen);$('pan6').onclick=()=>open(9);
+ return {stop,reset,open,draw};
+})();
+
+// Consistency check over partially overlapping windows. Scores are not probabilities.
+function evidence8(frames,r){
+ if(!r?.ml||!r.out||r.mixed||frames.length*hop<12)return r;
+ const width=Math.floor(frames.length*.63),votes=[];
+ for(const at of [0,Math.floor((frames.length-width)/2),frames.length-width]){
+  const f=frames.slice(at,at+width),info=measures(f);if(info.why)continue;
+  const v=pitchVotes(f);if(!v)continue;const item=ranked(info,v);
+  votes.push(item.out[0].id);
+ }
+ if(votes.length<2)return r;
+ const support=votes.filter(x=>x===r.out[0].id).length;
+ return {...r,votes,support,weak:r.weak||support<2,conflict:support<2};
+}
+function shortSections8(frames,r){
+ if(r.sections||frames.length*hop<17||frames.length*hop>=30||!r.out)return r;
+ const mid=frames.length>>1;
+ let cut=mid,top=-Infinity;
+ for(let i=mid-51;i<mid+51;i++){
+  const n=frames.slice(i-7,i+8).filter(x=>!x).length,score=n-Math.abs(i-mid)*.075;
+  if(score>top){cut=i;top=score}
+ }
+ const sections=[[0,cut],[cut,frames.length]].map(([start,end])=>{
+  const f=frames.slice(start,end);return {start,end,result:detectPitch(f,false)};
+ });
+ const mixed=sections.every(x=>x.result.out&&!x.result.weak)&&sections[0].result.out[0].id!==sections[1].result.out[0].id;
+ return {...r,sections,mixed,weak:r.weak||mixed};
+}
+function nearest8(vec,examples){
+ if(!vec)return [];
+ const byGroup=new Map();
+ for(const x of examples){
+  const p=kernelParts(vec,x.vec),score=.35*p[0]+.2*p[2]+.15*p[7]+.3*(p[4]+p[5]+p[6])/3;
+  if(!Number.isFinite(score))continue;
+  const group=byGroup.get(x.m)||[];group.push(score);byGroup.set(x.m,group);
+ }
+ return [...byGroup].map(([m,scores])=>{
+  scores.sort((a,b)=>b-a);return {m,n:scores.length,score:scores.length>1?scores[0]*.65+scores[1]*.35:scores[0]};
+ }).sort((a,b)=>b.score-a.score);
+}
+function validExample8(x){
+ return Number.isInteger(x?.m)&&x.m>=0&&x.m<s6List.length&&Array.isArray(x.vec)&&x.vec.length===384&&x.vec.every(n=>Number.isInteger(n)&&n>=0&&n<=255)&&Number.isSafeInteger(x.at)&&x.at>0;
+}
+function mergeShelf8(data,o){
+ if(!o)return;
+ const a=data.shelf8,b=o.shelf8,valid=k=>typeof k==='string'&&/^[0-4]-([1-9]|[1-9]\d|10\d|11[0-4])$/.test(k);
+ if(b){
+  if(Array.isArray(b.favs))a.favs=[...new Set(a.favs.concat(b.favs.filter(valid)))];
+  if(!a.last&&valid(b.last))a.last=b.last;
+  for(const [k,v] of Object.entries(b.pos||{}))if(valid(k)&&Number.isFinite(v)&&v>=0&&!(k in a.pos))a.pos[k]=v;
+ }
+ if(Array.isArray(o.examples8)){
+  const all=new Map();
+  for(const x of [...o.examples8.filter(validExample8),...data.examples8])all.set(x.vec.join(','),x);
+  data.examples8=[...all.values()].sort((x,y)=>x.at-y.at).slice(-120);
+ }
+}
+
+function rankScales6(choices,root){
+ const candidates=[];
+ for(const l of s6List){
+  if(l.id==='panjgah')continue;
+  const targets=l.notes.filter(d=>d<1200);
+  const distances=choices.map(c=>Math.min(...targets.map(d=>Math.abs(wrap(c-root-d)))));
+  const hit=distances.filter(x=>x<42).length;
+  const avg=distances.reduce((a,b)=>a+Math.min(120,b),0)/choices.length;
+  if(hit<5||hit<choices.length*.8||avg>34)continue;
+  candidates.push({l,hit,avg});
+ }
+ return candidates.sort((a,b)=>b.hit-a.hit||a.avg-b.avg);
+}
+function expanded6(r,frames){
+ const out=$('expanded6'),info=$('fixture6'),buttons=$('scaleCandidates6');
+ out.hidden=false;buttons.replaceChildren();
+ const choices=measures(frames).choices;
+ if(choices.length<5){info.textContent='نحتاج إلى خمس درجات مميّزة على الأقل لمقارنة السلالم الموسّعة. جرّب جملة فيها صعود وعودة إلى القرار.';return}
+ const user=$('rootChoice').value;
+ const cad=tones(frames).slice(-1)[0]?.c;
+ const root=user?+user:Number.isFinite(r?.root)?r.root:choices.reduce((a,b)=>Math.abs(wrap(a-cad))<Math.abs(wrap(b-cad))?a:b);
+ const ranks=rankScales6(choices,root);
+ const near=ranks.filter(q=>q.hit===ranks[0].hit&&q.avg<=ranks[0].avg+6);
+ const text=(user?'قرارك المختار':Number.isFinite(r?.root)?'القرار المقدّر':'قرار مفترض من آخر نغمة مستقرة')+' نحو '+Math.round(asHz(root))+' هرتز. ';
+ const notes=choices.map(c=>Math.round(asHz(c))).join('، ');
+ const different=r?.out&&near.length&&!near.some(q=>q.l.id===lessons[r.out[0].id]?.ref);
+ info.textContent=(different?'اختلفت نتيجة الفواصل عن ترجيح النموذج. راجع القرار والقفلة قبل اعتماد أيّ منهما. ':'')+text+(near.length?'توافقت '+near[0].hit+' من '+choices.length+' درجات مع السلم الأقرب. اضغط الاسم لتجربته.':'لم أجد تقاربًا كافيًا مع السلالم بهذا القرار.')+' التردّدات المرصودة بالهرتز — '+notes+'.';
+ for(const q of near.slice(0,5)){
+  const b=document.createElement('button');b.className='mini5';
+  b.textContent=q.l.name+(q.l.id==='rast'?' · مشترك مع البنجكاه':'');b.onclick=()=>ladder6.open(s6List.indexOf(q.l));buttons.append(b);if(q.l.id==='rast'){const p=document.createElement('button');p.className='mini5';p.textContent='قارن بقفلة البنجكاه العراقي';p.onclick=()=>{ladder6.open(9);$('drill6').value='phrase';ladder6.reset()};buttons.append(p)}
+ }
+}
+function showPan6(){
+ const opened=$('panelPan6');opened.hidden=!opened.hidden;
+}
+$('panInfo6').onclick=showPan6;
+$('shortcut6').onclick=()=>switchTo('ladder');
+
