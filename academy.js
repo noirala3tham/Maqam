@@ -631,7 +631,7 @@ function synth(notes,base=175,beat=.415){
  }
  return {data,rate,beat:frames/rate};
 }
-async function sound(btn,notes,{base=+$('pitchSelect').value,beat=+$('pace').value,mark,finish,cancel}={}){
+async function sound(btn,notes,{base=+$('pitchSelect').value,beat=+$('pace').value,mark,finish,cancel,frame}={}){
  const same=schoolTrack?.btn===btn;
  cutAudio();
  if(same){if(cancel)cancel();return}
@@ -647,11 +647,11 @@ async function sound(btn,notes,{base=+$('pitchSelect').value,beat=+$('pace').val
   node.start();let was=-1;
   const paintNote=()=>{
    if(s!==schoolTrack)return;
-   const n=Math.floor((ac.currentTime-from)/clipData.beat);
+   const n=Math.floor((ac.currentTime-from)/clipData.beat);if(n>=0&&n<notes.length)frame?.((ac.currentTime-from)/clipData.beat);
    if(n!==was&&n<notes.length){was=n;mark?.(n)}
    s.tick=requestAnimationFrame(paintNote);
   };
-  if(mark)paintNote();
+  if(mark||frame)paintNote();
  }catch{if(schoolTrack===s){stopSchool();audioError()}}
 }
 const degrees=digits=>Array.from(digits,n=>+n-1);
@@ -712,7 +712,7 @@ function showStage(n){
  drawPath(false);
 }
 function rise(){if(window.scrollTo)window.scrollTo({top:0,behavior:'instant'})}
-function switchTo(page){
+function switchTo(page){bottom9(page);
  if(tab==='listen8')studio5.radio8.stop();if(tab==='detect')judge8.stop();
  if(document.body.classList.contains('stage7'))stage7(false);if(page==='hub7')dashboard7();
  if(tab==='training')studio5.stopBank6();
@@ -749,7 +749,7 @@ $('previous').onclick=()=>{if(stage>0)showStage(stage-1);else loadLesson(route[r
 $('forward').onclick=()=>{if(stage<2)showStage(stage+1);else if(chosen!==8)loadLesson(route[route.indexOf(chosen)+1]);else{openStats();return}rise()};
 $('freePractice').onclick=()=>switchTo('detect');
 all('[data-stage]').forEach(b=>b.onclick=()=>showStage(+b.dataset.stage));
-all('[data-page]').forEach(b=>b.onclick=()=>{if(b.dataset.page!==tab)switchTo(b.dataset.page)});
+all('[data-page]').forEach(b=>b.onclick=()=>{if(b.dataset.page!==tab)switchTo(b.dataset.page);else bottom9(tab)});
 
 // A guided exercise in relative pitch. No classification or stored audio.
 let coach=null;
@@ -777,7 +777,7 @@ function changeCoachButton(busy=false,label='ابدأ التمرين'){
  $('demoVoice').querySelector('span').textContent=busy?'اسمع الهدف':'اسمع التمرين';
  $('demoVoice').disabled=!!busy&&coach?.base==null;
 }
-function coachPos(n){
+function coachPos(n){ladder6.lessonTick9(n);
  const seq=voiceSeq();
  $('goalStep').textContent=n===seq.length?'اكتمل التمرين':n===0?'ثبّت نغمة البداية':'انتقل إلى '+degreeName[seq[n]];
  $('goalNo').textContent=Math.min(n+1,seq.length)+' / '+seq.length;
@@ -805,7 +805,7 @@ function cancelVoice(message='',detail=''){
 }
 function playVocal(){
  const btn=$('demoVoice'),v=coach;
- if(!v){sound(btn,asNotes(chosen,voiceSeq()),{beat:.68});return}
+ if(!v){sound(btn,asNotes(chosen,voiceSeq()),{beat:.68,frame:t=>ladder6.lessonTick9(Math.floor(t),null,t%1),finish:()=>ladder6.lessonTick9(0),cancel:()=>ladder6.lessonTick9(0)});return}
  if(v.base===null)return;
  const release=()=>{if(coach===v){v.mutedUntil=performance.now()+470;v.recent.length=0}};
  if(schoolTrack){stopSchool();return}
@@ -820,7 +820,7 @@ function voiceTick(v){
  if(now<v.mutedUntil)return;
  v.analyser.getFloatTimeDomainData(v.pcm);
  const p=v.pitch.read(v.pcm,v.pcm.length-v.pitch.size);
- const result=trackStep(v,p?.cents);
+ const result=trackStep(v,p?.cents);ladder6.lessonTick9(v.pos,result.error,v.recent.length/11);
  if(result.quiet){
   if(now-v.signal>390){
    $('needle').hidden=true;

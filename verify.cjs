@@ -60,3 +60,31 @@ assert.equal(core.detectPitch(Array(500).fill(null),true).why,'silent');
 const lib=Function(part('const surahs=', 'const R=16000')+'return {surahs,lengths}')();
 assert.equal(lib.surahs.length,114);assert.equal(lib.lengths.length,114);assert.equal(lib.lengths.reduce((a,b)=>a+b,0),6236);
 console.log('coaching, personal references, restoration, inference, silence and 114-surah index passed');
+
+
+const v9=Function(read('audio-engine.js')+'\n'+read('comparison.js')+'\n'+read('scales.js')+'\n'+part('function sectionMap9','const recitation9=')+'return {reviewPitch9,moveLesson9,degreePlan9,bindWords9,sectionMap9}')();
+const center=e.compare5(frames,frames),pass=v9.reviewPitch9(center);
+assert(pass.passes&&pass.ratio===100&&pass.ending===0);
+assert.equal(v9.reviewPitch9(e.compare5(frames,Array(frames.length).fill(null))),null);
+assert.equal(v9.reviewPitch9({...center,voiced9:.4}).passes,false);
+assert.equal(v9.reviewPitch9({...center,db:center.da*1.5}).passes,false);
+assert.equal(v9.reviewPitch9({...center,db:center.da/0.7},0.7).timing,0);
+const badEnd=v9.reviewPitch9({...center,line:center.line.map(p=>p.t>center.spanA-.73?{...p,delta:145,mine:p.mine+145}:p)});
+assert.equal(badEnd.ending,145);assert(!badEnd.passes);
+let student={bits:0,step:0,tries:0,done:false};
+for(let step=0;step<5;step++){
+ student=v9.moveLesson9(student,step,step<2?null:pass);assert.equal(student.step,step+1);assert(!student.done);
+}
+assert(!v9.moveLesson9(student,5,badEnd).done);
+const passed=v9.moveLesson9(student,5,pass);
+assert.equal(passed.bits,63);assert(passed.done);assert.equal(v9.moveLesson9(passed,6,null).step,7);
+assert(!v9.moveLesson9({bits:0,tries:0},5,pass).done);
+for(const mode of e.s6List)for(const next of e.s6List){
+ const bridge=v9.degreePlan9(mode,next);assert.equal(bridge.first.at(-1),bridge.anchor.n);assert.equal(bridge.second.at(-1),0);
+ assert(bridge.first.every(x=>mode.notes.includes(x)));assert(bridge.second.every(x=>next.notes.includes(x)));
+}
+const pair9={words:['a','b'],stamps:[[.9,1.7],[8.3,10.63]]};
+assert(v9.bindWords9(pair9,13.688)[0].approx);assert.equal(v9.bindWords9(pair9,18),null);assert.equal(v9.bindWords9(pair9,8),null);
+assert.equal(v9.sectionMap9(Array(1450).fill(null)).every(x=>x.id===null),true);
+assert(v9.sectionMap9(whole).length>=2);
+console.log('Guided progress, cadence, silence, duration, word timing limits, tentative changes and '+e.s6List.length**2+' scale pairs passed');

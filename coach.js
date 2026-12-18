@@ -72,8 +72,8 @@ function plan8(events,items,now=Date.now()){
  const latest=takes[0],group=latest?takes.filter(x=>x.parent===latest.parent&&Math.abs(x.a-latest.a)<.025&&Math.abs(x.b-latest.b)<.025):[];
  return {days,streak,weak,scales,ear,group,latest};
 }
-async function coach8(){
- const rows=await vault5.items(),e=log6.data.events;
+async function coach8(){routine9();
+ const rows=await vault5.items(),e=log6.data.events;suggest9(rows);
  const {days,streak,weak,scales,ear,group,latest}=plan8(e,rows);
  $('streak8').textContent=streak;$('week8').replaceChildren();$('work8').replaceChildren();$('trend8').replaceChildren();
  const max=Math.max(1,...days.map(d=>d.n));

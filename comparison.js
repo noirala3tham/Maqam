@@ -90,7 +90,7 @@ function compare5(fa,fb){
   if(agree>.64&&Math.abs(diff)>55&&(!focus||score>focus.score))focus={score,diff,t:(group[0].t+group.at(-1).t)/2};
  }
  const low=Math.min(...line.flatMap(p=>[p.ref,p.mine])),high=Math.max(...line.flatMap(p=>[p.ref,p.mine]));
- return {line,shift,error,da,db,focus,low,high,spanA:A.at(-1).t,spanB:B.at(-1).t};
+ return {line,shift,error,da,db,voiced9:(B.length/db)/(A.length/da),focus,low,high,spanA:A.at(-1).t,spanB:B.at(-1).t};
 }
 function pairTime(line,t,inverse=false){
  const x=inverse?'u':'t',y=inverse?'t':'u';

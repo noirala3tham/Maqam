@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f8f6">
 <meta name="description" content="تعلّم المقامات بالمقارنة والترديد وتدريب السمع، وحلّل صوتك من الميكروفون أو من ملف.">
-<title>مَقام | تدريب التلاوة والإنشاد ٨</title>
+<title>مَقام | تدريب التلاوة والإنشاد ٩</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2306836a'/%3E%3Cpath d='M8 18v5m6-11v16m6-21v26m6-21v16m6-10v5' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./styles.css"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon192.png"><link rel="apple-touch-icon" href="./icon192.png">
 </head>
@@ -75,16 +75,16 @@
    <div class="eye7"><svg><use href="#sound"/></svg> تدريب التلاوة والإنشاد</div>
    <h1>اسمع النغمة،<br>واتبع مسارها بصوتك</h1>
    <p>اختر تلاوةً قصيرة وشاهد أين ترتفع النغمة وأين تهبط، ثم قارن أداءك بالقارئ.</p>
-   <div class="row7"><button id="start7"><svg><use href="#mic"/></svg>ابدأ المحاكاة</button><button id="demo7"><svg><use href="#play"/></svg>جرّب مثالًا صوتيًا</button></div>
+   <div class="row7"><button id="homeMaster9"><svg><use href="#mic"/></svg>أتقن تلاوة</button><button id="masterResume9" hidden>تابع آخر جملة</button><button id="demo7"><svg><use href="#play"/></svg>جرّب مثالًا صوتيًا</button></div>
   </div>
  </div>
- <div class="title7"><h2>تدريب اليوم</h2><button class="textbtn" id="today7">خطّتي وتقدّمي ←</button></div>
+ <div id="trail9" class="head9"><b id="earned9"></b><button class="textbtn" id="masterNew9">اختر تلاوة جديدة ←</button></div><div class="title7"><h2>تدريب اليوم</h2><button class="textbtn" id="today7">خطّتي وتقدّمي ←</button></div>
  <div class="deck7">
   <button id="lad7"><i><svg><use href="#bars"/></svg></i><b>السلّم التفاعلي</b><span id="ladText7">ثبّت كل درجة حتى تضيء التالية</span><small id="a7"></small></button>
   <button id="ear7"><i><svg><use href="#headset"/></svg></i><b>تدريب السمع</b><span>تعرّف إلى المقام من جملة قصيرة</span><small id="b7"></small></button>
   <button id="resume7"><i><svg><use href="#mic"/></svg></i><b id="continue7">ترديد جملة</b><span id="recent7">اختر مقطعًا وكرّره مرتين</span><small id="c7"></small></button>
  </div>
- <div id="links8"><button data-page="listen8"><svg><use href="#headset"/></svg>مكتبة التلاوات</button><button data-page="coach8"><svg><use href="#timer"/></svg>مدرّبي الشخصي</button></div><div class="dock7"><button class="textbtn" id="library7"><svg><use href="#book"/></svg>مكتبتي <span id="size7"></span></button><button class="textbtn" id="backup7">نسخ احتياطي واستعادة</button><small><svg><use href="#shield"/></svg> صوتك وتقدّمك محفوظان في هذا المتصفّح فقط</small></div>
+ <div id="links8"><button id="start7"><svg><use href="#mic"/></svg>محاكاة حرّة</button><button data-page="listen8"><svg><use href="#headset"/></svg>مكتبة التلاوات</button><button data-page="coach8"><svg><use href="#timer"/></svg>مدرّبي الشخصي</button></div><div class="dock7"><button class="textbtn" id="library7"><svg><use href="#book"/></svg>مكتبتي <span id="size7"></span></button><button class="textbtn" id="backup7">نسخ احتياطي واستعادة</button><small><svg><use href="#shield"/></svg> صوتك وتقدّمك محفوظان في هذا المتصفّح فقط</small></div>
 </section>
 
 <button id="back7">تصغير ↙</button>
@@ -103,14 +103,14 @@
    <div class="hint5" id="rangeText6">ابدأ بنغمة مريحة. حرّك المؤشّر لخفض السلم أو رفعه.</div>
    <label>دقّة التمرين<select id="strict6"><option value="42">مبتدئ · ±42 سنت</option><option value="28" selected>متوسّط · ±28 سنت</option><option value="16">متقدّم · ±16 سنت</option></select></label>
   </div>
-  <div class="lmain6">
+  <div id="lmain9" class="lmain6">
    <div class="sLine"><h2 id="lname6"></h2><b id="count6"></b></div>
-   <div id="route7" dir="ltr"></div><div id="scaleBox6"><div id="stairs6" dir="ltr"></div><div id="bubble6" hidden></div></div>
+   <div id="route7" dir="ltr"></div><div class="head9" id="pathSwitch9"><div><button id="viewLine9">خطّ السلّم</button><button id="viewBars9">الدرجات</button></div><button class="textbtn" id="wideLine9">توسيع</button></div><div id="pathWrap9"><canvas dir="ltr" id="ribbon9" aria-label="مسار درجات السلّم من اليسار إلى اليمين، اضغط على الدرجة لتسمعها"></canvas><div class="head9"><small>من اليسار إلى اليمين</small><b id="next9"></b></div></div><div id="scaleBox6"><div id="stairs6" dir="ltr"></div><div id="bubble6" hidden></div></div>
    <div class="sLine"><small>اضغط أيّ درجة لسماعها</small><small id="stepHz6"></small></div>
    <div id="gauge7" dir="ltr"><span>−200</span><div><i id="pin7" hidden></i></div><span>+200</span><b id="needle7">—</b></div><div class="feedback6" aria-live="polite"><strong id="guide6">ابدأ بالاستماع</strong><span id="detail6"></span></div>
    <div class="duet"><button class="outline" id="listenL6"><svg><use href="#play"/></svg><span>اسمع التمرين</span></button><button class="solid" id="sing6"><svg><use href="#mic"/></svg><span>ابدأ الترديد</span></button></div>
    <div class="smallActions"><button class="textbtn" id="targetL6">اسمع الدرجة المطلوبة</button><button class="textbtn" id="check7" disabled><svg><use href="#headset"/></svg>نغمتي ثم الهدف</button><button class="textbtn" id="againL6">من البداية</button><button class="textbtn" id="sendL6">طبّق على تلاوة</button></div>
-   <div id="infoL6"><b>كيف أتدرّب؟</b><p id="teach6"></p><p id="stepsL6"></p><p id="measure6"></p><a target="_blank" rel="noreferrer" id="refL6">مرجع المقام ↗</a></div>
+   <div id="infoL6"><b>كيف أتدرّب؟</b><p id="teach6"></p><p id="stepsL6"></p><p id="measure6"></p><a target="_blank" rel="noreferrer" id="refL6">مرجع المقام ↗</a></div><section id="course9"><div class="head9"><b>مسار التعلّم</b><button class="textbtn" id="showProfile9">ملفّي الصوتي</button></div><div class="row7" id="levels9"></div><details id="linksMap9"><summary>خريطة الانتقالات · قارن مقامين</summary><label>المقام الثاني<select id="toScale9"></select></label><p id="pivot9"></p><div class="row7"><button id="playBridge9" class="outline"><svg><use href="#play"/></svg><span>اسمع الانتقال</span></button><button class="mini5" id="tryBridge9">قارن أوّل أربع درجات</button></div></details></section>
   </div>
  </div>
 </section>
@@ -131,7 +131,7 @@
   </div>
   <div class="row7"><button class="mini5" id="in8">بداية التكرار</button><button class="mini5" id="out8">نهاية التكرار</button><button class="textbtn" id="reset8">مسح</button></div>
   <div class="hint5" id="loop8">حدّد البداية ثم النهاية أثناء الاستماع لتكرار جملة.</div>
-  <button class="solid" id="imitate8"><svg><use href="#mic"/></svg>حاكِ هذا المقطع</button>
+  <button class="solid" id="imitate8"><svg><use href="#mic"/></svg>حاكِ هذا المقطع</button><button class="mini5" id="guidedFromLibrary9">أتقن هذا الجزء</button>
   <div class="row7"><button class="textbtn" id="verses8">اختيار آيات</button><button class="textbtn" id="read8">نص السورة</button><button class="textbtn" id="offline8">حفظ للاستماع دون إنترنت</button></div>
   <div id="offlineNote8" class="hint5" role="status"></div><p class="hint5" id="radioNote8" role="status"></p>
   <a id="source8" target="_blank" rel="noreferrer">فتح مصدر التلاوة ↗</a>
@@ -146,7 +146,7 @@
 <section class="paper page8" id="coach8" hidden aria-label="مدرّبي">
  <div class="title8"><div><div class="sTag"><svg><use href="#sound"/></svg>من نتائجك على هذا الجهاز</div><h1>مدرّبي الشخصي</h1></div><button id="history8" class="mini5">سجلّ التمارين</button></div>
  <div class="coachTop8"><div><small id="why8"></small><h2 id="advice8"></h2><p id="coachNote8"></p><button id="go8" class="mini5"></button></div><div id="dial8"><b id="streak8"></b><span>أيام متتالية</span></div></div>
- <div class="reports8"><section><h2>أسبوعك الصوتي</h2><div id="week8"></div><p class="hint5" id="weekNote8"></p></section>
+ <section id="practice9"><div class="head9"><h2>برنامج اليوم</h2><small>١٥ دقيقة مقترحة</small></div><div class="row7" id="daily9"></div><p id="weekGoal9"></p><h3>ملفّك الصوتي</h3><p id="profile9"></p><div id="suits9"></div><p id="month9"></p></section><div class="reports8"><section><h2>أسبوعك الصوتي</h2><div id="week8"></div><p class="hint5" id="weekNote8"></p></section>
  <section><h2>تمارينك المقترحة</h2><div id="work8"></div></section></div>
  <div class="title8"><h2>تطوّر المحاكاة</h2><button class="textbtn" id="compare8">اختيار محاولة سابقة</button></div>
  <div id="trend8"></div><p class="hint5">نقارن المحاولات لنفس الجزء فقط، بعد تعويض فرق الطبقة العام. كلما صغر فرق النغمة بالسنت اقتربت من المسار. لا يقيس هذا التجويد أو مخارج الحروف.</p>
@@ -154,9 +154,9 @@
 <section id="studio" aria-label="محاكاة التلاوة" class="paper">
  <div class="sTop">
   <div><div class="sTag"><svg><use href="#sound"/></svg>استوديو المحاكاة</div><h1 id="sTitle">تدرّب مع قارئك المفضّل</h1></div>
-  <div class="sGroup"><button class="mini5" id="sNew" hidden>تلاوة أخرى</button><button class="mini5" id="sLibrary"><svg><use href="#book"/></svg>مكتبتي <span id="libraryCount">0</span></button></div>
+  <div class="sGroup"><button class="mini5" id="modeToggle9">أتقن تلاوة</button><button class="mini5" id="sNew" hidden>تلاوة أخرى</button><button class="mini5" id="sLibrary"><svg><use href="#book"/></svg>مكتبتي <span id="libraryCount">0</span></button></div>
  </div>
- <div id="sOpen">
+ <section id="entry9" hidden><div class="head9"><b>٨ خطوات من السماع إلى الذاكرة</b><button class="textbtn" id="demoMaster9">جرّب بنغمة توضيحية</button></div>اختر آية أو افتح تسجيلًا، ثم حدّد جملة قصيرة. لكل جملة تقدّم مستقل محفوظ على جهازك عند توفّر مساحة.</section><div id="sOpen">
   <div class="sForm">
    <p>اختر تلاوة، ثم اتبع خطّ القارئ بصوتك. ابدأ بجملة قصيرة من 5 إلى 15 ثانية.</p>
    <label for="qar5">القارئ</label>
@@ -191,7 +191,22 @@
   <div class="sMeta"><span id="sSaved"></span><div class="sGroup"><button class="textbtn" id="star6">☆ أضف للمفضّلة</button><button class="textbtn" id="sRename">تعديل الاسم</button><button class="textbtn" id="sHistory">المحاولات</button></div></div>
   <details class="more" id="tagPanel6"><summary>تصنيف التلاوة وملاحظاتي</summary><label>المقام حسب اختياري<select id="tag6"></select></label><label>ملاحظاتي<textarea id="note6" maxlength="900"></textarea></label><div class="sGroup"><button id="saveTag6" class="mini5">حفظ</button><span id="tagDone6"></span></div></details>
   <div id="verse6" hidden><div class="q6" id="verseLines6"></div></div>
-  <div id="sCut" class="sBox">
+  <div id="sCut" class="sBox"><section id="masterPanel9" hidden>
+ <div class="head9"><b>أتقن تلاوة</b><span id="masterStep9"></span><button class="textbtn" id="free9">محاكاة حرّة</button></div>
+ <div id="flow9" aria-label="مراحل التدرّب"></div>
+ <div class="head9"><h2 id="task9"></h2><button class="textbtn" id="edit9">تحديد الجملة</button></div>
+ <p id="guide9"></p>
+ <div id="wordsBox9" hidden><div id="words9" dir="rtl"></div>
+ <div class="row7"><small id="wordNote9"></small><button class="textbtn" id="tapWords9">توقيت الكلمات يدويًا</button><button class="textbtn" id="wordSlice9" hidden>تدرّب على الكلمة</button><button class="textbtn" id="clearWord9" hidden>عودة للجملة</button></div></div>
+ <div class="row7 pacing9"><label>السرعة<select id="masterSpeed9" dir="ltr"><option value="1">1×</option><option value=".85">0.85×</option><option value=".7">0.7×</option><option value=".55">0.55×</option></select></label>
+ <label>الطبقة<select id="masterKey9"><option value="auto">من بدايتي</option><option value="same">نفس القارئ</option><option value="personal">مدى صوتي</option><option value="custom">بداية السلّم</option></select></label>
+ <label><input type="checkbox" id="autoFix9" checked> أعد موضع الخطأ</label></div>
+ <div class="row7 goRow9"><button class="solid" id="goMaster9"><svg><use href="#play"/></svg><span>استمع للجملة</span></button>
+ <button class="mini5" id="retryMaster9" hidden>إعادة الاختبار</button><button class="mini5" id="nextMaster9" hidden>المقطع التالي</button></div>
+ <p id="noteMaster9" role="status"></p>
+ <details><summary>كيف أجتاز التمرين؟</summary><p>أكمل الاستماع مرتين، مرة للتلاوة ومرة للنغمة، ثم قدّم محاولة قابلة للمقارنة في كل تمرين. في اختبار الذاكرة نطلب أن تقع ٧٠٪ على الأقل من النقاط المنغّمة ضمن ±٧٠ سنت، وأن تتقارب نسبة الصوت المنغّم بين التسجيلين، وأن يكون وسيط الفرق المطلق ٥٥ سنت أو أقل، وفرق القفلة ٩٠ سنت أو أقل، وفارق المدّة ضمن ربع الزمن المطلوب. نقيس اللحن بعد تعويض فرق الطبقة العام. لا نتعرّف إلى الكلمات ولا نقيّم التجويد. يمكن تجاوز جملة دون تسجيل إتقانها.</p><button class="textbtn" id="skip9">تجاوز الجملة دون احتسابها</button></details>
+</section>
+<div id="trimPanel9">
    <div class="sLine"><h2>حدّد الجملة</h2><div class="sGroup" id="pieces5"><button id="before5" class="mini5">السابقة</button><select id="piece5" aria-label="مقاطع مقترحة"></select><button id="after5" class="mini5">التالية</button></div></div>
    <div id="waveWrap5" dir="ltr">
     <canvas id="wave5" role="img" aria-label="موجة التلاوة والتحديد الزمني"></canvas>
@@ -206,8 +221,8 @@
     <button id="undo5" class="textbtn" hidden>العودة للجملة السابقة</button>
    </div>
    <p class="hint5" id="cutTip5">اسحب الطرفين أو عدّل الوقت. اختر موضع وقف مناسبًا، بحد أقصى 40 ثانية.</p>
-   <div id="targetBox6"><div class="sLine"><b>مسار القارئ</b><button id="wide7" class="textbtn">توسيع</button><button id="studioScale6" class="textbtn">ضبط طبقتي</button></div>
-   <canvas id="target6" aria-label="مسار القارئ قبل التسجيل"></canvas><p class="hint5" id="curveHint6"></p></div>
+   </div><div id="targetBox6"><div class="sLine"><b>مسار القارئ</b><button id="wide7" class="textbtn">توسيع</button><button id="studioScale6" class="textbtn">ضبط طبقتي</button></div>
+   <canvas id="target6" aria-label="مسار القارئ قبل التسجيل"></canvas><p class="hint5" id="curveHint6"></p><details id="tones9"><summary>تحليل المقام والانتقالات · تجريبي</summary><p>نقارن أجزاء الجملة ضمن العائلات الثماني. نعرض الاسم عند ثبات الترجيح فقط. لا يمكن الفصل بين البنجكاه والراست بالسلم وحده.</p><button class="mini5" id="analyze9">حلّل أجزاء الجملة</button><p id="segmentMsg9" role="status"></p><div id="sections9"></div></details></div>
    <div id="lab7" hidden>
  <div class="row7">
  <button class="mini5" id="hum7"><svg><use href="#play"/></svg><span>النغمة وحدها</span></button>
@@ -236,11 +251,11 @@
   </div>
   <div id="sRecord" hidden>
     <div class="sTag">تمرين الترديد</div><h2 id="sCountdown" role="status"></h2><p id="sNote"></p>
-    <div id="live6"><div class="sLine"><div class="legend5"><span>القارئ</span><span>صوتك</span></div><bdi dir="ltr" id="liveClock6"></bdi></div><canvas id="livePlot6" aria-label="مسار القارئ وصوتك الآن"></canvas><div id="realCue6"></div><div class="hint5" id="nextMove6" style="min-height:1.75em"></div></div><div id="recMeter"><i></i></div><div class="sGroup"><button id="finish5" class="solid" hidden><svg><use href="#stop"/></svg>إنهاء ومقارنة</button><button class="outline" id="abort5">إلغاء</button></div>
+    <div id="live6"><div class="sLine"><div class="legend5"><span>القارئ</span><span>صوتك</span></div><bdi dir="ltr" id="liveClock6"></bdi></div><div id="liveWords9" hidden></div><canvas id="livePlot6" aria-label="مسار القارئ وصوتك الآن"></canvas><div id="realCue6"></div><div class="hint5" id="nextMove6" style="min-height:1.75em"></div></div><div id="recMeter"><i></i></div><div class="sGroup"><button id="finish5" class="solid" hidden><svg><use href="#stop"/></svg>إنهاء ومقارنة</button><button class="outline" id="abort5">إلغاء</button></div>
   </div>
   <div id="sResult" hidden>
     <div class="sLine"><h2>قارن محاولتك</h2><div class="legend5"><span>القارئ</span><span>محاولتك</span></div></div>
-    <p id="sVerdict" aria-live="polite"></p>
+    <p id="sVerdict" aria-live="polite"></p><div id="scores9" hidden></div><p id="verdict9" hidden></p><div id="wordErrors9" hidden></div><details id="reportHelp9" hidden><summary>كيف أقرأ النتيجة؟</summary><p id="howMany9"></p>الأخضر ضمن ±٧٠ سنت في المقارنة، والبرتقالي خارجه. أثناء الترديد ننبّهك عند ٤٦ سنت تقريبًا. كل ١٠٠ سنت تساوي نصف طن. نقيس اتجاه الصعود والهبوط وحجمهما، ومدى ثباتك حين يستقرّ القارئ. الشرطة تعني أن العيّنة غير كافية. القفلة فرق مطلق في آخر جزء من النغمة. فرق المدّة الموجب يعني أنك أطلت الجملة عن الزمن المطلوب بعد ضبط السرعة. لا نقيّم التجويد أو الكلمات.</details><button id="continue9" class="textbtn">العودة إلى خطوات الإتقان ↑</button>
     <div id="sPlot" dir="ltr"><canvas id="graph5" tabindex="0" aria-label="مسار نغمتك ونغمة القارئ مع الزمن"></canvas></div>
     <p id="sTap" class="hint5">اضغط على الرسم لتغيير موضع التدريب. الزمن محسوب من بداية الجملة.</p>
     <div id="sMetrics"></div>
@@ -258,7 +273,7 @@
 
  <section class="paper detector" id="detect" hidden aria-label="كاشف المقام">
   <div class="intro">
-   <div class="kicker"><svg><use href="#sound"/></svg><span id="caption">كاشف المقامات · الإصدار ٨</span></div>
+   <div class="kicker"><svg><use href="#sound"/></svg><span id="caption">كاشف المقامات · الإصدار ٩</span></div>
    <h1 id="headline" aria-live="polite">ما مقام صوتك؟</h1>
    <p id="desc">اقرأ أو أنشد بصوتك الطبيعي لمدة 20 إلى 30 ثانية، ثم اضغط «إنهاء الاستماع» لترى نتيجة الجلسة كاملة.</p>
   </div>
@@ -322,7 +337,7 @@
   <aside class="routePane">
     <div class="line"><h2>مسار التعلّم</h2><button class="smallBtn" id="progressBtn">تقدّمي</button></div>
     <p id="pathSummary"></p><div id="journey"><i></i></div>
-    <div id="lessonList" aria-label="الدروس"></div>
+    <div class="row7"><button class="mini5" id="academies9">السلّم التفاعلي · ٢٦ مقامًا وفرعًا</button><button class="textbtn" id="map9">خريطة الانتقالات</button></div><div id="lessonList" aria-label="الدروس"></div>
     <div class="routeFoot">ابدأ بالبياتي ثم قارنه بالصبا. يمكنك الانتقال لأي درس في أي وقت.</div>
   </aside>
   <article class="studio">
@@ -356,7 +371,7 @@
      <p class="voiceHint">اسمع التمرين أولًا. ابدأ بهمهمة ثابتة على أيّ نغمة مريحة. بعدها اتبع الدرجات واحدةً تلو الأخرى، وثبّت كل نغمة حتى تنتقل العلامة.</p>
      <div class="workbox">
       <div class="line"><b id="goalStep">نغمة البداية</b><span id="goalNo"></span></div>
-      <div id="vSteps" dir="ltr"></div>
+      <div id="lessonMap9"><canvas id="lessonRibbon9" dir="ltr" aria-label="شكل الجملة من اليسار إلى اليمين"></canvas><div class="head9"><small>من اليسار إلى اليمين</small><b id="lessonNext9"></b></div></div><button class="textbtn" id="lessonWhole9">جرّب السلّم كاملًا ↑</button><div id="vSteps" dir="ltr"></div>
       <div id="coachCue" role="status">جاهز للتمرين</div>
       <div class="tuner" dir="ltr"><div class="needle" id="needle" hidden></div></div>
       <div class="scaleKey" dir="ltr"><span>أخفض</span><b>الهدف</b><span>أعلى</span></div>
@@ -395,7 +410,7 @@
 </section>
 
  <div id="alert" role="alert" hidden></div>
-</main>
+<div id="dock9" role="navigation" aria-label="اختصارات"><button data-page="hub7"><svg><use href="#house7"/></svg>الرئيسية</button><button id="teacher9"><svg><use href="#mic"/></svg>أتقن تلاوة</button><button id="jumpScale9"><svg><use href="#bars"/></svg>السلّم</button><button id="jumpCoach9"><svg><use href="#timer"/></svg>مدرّبي</button><button id="more9" aria-expanded="false"><i>•••</i>المزيد</button></div></main>
 <footer><svg><use href="#shield"/></svg><span>صوتك يبقى على جهازك. جلب التلاوات ونصّ الآيات يتطلّب الاتصال بالمصادر الخارجية.</span></footer>
 </div>
 <dialog id="quickStart" aria-labelledby="quickName">
@@ -434,7 +449,7 @@
  <div class="line"><h2 id="howTitle">كيف تستخدم مَقام؟</h2><button class="ico dismiss" aria-label="إغلاق"><svg><use href="#close"/></svg></button></div>
  <h3>الخطّ المباشر</h3><p>تُظهر الكرة موضع نغمتك. الأخضر قريب من الهدف، والأحمر يعني فرقًا يحتاج إلى مراجعة. «بتوقيتي» يتبع شكل النغمة ويقف عند سكوتك. قد يضيع الموضع مع التكرار أو اختلاف الكلمات. «بتوقيت القارئ» يتابع عقارب الساعة بالسرعة المختارة. ابدأ بعد العدّ؛ ضع سماعات في المرافقة.</p>
 <p>«من بدايتي» يقدّر الفارق من أوّل نغماتك، و«نفس القارئ» يقارن التردّد مباشرة. «مدى صوتي» ينقل منتصف النغمات إلى وسط مداك الملتقط، و«بداية السلّم» تضبط أول نغمة يدويًا. لا يتغيّر تسجيل القارئ نفسه. تتمّ مواءمة التسجيلين من جديد عند المراجعة.</p>
-<h3>مصادر إضافية</h3><p>للسور الكاملة <a href="https://www.mp3quran.net/ar" target="_blank" rel="noreferrer">المكتبة الصوتية للقرآن الكريم</a> و<a href="https://way2quran.com/ar/reciters/ahmed-bin-talib-hamid" target="_blank" rel="noreferrer">الطريق إلى القرآن</a>. لنصّ الآيات Al Quran Cloud و<a href="https://quran-json.risanb.com/" target="_blank" rel="noreferrer">Quran JSON</a>. يحفظ المتصفّح نصّ السورة عند توفّر المساحة. لشرح البنجكاه راجع <a href="https://www.amar-foundation.org/ar/136-the-iraqi-maqam-5/" target="_blank" rel="noreferrer">مؤسسة التوثيق والبحث في الموسيقى العربية</a>.</p><h3>لمحاكاة أيّ قارئ</h3><p>افتح تلاوة من جهازك أو اختر آية من القائمة. حدّد جملة من 5 إلى 15 ثانية. اضغط «اسمع ثم سجّل»، واستمع إلى القارئ ثم ردّد الكلمات نفسها بعد العدّ. استخدم سماعات لتجنّب الصدى وحافظ على التجويد والوقف.</p><p>عند المقارنة، اختر موضعًا على الرسم ثم اضغط «اسمع الفرق». يُشغّل القارئ أولًا ثم محاولتك. جرّب خفض السرعة أو كرّر الجزء وحده. قد يخطئ تقدير النغمة مع الزخارف والوقفات.</p><h3>مكتبتي</h3><p>تُحفظ التلاوات والمحاولات محليًا عند توافر التخزين. قد تفقدها عند تغيير المتصفّح أو نقل الملف أو مسح بياناته. استخدم «نقل مكتبتي وتقدّمي» لإنشاء نسخة مشفّرة. لاسترجاع تقدّم الإصدار السابق استخدم «تعلّم» ثم «تقدّمي» واختر «استعادة التقدّم».</p><p>مصادر الآيات عبر الإنترنت هي <a href="https://alquran.cloud/cdn" target="_blank" rel="noopener noreferrer">Al Quran Cloud</a> و<a href="https://everyayah.com/data/" target="_blank" rel="noopener noreferrer">EveryAyah</a>. تتفاوت إتاحة التسجيلات حسب القارئ والاتصال.</p><h3>للتعلّم</h3><p>افتح «تعلّم» واسمع جملة الدرس كاملة، ثم قارنها بمقام قريب وردّد الدرجات. ستجد شرح المصطلحات في كل درس. من «الدليل» يمكنك مراجعة المقامات والفروع واختبار نفسك.</p><h3>من الميكروفون</h3><p>اضغط «ابدأ الاستماع» واسمح للمتصفح باستخدام الميكروفون. اقرأ أو أنشد وحدك في مكان هادئ. بعد 20 إلى 30 ثانية، اضغط «إنهاء الاستماع» لتحليل الجلسة كاملة. الترجيح أثناء القراءة يخصّ الثواني الأخيرة فقط.</p>
+<p>للمزامنة نطلب آية واحدة مع صوتها وتوقيت كلماتها عند التوفر من <a href="https://quran.com" target="_blank" rel="noreferrer">Quran.com</a>. تظهر الكلمات تبعًا لموضع المؤشر، ولا تُرسل محاولتك. يمكنك ضبط التوقيت يدويًا.</p><h3>مصادر إضافية</h3><p>للسور الكاملة <a href="https://www.mp3quran.net/ar" target="_blank" rel="noreferrer">المكتبة الصوتية للقرآن الكريم</a> و<a href="https://way2quran.com/ar/reciters/ahmed-bin-talib-hamid" target="_blank" rel="noreferrer">الطريق إلى القرآن</a>. لنصّ الآيات Al Quran Cloud و<a href="https://quran-json.risanb.com/" target="_blank" rel="noreferrer">Quran JSON</a>. يحفظ المتصفّح نصّ السورة عند توفّر المساحة. لشرح البنجكاه راجع <a href="https://www.amar-foundation.org/ar/136-the-iraqi-maqam-5/" target="_blank" rel="noreferrer">مؤسسة التوثيق والبحث في الموسيقى العربية</a>.</p><h3>لمحاكاة أيّ قارئ</h3><p>افتح تلاوة من جهازك أو اختر آية من القائمة. حدّد جملة من 5 إلى 15 ثانية. اضغط «اسمع ثم سجّل»، واستمع إلى القارئ ثم ردّد الكلمات نفسها بعد العدّ. استخدم سماعات لتجنّب الصدى وحافظ على التجويد والوقف.</p><p>عند المقارنة، اختر موضعًا على الرسم ثم اضغط «اسمع الفرق». يُشغّل القارئ أولًا ثم محاولتك. جرّب خفض السرعة أو كرّر الجزء وحده. قد يخطئ تقدير النغمة مع الزخارف والوقفات.</p><h3>مكتبتي</h3><p>تُحفظ التلاوات والمحاولات محليًا عند توافر التخزين. قد تفقدها عند تغيير المتصفّح أو نقل الملف أو مسح بياناته. استخدم «نقل مكتبتي وتقدّمي» لإنشاء نسخة مشفّرة. لاسترجاع تقدّم الإصدار السابق استخدم «تعلّم» ثم «تقدّمي» واختر «استعادة التقدّم».</p><p>مصادر الآيات عبر الإنترنت هي <a href="https://alquran.cloud/cdn" target="_blank" rel="noopener noreferrer">Al Quran Cloud</a> و<a href="https://everyayah.com/data/" target="_blank" rel="noopener noreferrer">EveryAyah</a>. تتفاوت إتاحة التسجيلات حسب القارئ والاتصال.</p><h3>للتعلّم</h3><p>افتح «تعلّم» واسمع جملة الدرس كاملة، ثم قارنها بمقام قريب وردّد الدرجات. ستجد شرح المصطلحات في كل درس. من «الدليل» يمكنك مراجعة المقامات والفروع واختبار نفسك.</p><h3>من الميكروفون</h3><p>اضغط «ابدأ الاستماع» واسمح للمتصفح باستخدام الميكروفون. اقرأ أو أنشد وحدك في مكان هادئ. بعد 20 إلى 30 ثانية، اضغط «إنهاء الاستماع» لتحليل الجلسة كاملة. الترجيح أثناء القراءة يخصّ الثواني الأخيرة فقط.</p>
  <h3>من ملف صوتي</h3><p>اختر تسجيلًا قصيرًا من جهازك مثل MP3 أو WAV بحجم لا يتجاوز 64 ميغابايت. في التسجيلات الأطول من نصف دقيقة، يمكنك اختيار جزء لمراجعة ترجيحه وسماع التسجيل من بدايته. اختلاف الترجيح بين الأجزاء قد يكون خطأ في التقدير.</p>
  <h3>عند تعذّر تشغيل الميكروفون</h3><p>افتح الصفحة في متصفح مستقل، وتحقق من إذن الميكروفون في إعدادات الموقع والجهاز. يمكنك دائمًا تجربة ملف صوتي مدعوم.</p>
  <p class="muted">يتوقف الاستماع عند مغادرة الكاشف أو إخفاء الصفحة.</p>

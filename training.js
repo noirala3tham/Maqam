@@ -1,6 +1,6 @@
 'use strict';
 const log6=(()=>{
- let data={events:[],base:147,mode:0,range:null,shelf8:{pos:{},last:'',favs:[]},examples8:[]};
+ let data={events:[],base:147,mode:0,range:null,master9:{},shelf8:{pos:{},last:'',favs:[]},examples8:[]};
  function clean(v){
   if(!v||!Array.isArray(v.events))return [];
   return v.events.filter(x=>x&&Number.isSafeInteger(x.at)&&x.at>0&&x.at<8640000000000000&&['ear','voice','scale'].includes(x.type)&&Number.isFinite(x.n)&&Number.isFinite(x.total)&&Number.isInteger(x.m)&&x.m>=0&&x.m<s6List.length&&Number.isInteger(x.weak)&&x.weak>=0&&x.weak<=7).slice(-500);
@@ -8,6 +8,13 @@ const log6=(()=>{
  function saveIt(){try{localStorage.setItem('mq.practice.6',JSON.stringify(data))}catch{$('memory6').hidden=false}}
  function merge(o){
   if(!o)return;mergeShelf8(data,o);
+  for(const [k,x] of Object.entries(o.master9||{}).slice(-1800)){
+   if(!/^[a-f0-9]{32}-\d+-\d+$/.test(k)||!x||!Number.isInteger(x.step)||x.step<0||x.step>7||!Number.isInteger(x.bits)||x.bits<0||x.bits>63||!Number.isSafeInteger(x.at))continue;
+   const old=data.master9[k],bits=x.bits|(old?.bits||0);
+   data.master9[k]={bits,done:bits===63,step:old?.at>x.at?old.step:x.step,at:Math.max(x.at,old?.at||0),tries:Math.max(old?.tries||0,Number.isSafeInteger(x.tries)?x.tries:0),best:Math.max(old?.best||0,Number.isInteger(x.best)&&x.best<=100?x.best:0)};
+  }
+
+
   if(!data.events.length){
    if(Number.isInteger(o.base)&&o.base>=78&&o.base<=320)data.base=o.base;
    if(Array.isArray(o.range)&&o.range.length===2&&o.range.every(x=>Number.isFinite(x)&&x>=60&&x<=880))data.range=o.range;
@@ -95,18 +102,134 @@ function reset7(seq,notes,k){
  const current=()=>tasks7(getL6(),kind(),+$('fromD6').value,+$('toD6').value,seed7,s6List[+$('other7').value]||s6List[0]);
  const hz=d=>Math.round(base6()*2**(d/1200));
  function message(a,b='',state=''){$('guide6').textContent=a;$('guide6').className=state;$('detail6').textContent=b}
+// The horizontal axis follows the actual sequence, including repeated notes.
+let line9={pos:0,ratio:0,voice:null,trail:[],done:false},view9='line';
+let lesson9={pos:0,ratio:0,voice:null,trail:[],done:false};
+function lessonTick9(pos,diff=null,ratio=0){
+ const seq=voiceSeq();
+ if(!pos&&!ratio)lesson9.trail=[];
+ lesson9.done=pos>=seq.length;lesson9.pos=Math.min(pos,seq.length-1);
+ lesson9.ratio=clip(ratio);lesson9.voice=null;
+ if(Number.isFinite(diff)&&!lesson9.done){
+  const point={x:pos+.08+.84*clip(ratio),n:lessons[chosen].notes[seq[pos]]+diff,i:pos,ok:Math.abs(diff)<=34};
+  lesson9.voice=point;lesson9.trail.push(point);if(lesson9.trail.length>240)lesson9.trail.shift();
+ }
+ renderRibbon9(true);
+}
+$('lessonWhole9').onclick=()=>open(chosen);
+$('lessonRibbon9').onclick=e=>{
+ if(coach)return;
+ const rect=e.currentTarget.getBoundingClientRect(),seq=voiceSeq(),i=clip(Math.floor((e.clientX-rect.left-12)/(rect.width-24)*seq.length),0,seq.length-1);
+ sound($('demoVoice'),asNotes(chosen,[seq[i]]),{beat:.82,frame:t=>lessonTick9(i,null,t%1),finish:()=>lessonTick9(0),cancel:()=>lessonTick9(0)});
+};
+window.addEventListener('resize',()=>renderRibbon9(true));
+
+function showLine9(){
+ $('pathWrap9').hidden=view9==='bars'||kind()==='exam';
+ $('scaleBox6').hidden=view9==='line'&&kind()!=='exam';
+ $('pathSwitch9').hidden=kind()==='exam';
+ $('viewLine9').setAttribute('aria-pressed',String(view9==='line'));
+ $('viewBars9').setAttribute('aria-pressed',String(view9==='bars'));
+ paintLine9();
+}
+function resetLine9(){
+ line9={pos:0,ratio:0,voice:null,trail:[],done:false};
+ showLine9();
+}
+function paintLine9(){renderRibbon9(false)}
+function renderRibbon9(lesson){
+ const cv=$(lesson?'lessonRibbon9':'ribbon9');
+ if((lesson?tab!=='learn'||stage!==2:tab!=='ladder'||$('pathWrap9').hidden)||!cv.clientWidth)return;
+ const {seq,notes}=lesson?{seq:voiceSeq(),notes:lessons[chosen].notes}:current(),w=cv.clientWidth,h=cv.clientHeight,scale=Math.min(2,window.devicePixelRatio||1);
+ if(!w||!h)return;
+ if(cv.width!==Math.round(w*scale)||cv.height!==Math.round(h*scale)){cv.width=Math.round(w*scale);cv.height=Math.round(h*scale)}
+ const g=cv.getContext('2d');g.setTransform(scale,0,0,scale,0,0);g.clearRect(0,0,w,h);
+ const dark=document.body.classList.contains('night7'),muted=dark?'#add7cd':'#57786c',light=dark?'#2c514a':'#e1ece6',teal=dark?'#7de7c4':'#087b62',gold=dark?'#ffd68f':'#a76818',bad=dark?'#ff987d':'#bf452c';
+ const dt=(w-24)/seq.length,x=t=>12+t*dt,min=Math.min(...seq.map(i=>notes[i])),max=Math.max(...seq.map(i=>notes[i]));
+ const gap=Math.max(120,max-min),center=(max+min)/2,y=n=>clip(29+(h-70)*(.5-(n-center)/gap),7,h-27);
+ g.lineCap='round';g.textAlign='center';g.font='600 12px Segoe UI,Arial';g.direction='ltr';
+ const draw=(x1,y1,x2,y2,c,width=1)=>{g.strokeStyle=c;g.lineWidth=width;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+ const dot=(x1,y1,r,c)=>{g.beginPath();g.arc(x1,y1,r,0,Math.PI*2);g.fillStyle=c;g.fill()};
+ for(const v of new Set(seq.map(i=>notes[i])))draw(9,y(v),w-9,y(v),light);
+ const {pos,ratio,voice,trail,done}=lesson?lesson9:line9;
+ const active=done?-1:pos;
+ if(active>=0){g.fillStyle=dark?'#ffe4aa13':'#f6b6421e';g.fillRect(x(pos),0,dt,h)}
+ for(let j=0;j<seq.length;j++){
+  const k=seq[j],Y=y(notes[k]),X=x(j),hi=j===active;
+  const c=done||j<pos?teal:hi?gold:muted;
+  if(j){g.setLineDash([2,4]);draw(X,y(notes[seq[j-1]]),X,Y,muted,1);g.setLineDash([])}
+  draw(X+2,Y,X+dt-2,Y,hi?gold:light,hi?9:8);
+  draw(X+2,Y,X+dt-2,Y,c,hi?4:3);
+  if(hi&&ratio>0)draw(X+2,Y,X+2+(dt-4)*ratio,Y,teal,5);
+  g.fillStyle=c;g.fillText(!lesson&&kind()==='quarter'?['0','¼','½'][k]:String(k+1),X+dt/2,h-8);
+  if((dt>=34||hi)&&(!lesson||coach?.base!=null||schoolTrack)){g.fillStyle=c;g.fillText(String(lesson?Math.round((coach?.base!=null?asHz(coach.base):+$('pitchSelect').value)*2**(notes[k]/1200)):hz(notes[k])),clip(X+dt/2,16,w-16),Y-12)}
+ }
+ for(const [j,a] of trail.entries()){
+  const b=trail[j-1];if(!b||!a||!b||b.i!==a.i||a.x<b.x)continue;
+  draw(x(b.x),y(b.n),x(a.x),y(a.n),a.ok?teal:bad,2.5);
+ }
+ if(!done){
+  const X=x(pos+.08+.84*ratio),Y=y(notes[seq[pos]]);
+  g.setLineDash([3,4]);draw(X,5,X,h-23,gold,1.1);g.setLineDash([]);
+  dot(X,Y,5,gold);dot(X,Y,2.5,'#fff');
+  if(voice){const col=voice.ok?teal:bad;draw(X,Y,X,y(voice.n),col,2);dot(X,y(voice.n),8,'white');dot(X,y(voice.n),6,col)}
+ }
+ const next=seq[pos+1],delta=next==null?null:notes[next]-notes[seq[pos]];
+ $(lesson?'lessonNext9':'next9').textContent=done?'✓ اكتمل المسار':delta==null?'ثبّت الدرجة الأخيرة':(delta>0?'التالي ↗ اصعد ':delta<0?'التالي ↘ انزل ':'التالي · اثبت ')+(delta?Math.abs(delta)+' سنت':'');
+}
+function followLine9(v,a){
+ if(v.exam||v.cal)return;
+ const pos=v.pos-(a?.passed?1:0);
+ if(a){
+  const point={i:pos,x:pos+.08+.84*a.progress,n:a.pitch-v.key,ok:a.ok};
+  if(!a.ok&&line9.ratio>0)line9.trail.push(null);
+  line9.trail.push(point);if(line9.trail.length>800)line9.trail.shift();
+  line9.voice=a.passed?null:point;
+ }else{line9.voice=null;if(line9.trail.at(-1))line9.trail.push(null)}
+ line9.pos=Math.min(v.pos,v.seq.length-1);line9.done=!!a?.done;line9.ratio=a?.passed?0:a?.progress||0;paintLine9();
+}
+$('viewLine9').onclick=()=>{view9='line';showLine9()};
+$('viewBars9').onclick=()=>{view9='bars';showLine9()};
+$('ribbon9').onclick=e=>{
+ if(mic?.exam||mic?.cal)return;
+ const b=e.currentTarget.getBoundingClientRect(),{seq}=current(),i=clip(Math.floor((e.clientX-b.left-12)/(b.width-24)*seq.length),0,seq.length-1);
+ const btn=$('stairs6').children[seq[i]];if(btn)playSeq(btn,[seq[i]],i);
+};
+window.addEventListener('resize',()=>{paintLine9();if(document.body.classList.contains('wideLine9'))$('pathSwitch9').scrollIntoView({block:'start'})});
+$('wideLine9').onclick=()=>{
+ const wide=document.body.classList.toggle('wideLine9');
+ $('wideLine9').textContent=wide?'تصغير':'توسيع';
+ requestAnimationFrame(()=>{paintLine9();$('pathSwitch9').scrollIntoView({block:'start'})});
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('wideLine9'))$('wideLine9').click()});
+function linkLesson9(){
+ const a=getL6(),b=s6List[+$('toScale9').value]||s6List[1],p=degreePlan9(a,b);
+ $('pivot9').textContent='الدرجات المشتركة عند توحيد القرار بالسنت · '+p.common.map(x=>x.n).join('، ')+'. '+(p.same?'السلمان متماثلان في هذا الضبط. فرّق بينهما بالسير اللحني.':'نصل إلى '+p.anchor.n+' سنت قبل تغيير السلّم. اسمع التمرين ثم ردّد الدرجات. هذه مقارنة تعليمية وليست تحويلًا مقاميًا ملزمًا.');
+ $('playBridge9').onclick=()=>{if(mic)return;sound($('playBridge9'),p.first.concat(p.second),{base:base6(),beat:.57,mark:i=>message(i<p.first.length?a.name:b.name,Math.round(hz(p.first.concat(p.second)[i]))+' هرتز')})};
+ $('tryBridge9').onclick=()=>{if(mic)return;$('other7').value=$('toScale9').value;$('drill6').value='cross';reset();$('pathSwitch9').scrollIntoView({block:'center'})};
+ const n=+$('modeL6').value;
+ $('levels9').replaceChildren();
+ for(const [name,drill] of [['الصعود','up'],['النزول','down'],['التموّج','turn'],['القفلة','end'],['الذاكرة','exam']]){
+  const done=log6.data.events.some(x=>x.type==='scale'&&x.m===n&&x.drill===drill&&x.n===x.total);
+  const b=document.createElement('button');b.className='mini5';b.textContent=(done?'✓ ':'')+name;
+  b.onclick=()=>{if(!mic){if(drill==='exam')bottom9('ladder');$('drill6').value=drill;reset();$('lmain9').scrollIntoView({block:'start'})}};$('levels9').append(b);
+ }
+}
+$('toScale9').innerHTML=opts(s6List.map(l=>l.name));$('toScale9').value='1';$('toScale9').onchange=()=>{cutAudio();linkLesson9()};
+
+
  function target(k){
   const {notes}=current();shown=k;
   const buttons=all('#stairs6 button');
   buttons.forEach((x,i)=>x.classList.toggle('lit6',k===i));
   $('stepHz6').textContent=k==null?'':(kind()==='quarter'?['البداية','ربع طن','نصف طن'][k]:scaleName6[k])+' · '+hz(notes[k])+' هرتز';
  }
- function playSeq(btn,seq){
+ function playSeq(btn,seq,idx=null){
   if(mic?.cal)return;
   const notes=current().notes;
   if(mic){mic.block=true;mic.start=null;mic.buffer=[]}
-  const release=()=>{if(mic){mic.block=false;mic.until=performance.now()+360;target(mic.seq[mic.pos])}else target(seq[0])};
-  sound(btn,seq.map(x=>notes[x]),{base:base6(),beat:seq.length===1?.93:.61,mark:i=>target(seq[i]),finish:release,cancel:release});
+  const release=()=>{line9.pos=mic?.pos||0;line9.ratio=0;paintLine9();if(mic){mic.block=false;mic.until=performance.now()+360;target(mic.seq[mic.pos])}else target(seq[0])};
+  sound(btn,seq.map(x=>notes[x]),{base:base6(),beat:seq.length===1?.93:.61,mark:i=>{target(seq[i]);line9.pos=idx??(seq.length===1?Math.max(0,current().seq.indexOf(seq[i])):i);line9.voice=null;line9.done=false;paintLine9()},frame:t=>{line9.ratio=t%1;paintLine9()},finish:release,cancel:release});
  }
  function draw(){
   const l=getL6(),{seq,notes}=current(),k=kind();
@@ -123,9 +246,9 @@ function reset7(seq,notes,k){
   }
   target(seq[0]);
   $('teach6').textContent=k==='quarter'?'استمع للفارق بين 0 و50 و100 سنت. الهدف الأوسط يقع تمامًا بين طرفي نصف الطن.':l.tip;
-  reset7(seq,notes,k);
+  reset7(seq,notes,k);resetLine9();linkLesson9();
   $('stepsL6').textContent='الفواصل المتتابعة بالسنت من القرار — '+notes.slice(1).map((x,i)=>x-notes[i]).join('، ')+'.';
-  $('measure6').textContent=k==='quarter'?'نصف الطن 100 سنت. نستخدم هنا هامشًا أقصى قدره 18 سنت.':'نصف الطن 100 سنت. السلم تقريب تدريبي لصيغة واحدة. قد يتغيّر ضبط الدرجات والسير بين القرّاء. الرقم أسفل الدرجة تردّدها بالهرتز.';
+  $('measure6').textContent=k==='quarter'?'نصف الطن 100 سنت. نستخدم هنا هامشًا أقصى قدره 18 سنت.':'نصف الطن 100 سنت. السلم تقريب تدريبي لصيغة واحدة. قد يتغيّر ضبط الدرجات والسير بين القرّاء. الرقم بجانب الخط هو التردّد بالهرتز. ابدأ من اليسار، واثبت حتى ينتقل المؤشّر.';
   $('refL6').hidden=k==='quarter';$('refL6').href=l.id==='panjgah'?amr6:refLink(l.id);
   const range=log6.data.range;
   $('rangeText6').textContent=range?'المدى الملتقط '+range[0]+' – '+range[1]+' هرتز. '+(hz(notes.at(-1))>range[1]||base6()<range[0]?'بعض الدرجات خارج ما سجّلته. جرّب درجتين فقط دون إجهاد.':'التمرين ضمن المدى الملتقط.'):'ابدأ بنغمة مريحة. يمكنك تغيير طبقة السلّم يدويًا.';
@@ -146,7 +269,7 @@ function reset7(seq,notes,k){
   $('bubble6').hidden=true;lock(false);$('pin7').hidden=true;
   if(!v.cal&&v.f>2){
    const weak=v.misses.indexOf(Math.max(...v.misses));
-   log6.log('scale',v.pos,v.seq.length,+$('modeL6').value,v.misses[weak]>6?weak:0,{hadMiss:v.misses[weak]>6,drill:kind()});
+   log6.log('scale',v.pos,v.seq.length,+$('modeL6').value,v.misses[weak]>6?weak:0,{hadMiss:v.misses[weak]>6,drill:kind()});linkLesson9();
    if(summary){
     const tip=v.misses[weak]>6?'راجع '+(kind()==='quarter'?'النغمة '+(weak+1):scaleName6[weak])+' ببطء. '+(v.high>v.low*1.6?'تميل إلى الارتفاع عن الهدف.':v.low>v.high*1.6?'تميل إلى الانخفاض عن الهدف.':''):'أعد الجملة بطبقة مريحة.';
     message(v.pos===v.seq.length?'✓ أكملت التمرين':'ثبّتَّ '+v.pos+' من '+v.seq.length,tip,v.pos===v.seq.length?'on6':'');
@@ -177,7 +300,7 @@ function reset7(seq,notes,k){
   if(!navigator.mediaDevices?.getUserMedia||!window.isSecureContext){message('تعذّر الوصول للميكروفون','افتح الملف في متصفّح مستقل يسمح بالتسجيل.');return}
   const v=mic={...current(),cal,exam:!cal&&kind()==='exam',pos:0,key:6900+1200*Math.log2(base6()/440),required:kind()==='hold'?2000:485,tol:kind()==='quarter'?Math.min(18,+$('strict6').value):+$('strict6').value,values:[],misses:Array(8).fill(0),f:0,low:0,high:0,buffer:[],until:0};
   lock(true);message('اسمح بالميكروفون','تُحلّل النغمات على جهازك دون حفظ صوت هذا التمرين.');
-  $('scaleBox6').scrollIntoView({block:'nearest'});
+  $(view9==='line'&&kind()!=='exam'?'pathSwitch9':'scaleBox6').scrollIntoView({block:'start'});
   try{
    const ac=audioContext(),resume=ac.resume();
    const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,autoGainControl:false,noiseSuppression:false}});
@@ -198,7 +321,7 @@ function reset7(seq,notes,k){
      return;
     }
     if(now-started>180000){stop(true);return}
-    const ans=stepState6(v,p,now);guide7(v,ans);
+    const ans=stepState6(v,p,now);guide7(v,ans);followLine9(v,ans);
     if(ans?.passed){
      $('count6').textContent=v.pos+' / '+v.seq.length;$('bubble6').hidden=true;
      const prev=v.seq[v.pos-1];$('stairs6').children[prev]?.classList.add('good6');
@@ -225,7 +348,7 @@ function reset7(seq,notes,k){
   stop();$('modeL6').value=id;$('drill6').value='up';log6.data.mode=id;log6.saveIt();switchTo('ladder');
  }
  $('openL6').onclick=()=>open(chosen);$('pan6').onclick=()=>open(9);
- return {stop,reset,open,draw};
+ return {stop,reset,open,draw,paintLine9,lessonTick9};
 })();
 
 // Consistency check over partially overlapping windows. Scores are not probabilities.

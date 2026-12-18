@@ -52,3 +52,60 @@ function stepState6(state,p,ms){
  if(progress>=1){state.pos++;state.buffer=[];state.start=null;result.passed=true;result.done=state.pos===seq.length}
  return result;
 }
+// Time-weighted diagnostics on aligned voiced frames. No inference about lyrics or tajwid.
+function reviewPitch9(m,rate=1){
+ if(!m?.line?.length)return null;
+ const bins=new Map();
+ for(const v of m.line){
+  const t=Math.round(v.t*1000);if(!bins.has(t))bins.set(t,[]);
+  bins.get(t).push(v);
+ }
+ const pts=[...bins.values()].map(a=>({...a[0],delta:middleNumber(a.map(p=>p.delta)),mine:middleNumber(a.map(p=>p.mine))}));
+ if(pts.length<18||m.da<.9||m.db<.9)return null;
+ const near=pts.filter(p=>Math.abs(p.delta)<=70).length/pts.length;
+ const duration=m.db*rate/m.da;
+ const end=pts.filter(p=>p.t>=pts.at(-1).t-.65);
+ const tail=end.length>=5&&end.at(-1).t-end[0].t>=.22?middleNumber(end.map(p=>Math.abs(p.delta))):null;
+ const bins2={up:[],down:[],steady:[]};let last=-1;
+ for(let j=0;j<pts.length;j++){
+  const p=pts[j];if(p.t<last+.25)continue;
+  const part=pts.slice(j).filter(v=>v.t-p.t<=.42);if(part.length<6||part.at(-1).t-p.t<.26)continue;
+  if(part.some((v,i)=>i&&(v.t-part[i-1].t>.13||v.u-part[i-1].u>.16)))continue;
+  const med=(s,k)=>middleNumber(s.map(v=>v[k]));
+  const motion=k=>med(part.slice(-3),k)-med(part.slice(0,3),k);
+  const a=motion('ref'),b=motion('mine');if(Math.abs(a)>440)continue;
+  if(Math.abs(a)>=75)bins2[a>0?'up':'down'].push(Math.sign(b)===Math.sign(a)&&Math.abs(a-b)<=75);
+  else if(Math.abs(a)<32&&Math.max(...part.map(v=>v.ref))-Math.min(...part.map(v=>v.ref))<=65){
+   const values=part.map(v=>v.mine).sort((a,b)=>a-b);bins2.steady.push(quantile(values,.9)-quantile(values,.1)<=65);
+  }else continue;
+  last=p.t;
+ }
+ const score=a=>a.length<2?null:Math.round(100*a.filter(Boolean).length/a.length);
+ const ratio=Math.round(near*100),timing=Math.round(100*(duration-1)),ending=tail==null?null:Math.round(tail);
+ const passes=(m.voiced9??1)>=.7&&(m.voiced9??1)<=1.43&&near>=.70&&duration>=.75&&duration<=1.25&&tail!=null&&tail<=90&&m.error<=55;
+ return {ratio,timing,ending,up:score(bins2.up),down:score(bins2.down),steady:score(bins2.steady),passes,n:pts.length,samples:[bins2.up.length,bins2.down.length,bins2.steady.length]};
+}
+function moveLesson9(prior,step,result){
+ const d={...prior},key=1<<step;
+ if(step<2||result&&(step<5||result.passes))d.bits|=key;
+ if(result){d.tries++;d.last=result.ratio;if(step===5&&result.passes)d.best=Math.max(d.best||0,result.ratio)}
+ if((d.bits&63)===63)d.done=true;
+ d.step=step>=2&&step<=5&&!result?step:step===5&&result?6:(d.bits&key)?Math.min(step+1,7):step;
+ if(d.done&&step===6)d.step=7;
+ return d;
+}
+function degreePlan9(a,b){
+ const common=a.notes.map((v,j)=>({n:v,i:j,k:b.notes.indexOf(v)})).filter(x=>x.k>=0&&x.k<7&&x.i<7);
+ const anchor=common.find(x=>x.n===500)||common.find(x=>x.n===700)||common.at(-1);
+ const height=Math.max(3,anchor.i,anchor.k);
+ const first=a.notes.slice(0,height+1),second=b.notes.slice(0,height+1);
+ const back=first.slice(anchor.i,-1).reverse(),after=second.slice(anchor.k+1);
+ return {anchor,common,first:first.concat(back),second:after.concat(second.slice(0,-1).reverse()),same:a.notes.every((v,i)=>v===b.notes[i])};
+}
+function summary9(entries){
+ const s=entries.slice(-80),scale=s.filter(x=>x.type==='scale'&&x.total>=4),proven=scale.filter(x=>x.n===x.total);
+ const marks=Array.from({length:26},(_,i)=>({i,n:proven.filter(x=>x.m===i).length,all:scale.filter(x=>x.m===i).length})).filter(x=>x.all>0).sort((a,b)=>b.n-a.n||b.all-a.all);
+ const stable=s.filter(x=>x.info9&&Number.isFinite(x.info9.steady));
+ return {marks,steady:stable.length?Math.round(middleNumber(stable.map(x=>x.info9.steady))):null};
+}
+

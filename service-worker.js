@@ -1,8 +1,8 @@
-const files=["styles.css","audio-engine.js","academy.js","comparison.js","storage.js","melody.js","tracker.js","scales.js","training.js","studio.js","coach.js","app.js","install.js","index.html","icon192.png","icon512.png","manifest.webmanifest"],version='fc83a54d1d7109d1';
+const files=["styles.css","audio-engine.js","academy.js","comparison.js","storage.js","melody.js","tracker.js","scales.js","training.js","studio.js","coach.js","app.js","install.js","index.html","icon192.png","icon512.png","manifest.webmanifest"],version='c403aad5351b4c42';
 'use strict';
 const base=self.registration.scope,prefix='maqam-shell-'+base+'-',key=prefix+version;
 const shell=new Set(files.map(f=>new URL(f,base).href));
-self.addEventListener('install',event=>event.waitUntil(caches.open(key).then(c=>c.addAll([...shell]))));
+self.addEventListener('install',event=>event.waitUntil(caches.open(key).then(c=>c.addAll([...shell].map(url=>typeof Request==='undefined'?url:new Request(url,{cache:'reload'}))).then(()=>self.skipWaiting?.()))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==key)await caches.delete(k);
  await self.clients.claim();
@@ -16,3 +16,4 @@ self.addEventListener('fetch',e=>{
  if(!shell.has(file))return;
  e.respondWith(caches.open(key).then(async c=>(await c.match(file))||fetch(e.request)));
 });
+
