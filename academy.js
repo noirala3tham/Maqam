@@ -728,7 +728,7 @@ function switchTo(page){bottom9(page);
  if(page==='learn'){drawPath();if(stage===2)resetCoach()}
  if(page==='training'&&!quiz)startRound();
  if(page==='detect'){drawTrack(held);drawDial();drawPitch(lastFrames);updateLink()}
- rise();
+ rise();if(document.body.classList.contains('ready10'))ui10(page);
 }
 function updateLink(){
  const known=analysis?.out?.[0]?.id;

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f8f6">
 <meta name="description" content="تعلّم المقامات بالمقارنة والترديد وتدريب السمع، وحلّل صوتك من الميكروفون أو من ملف.">
-<title>مَقام | تدريب التلاوة والإنشاد ٩</title>
+<title>مَقام | تدريب التلاوة والإنشاد ١٠</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2306836a'/%3E%3Cpath d='M8 18v5m6-11v16m6-21v26m6-21v16m6-10v5' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./styles.css"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon192.png"><link rel="apple-touch-icon" href="./icon192.png">
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="./style10.css"></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
  <symbol id="house7" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3ZM10 20v-6h4v6"/></symbol><symbol id="moon7" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></symbol><symbol id="mic" viewBox="0 0 24 24"><rect x="8.45" y="2" width="7.1" height="13" rx="3.55"/><path d="M5 10v1.3a7 7 0 0 0 14 0V10m-7 8.5V22m-3 0h6"/></symbol>
@@ -47,6 +47,24 @@
  </nav>
  <div class="tools"><button id="theme7" class="ico" aria-label="الوضع الليلي" title="الوضع الليلي"><svg><use href="#moon7"/></svg></button><button class="ico" data-dialog="manual" aria-label="طريقة الاستخدام" title="طريقة الاستخدام"><svg><use href="#help"/></svg></button><button class="ico" data-dialog="preferences" aria-label="الإعدادات" title="الإعدادات"><svg><use href="#gear"/></svg></button></div>
 </header>
+
+<div id="brand10"><div class="brandmark10"><svg><use href="#sound"/></svg></div><strong id="pageName10">مَقام</strong><button id="settings10" class="icon10" aria-label="الإعدادات"><svg><use href="#gear"/></svg></button></div>
+<nav id="nav10" aria-label="التنقّل الرئيسي"><button data-go10="read10"><svg><use href="#book"/></svg><span>اقرأ وأنشد</span></button><button data-go10="studio"><svg><use href="#sound"/></svg><span>حاكِ صوتًا</span></button><button data-go10="learn10"><svg><use href="#bars"/></svg><span>تعلّم</span></button></nav>
+<section id="read10" class="page10" hidden>
+ <div id="setup10"><h1>اقرأ على مقامك</h1><p class="sub10">اختر المقام وابدأ التلاوة أو الإنشاد مع متابعة بصرية لنغمة صوتك.</p>
+ <div class="card10"><label for="mode10">المقام</label><select id="mode10"></select><p id="modeTip10" class="sub10"></p></div>
+ <div class="choices10" role="group" aria-label="نوع التدريب"><button id="free10" class="choice10" aria-pressed="true"><b>تلاوة حرّة</b><span>شاهد مكان صوتك على سلّم المقام أثناء القراءة أو الإنشاد.</span></button><button id="guided10" class="choice10" aria-pressed="false"><b>ساعدني أدخل المقام</b><span>اسمع جملة تعليمية قصيرة، ثم اتبع درجاتها بصوتك.</span></button></div>
+ <div class="card10"><div class="head10"><b>درجة البداية</b><bdi id="baseText10"></bdi></div><input id="base10" type="range" min="78" max="320" step=".1" value="146.8" dir="ltr" aria-label="تردد درجة البداية"><div class="row10"><button id="hearBase10" class="soft10"><svg><use href="#play"/></svg><span>اسمع البداية</span></button><button id="calibrate10" class="soft10"><svg><use href="#mic"/></svg><span>اضبطها على صوتي</span></button></div><p id="calNote10" class="sub10">اختر طبقة مريحة. يمكنك خفض السلّم أو رفعه.</p></div>
+ <button id="startRead10" class="primary10"><svg><use href="#mic"/></svg><span>ابدأ التلاوة</span></button>
+ <button id="detectLink10" class="link10">كاشف المقام · تحليل تجريبي ←</button>
+ </div>
+ <div id="reading10" hidden><div class="head10"><div><h1 id="readingTitle10"></h1><span id="micState10" role="status">بانتظار الميكروفون</span></div><button id="expandRead10" class="soft10">توسيع</button></div><div class="chartcard10"><canvas id="voiceChart10" aria-label="نغمة صوتك ودرجات المقام وتردداتها"></canvas><small>البداية من اليسار ← الزمن يتقدّم إلى اليمين</small></div><div class="cue10"><strong id="cueRead10" role="status"></strong><span id="pitchRead10"></span></div><div class="row10"><button id="hearPhrase10" class="soft10"><svg><use href="#play"/></svg><span>اسمع الجملة</span></button><button id="againRead10" class="soft10">من البداية</button></div><button id="stopRead10" class="primary10"><svg><use href="#stop"/></svg>إنهاء التلاوة</button><p class="sub10">الأسماء وفق التصوير التعليمي المختار. الضبط الربع تون تقريبي، ويتغيّر التردّد مع الطبقة.</p></div>
+ <p id="readMessage10" class="notice10" role="status"></p>
+</section>
+<section id="learn10" class="page10" hidden><div class="head10"><h1>تعلّم المقامات</h1><button id="progress10" class="soft10">تقدّمي</button></div><input id="searchLearn10" type="search" placeholder="ابحث عن مقام للتعلّم…" aria-label="البحث في المقامات"><div id="learnList10"></div></section>
+<section id="lesson10" class="page10" hidden><button id="backLearn10" class="link10">← جميع المقامات</button><h1 id="lessonTitle10"></h1><p id="lessonText10" class="sub10"></p><button id="hearLesson10" class="soft10"><svg><use href="#play"/></svg><span>مثال مسموع</span></button><h2>خطوات التدريب الخمس</h2><div id="lessonSteps10"></div><a id="sourceLesson10" target="_blank" rel="noreferrer">مرجع المقام ↗</a></section>
+<section id="prefs10" class="page10" hidden><h1>الإعدادات</h1><div class="card10"><h2>المظهر</h2><button id="theme10" class="soft10">تبديل الوضع الفاتح والداكن</button></div><div class="card10"><h2>البيانات والنسخ الاحتياطي</h2><p>تسجيلاتك وتقدّمك محفوظان في هذا المتصفّح على جهازك. النقل بين الأجهزة يدوي.</p><div class="row10"><button id="backup10" class="primary10">إنشاء نسخة احتياطية</button><button id="restore10" class="soft10">استعادة نسخة</button></div></div><details class="card10"><summary>عن التدريب والخصوصية</summary><p>يُحلّل صوتك على الجهاز. تحميل التلاوات والخطوط يحتاج الإنترنت. لا يقيّم التطبيق صحة التجويد أو الكلمات، وترجيح المقام تجريبي. أنشئ نسخة احتياطية قبل مسح بيانات المتصفح.</p><p>الإصدار ١٠ · واجهة مستوحاة من تصميمك في Stitch.</p><a href="https://www.maqamworld.com/ar/index.php" target="_blank" rel="noreferrer">عالم المقامات</a></details></section>
+
 <main><section id="hub7" hidden aria-label="الرئيسية">
  <div class="vista7">
   <svg class="sky7" viewBox="0 0 540 344" aria-hidden="true">
@@ -191,7 +209,19 @@
   <div class="sMeta"><span id="sSaved"></span><div class="sGroup"><button class="textbtn" id="star6">☆ أضف للمفضّلة</button><button class="textbtn" id="sRename">تعديل الاسم</button><button class="textbtn" id="sHistory">المحاولات</button></div></div>
   <details class="more" id="tagPanel6"><summary>تصنيف التلاوة وملاحظاتي</summary><label>المقام حسب اختياري<select id="tag6"></select></label><label>ملاحظاتي<textarea id="note6" maxlength="900"></textarea></label><div class="sGroup"><button id="saveTag6" class="mini5">حفظ</button><span id="tagDone6"></span></div></details>
   <div id="verse6" hidden><div class="q6" id="verseLines6"></div></div>
-  <div id="sCut" class="sBox"><section id="masterPanel9" hidden>
+  
+<section id="fullPanel10" hidden>
+ <div class="head10"><h1 id="fullTitle10"></h1><button class="soft10" id="expandWhole10">توسيع</button></div>
+ <div class="card10 fullControls10"><div class="row10"><button id="playWhole10" class="primary10">تشغيل</button><div class="seekWrap10"><input id="seek10" type="range" min="0" max="1" value="0" step=".05" dir="ltr" aria-label="موضع التشغيل"><div class="head10" dir="ltr"><span id="nowTime10">00:00</span><span id="fullLength10"></span></div></div><select id="speed10" aria-label="سرعة التشغيل" dir="ltr"><option value="1">1×</option><option value=".85">0.85×</option><option value=".7">0.7×</option><option value=".55">0.55×</option></select></div><audio id="audio10" preload="metadata" playsinline></audio><button id="cutWhole10" class="link10">✂ حدّد جزءًا للتدريب</button>
+ <div id="pickSegment10" hidden><div class="row10"><label>البداية بالثواني<input id="partFrom10" type="number" min="0" step=".1"></label><label>النهاية بالثواني<input id="partTo10" type="number" min="1" step=".1"></label></div><p id="partMsg10" class="notice10" role="status"></p><div class="row10"><button id="applyPart10" class="primary10">تطبيق</button><button id="cancelPart10" class="soft10">إلغاء</button></div></div></div>
+ <div class="chartcard10"><div class="head10 legend10"><span>● المسار المرجعي</span><span>● صوتك</span><small id="analysisFull10"></small></div><canvas id="wholeChart10" aria-label="مسار التسجيل ودرجات السلّم العربي والترددات"></canvas><small>الزمن يتقدّم من اليسار إلى اليمين</small></div>
+ <div class="cue10" aria-live="polite"><strong id="wholeCue10"></strong><span id="wholeHz10"></span></div>
+ <div class="row10"><button id="monitor10" class="primary10" aria-pressed="false">ابدأ التقليد</button><button id="echoWhole10" class="soft10">اسمع ثم ردّد</button></div>
+ <p id="fullStatus10" class="sub10" role="status"></p>
+ <details class="card10"><summary>السلّم والطبقة</summary><p class="sub10">اختر السلّم المرجعي للرسم. الاختيار اليدوي لا يثبت مقام التسجيل. يظهر صوتك بعد تعويض فرق الطبقة في وضع «من بدايتي».</p><div class="row10"><label>المقام<select id="wholeMode10"></select></label><label>درجة البداية بالهرتز<input id="wholeBase10" type="number" value="146.8" min="65" max="600" step=".1"></label><label>المقارنة<select id="relative10"><option value="auto">من بدايتي</option><option value="same">نفس طبقة القارئ</option></select></label></div></details>
+</section>
+
+<div id="sCut" class="sBox"><section id="masterPanel9" hidden>
  <div class="head9"><b>أتقن تلاوة</b><span id="masterStep9"></span><button class="textbtn" id="free9">محاكاة حرّة</button></div>
  <div id="flow9" aria-label="مراحل التدرّب"></div>
  <div class="head9"><h2 id="task9"></h2><button class="textbtn" id="edit9">تحديد الجملة</button></div>
@@ -488,6 +518,6 @@
 <script src="./studio.js"></script>
 <script src="./coach.js"></script>
 <script src="./app.js"></script>
-<script src="./install.js"></script>
+<script src="./axis10.js"></script><script src="./read10.js"></script><script src="./shell10.js"></script><script src="./install.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const files=["styles.css","audio-engine.js","academy.js","comparison.js","storage.js","melody.js","tracker.js","scales.js","training.js","studio.js","coach.js","app.js","install.js","index.html","icon192.png","icon512.png","manifest.webmanifest"],version='c403aad5351b4c42';
+const files=["academy.js","app.js","audio-engine.js","axis10.js","coach.js","comparison.js","icon192.png","icon512.png","index.html","install.js","manifest.webmanifest","melody.js","read10.js","scales.js","shell10.js","storage.js","studio.js","style10.css","styles.css","tracker.js","training.js"],version='468c6891de8d4da1';
 'use strict';
 const base=self.registration.scope,prefix='maqam-shell-'+base+'-',key=prefix+version;
 const shell=new Set(files.map(f=>new URL(f,base).href));
