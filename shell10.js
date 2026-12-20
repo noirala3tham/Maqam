@@ -38,9 +38,9 @@ function arrange10(){
  const result=$('sResult');
  details(result,'تفاصيل الأداء',['sMetrics','scores9','reportHelp9','insight6','verdict9']);
  const extra=document.createElement('div');extra.id='legacyExtra10';
- const more=details(extra,'خيارات التدريب',['tagPanel6','targetBox6']);
+ details(extra,'خيارات التدريب',['tagPanel6']);
  // Keep the working selected-phrase chart visible; only advanced controls collapse.
- more.removeChild($('targetBox6'));$('trimPanel9').after($('targetBox6'));$('sWork').append(extra);
+ $('sWork').append(extra);
  $('tagPanel6').open=true;
  const controls=document.createElement('details');controls.id='optionsShort10';controls.className='card10';controls.innerHTML='<summary>خيارات الجملة والطبقة</summary>';
  const target=$('targetBox6');while(target.nextElementSibling&&target.nextElementSibling!==controls)controls.append(target.nextElementSibling);
