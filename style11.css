@@ -1,0 +1,26 @@
+/* Small additions using the established Maqam 9 palette and layout. */
+#read10{padding:clamp(22px,4vw,48px);max-width:850px;margin:auto}
+#read10 #setup10,#read10 #reading10{display:grid;gap:16px}
+#read10 .card10,#fullPanel10 .card10,#read10 .chartcard10,#fullPanel10 .chartcard10{background:var(--card9,#fff);border:1px solid var(--line);border-radius:20px;padding:17px}
+#read10 .card10,#read10 .choices10{display:grid;gap:12px}
+#read10 .sub10,#fullPanel10 .sub10{color:var(--muted);line-height:1.7}
+#read10 .row10,#fullPanel10 .row10,#read10 .head10,#fullPanel10 .head10{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#read10 .row10>*{flex:1}#read10 select,#fullPanel10 select,#fullPanel10 input[type=number]{min-height:42px;border:1px solid var(--line);border-radius:11px;background:var(--card9,#fff);padding:7px;color:var(--ink)}
+#read10 #mode10{width:100%}#read10 #base10,#fullPanel10 #seek10{width:100%;accent-color:var(--emerald)}
+#read10 .choices10{grid-template-columns:repeat(2,minmax(0,1fr))}
+#read10 .choice10{background:var(--soft9,#ebf8f1);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:right;display:grid;gap:5px}
+#read10 .choice10[aria-pressed=true]{border:2px solid var(--emerald);color:var(--deep)}
+#read10 .choice10 span{font-size:.87rem;color:var(--muted)}
+#read10 .primary10,#fullPanel10 .primary10{background:var(--emerald);color:white;border-radius:12px;min-height:45px;padding:9px 17px}
+#read10 .soft10,#fullPanel10 .soft10,#read10 .link10,#fullPanel10 .link10{background:var(--soft9,#ebf8f1);color:var(--deep);border-radius:12px;padding:9px 14px;min-height:42px}
+#read10 .chartcard10 canvas,#fullPanel10 .chartcard10 canvas{width:100%;height:360px;display:block}
+#read10 .chartcard10 small,#fullPanel10 .chartcard10 small{color:var(--muted)}
+#read10 .cue10,#fullPanel10 .cue10{background:var(--soft9,#ebf8f1);border-radius:15px;padding:15px;display:grid;gap:5px;color:var(--deep)}
+#read10 .notice10,#fullPanel10 .notice10{color:#a04d13}
+#fullPanel10{display:grid;gap:13px;padding:14px 0}#fullPanel10 .seekWrap10{flex:1;min-width:120px}#fullPanel10 .seekWrap10 span{font-size:.78rem}#fullPanel10 .fullControls10 .row10{flex-wrap:nowrap}
+#fullPanel10 .legend10 span:first-child{color:#7a63a8}#fullPanel10 .legend10 span:nth-child(2){color:var(--emerald)}
+#fullPanel10 details summary{cursor:pointer;color:var(--deep);font-weight:700}#fullPanel10 details label{display:grid;gap:6px;flex:1}
+#backFull11{margin:0 0 14px}
+#sOpen #openRead11{display:flex;margin:0 auto 16px;background:var(--soft9,#ebf8f1);color:var(--deep);padding:12px 18px;border:1px solid var(--line);border-radius:14px}
+body.expanded10 #voiceChart10,body.expandedPlayer10 #wholeChart10{height:65vh}
+@media(max-width:600px){#read10{padding:17px 15px 100px}#read10 .choices10{grid-template-columns:1fr}#read10 .chartcard10 canvas,#fullPanel10 .chartcard10 canvas{height:330px}#fullPanel10 .fullControls10 .row10{gap:5px}#fullPanel10 #speed10{font-size:.84rem;padding:4px}}

@@ -1712,6 +1712,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFullMic
   refresh();
  }
  refresh();
- return {enter,openFull10,exitFull10,library10,start9,free9:()=>useMode9(false),radio8,storedPart6,demo7,resume7:loadRow,stopBank6,halt:haltStudio,fromFile:async(file)=>importAudio(file)};
+ return {enter,openFull10,exitFull10,start9,free9:()=>useMode9(false),radio8,storedPart6,demo7,resume7:loadRow,stopBank6,halt:haltStudio,fromFile:async(file)=>importAudio(file)};
 })();
 

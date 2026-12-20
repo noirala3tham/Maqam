@@ -716,7 +716,7 @@ function switchTo(page){bottom9(page);
  if(tab==='listen8')studio5.radio8.stop();if(tab==='detect')judge8.stop();
  if(document.body.classList.contains('stage7'))stage7(false);if(page==='hub7')dashboard7();
  if(tab==='training')studio5.stopBank6();
- if(tab==='ladder')ladder6.stop();
+ if(tab==='ladder')ladder6.stop();if(tab==='read10')readCoach10.stop();if(tab==='studio')studio5.exitFull10();
  if(tab==='studio')studio5.halt();
  cutAudio();cancelVoice();if(isActive())endLive();notify('');
  $(tab).hidden=true;tab=page;$(page).hidden=false;
@@ -728,7 +728,7 @@ function switchTo(page){bottom9(page);
  if(page==='learn'){drawPath();if(stage===2)resetCoach()}
  if(page==='training'&&!quiz)startRound();
  if(page==='detect'){drawTrack(held);drawDial();drawPitch(lastFrames);updateLink()}
- rise();if(document.body.classList.contains('ready10'))ui10(page);
+ rise();
 }
 function updateLink(){
  const known=analysis?.out?.[0]?.id;
