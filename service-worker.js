@@ -1,19 +1,29 @@
-const files=["academy.js","app.js","audio-engine.js","axis10.js","coach.js","comparison.js","icon192.png","icon512.png","index.html","install.js","manifest.webmanifest","melody.js","scales.js","shell11.js","storage.js","studio.js","style11.css","styles.css","tracker.js","training.js"],version='maqam14-no-live-20261222';
 'use strict';
-const base=self.registration.scope,prefix='maqam-shell-'+base+'-',key=prefix+version;
+const version='maqam15-fresh-20261222',base=self.registration.scope,prefix='maqam-shell-'+base+'-',key=prefix+version;
+const files=["academy.js","app.js","audio-engine.js","axis10.js","coach.js","comparison.js","icon192.png","icon512.png","index.html","install.js","manifest.webmanifest","melody.js","scales.js","shell11.js","storage.js","studio.js","style11.css","styles.css","tracker.js","training.js"];
 const shell=new Set(files.map(f=>new URL(f,base).href));
-self.addEventListener('install',event=>event.waitUntil(caches.open(key).then(c=>c.addAll([...shell].map(url=>typeof Request==='undefined'?url:new Request(url,{cache:'reload'}))).then(()=>self.skipWaiting?.()))));
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(key);
+ await Promise.allSettled([...shell].map(url=>cache.add(new Request(url,{cache:'reload'}))));
+ await self.skipWaiting();
+})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==key)await caches.delete(k);
  await self.clients.claim();
+ const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+ for(const client of windows)if(client.url.startsWith(base))try{await client.navigate(client.url)}catch{}
 })()));
-self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET')return;
- const u=new URL(e.request.url);
- if(u.origin!==self.location.origin)return;
- if(e.request.mode==='navigate')u.search='';
- const file=u.href===base?base+'index.html':u.href;
- if(!shell.has(file))return;
- e.respondWith(caches.open(key).then(async c=>(await c.match(file))||fetch(e.request)));
+self.addEventListener('fetch',event=>{
+ const req=event.request;
+ if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;
+ const url=new URL(req.url);
+ if(req.mode==='navigate'){
+  event.respondWith(fetch(new Request(req,{cache:'no-store'})).then(response=>{
+   if(response.ok)caches.open(key).then(cache=>cache.put(base+'index.html',response.clone())).catch(()=>{});
+   return response;
+  }).catch(()=>caches.open(key).then(cache=>cache.match(base+'index.html'))));
+  return;
+ }
+ if(!shell.has(url.href))return;
+ event.respondWith(caches.open(key).then(async cache=>(await cache.match(req))||fetch(req)));
 });
-

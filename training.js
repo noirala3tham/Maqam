@@ -441,5 +441,5 @@ function expanded6(r,frames){
   b.textContent=q.l.name;b.onclick=()=>ladder6.open(s6List.indexOf(q.l));buttons.append(b);
  }
 }
-$('shortcut6').onclick=()=>switchTo('ladder');
+
 
