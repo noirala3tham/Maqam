@@ -173,7 +173,7 @@ function renderFive12(r){
  if(!r?.ranking?.length)return;
  for(const item of shares12(r)){
   const card=document.createElement('div'),name=document.createElement('b'),score=document.createElement('small'),bar=document.createElement('span');
-  name.textContent=modes[item.id].name;score.textContent=item.percent+'٪ من الترجيحات الثمانية';bar.className='matchBar12';bar.style.setProperty('--match',item.percent+'%');
+  name.textContent=modes[item.id].name;score.textContent=item.percent+'٪';bar.className='matchBar12';bar.style.setProperty('--match',item.percent+'%');
   card.append(name,score,bar);root.append(card);
  }
 }
