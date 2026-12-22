@@ -162,6 +162,21 @@ function displayResult(result){
  result.sections.forEach((s,k)=>entry(k,clock(s.start*hop)+' – '+clock(s.end*hop),summary(s.result)));
  $('pieceHelp').textContent=audio?'اختر جزءًا لمراجعة نتيجته وضبط المشغّل على بدايته.':'اختر جزءًا لمراجعة نتيجته. لا يُخزّن صوت الميكروفون.';
 }
+function shares12(r){
+ if(!r?.ranking||r.ranking.length<5)return [];
+ const top=r.ranking[0].s,weights=r.ranking.map(x=>Math.exp(Math.max(-18,Math.min(0,(x.s-top)*4))));
+ const sum=weights.reduce((a,b)=>a+b,0)||1;
+ return r.ranking.slice(0,5).map((x,i)=>({id:x.id,percent:Math.round(weights[i]*100/sum)}));
+}
+function renderFive12(r){
+ const root=$('best');root.replaceChildren();
+ if(!r?.ranking?.length)return;
+ for(const item of shares12(r)){
+  const card=document.createElement('div'),name=document.createElement('b'),score=document.createElement('small'),bar=document.createElement('span');
+  name.textContent=modes[item.id].name;score.textContent=item.percent+'٪ من الترجيحات الثمانية';bar.className='matchBar12';bar.style.setProperty('--match',item.percent+'%');
+  card.append(name,score,bar);root.append(card);
+ }
+}
 function report(r,done=false,manual=false){
 
  if(done&&!manual){
@@ -189,7 +204,8 @@ function report(r,done=false,manual=false){
  const part=segment===-1?null:fullAnalysis.sections[segment];
  const scope=part?'الجزء '+(segment+1):mode==='file'?'التسجيل كاملًا':done?'الاستماع كاملًا':'تحليل مباشر';
  const subject=locked?'مقارنة يدوية للسلّم':scope;
- $('best').hidden=!r?.ranking||!r.out;
+ $('best').hidden=!r?.ranking;
+ renderFive12(r);
  if(r?.out){
   const a=modes[r.out[0].id].name;
   $('compare').textContent='سماع درجات '+a;
@@ -199,12 +215,7 @@ function report(r,done=false,manual=false){
    const msg=r.weak?'الترجيح ضعيف. أقرب احتمال آخر هو '+b+'. '+(done?'جرّب جملة أطول بصوت منفرد.':'أكمل جملتك حتى الوقف.'):tail;
    setHeadline(subject,r.mixed?'تغيّر الترجيح بين الأجزاء':r.conflict?'الترجيح غير مستقر':r.weak?'المقام غير محسوم':'الأقرب إلى '+a,r.mixed?'راجع الأجزاء منفردة. اختلاف الترجيحات لا يثبت انتقالًا مقاميًا.':r.conflict?'اختلفت المقاطع المتداخلة. راجع الجملة والقرار قبل اعتماد النتيجة.':r.weak?'تتقارب الاحتمالات. استمع للخيارات وجرّب جملة أطول تنتهي بوقفة واضحة.':msg);
    $('quality').textContent=r.weak?'ترجيح ضعيف':'تقدير آلي';
-   const titles=['الأقرب','الثاني','الثالث'];
-   $('best').replaceChildren();
-   r.ranking.forEach((item,k)=>{
-    const el=document.createElement('div'),label=document.createElement('small'),name=document.createElement('b');
-    label.textContent=titles[k];name.textContent=modes[item.id].name;el.append(label,name);$('best').append(el);
-   });
+
   }else{
    $('quality').textContent='مقارنة الفواصل';
    setHeadline(subject,'الأقرب إلى '+a,locked?'عند اعتماد القرار الذي اخترته، تتوافق الفواصل مع سلّم '+a+'.':'تظهر درجات متتابعة قريبة من سلّم '+a+'. يبقى التقدير مبدئيًا.');
@@ -721,7 +732,7 @@ function switchTo(page){bottom9(page);
  cutAudio();cancelVoice();if(isActive())endLive();notify('');
  $(tab).hidden=true;tab=page;$(page).hidden=false;
  all('nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- if(page==='studio')studio5.enter();
+ if(page==='studio')studio5.enter();if(page==='read10')voiceKeys12.refresh();
  if(page==='listen8')studio5.radio8.enter();if(page==='coach8')coach8();
  if(page==='ladder')ladder6.draw();
  if(page==='guide')drawAtlas();

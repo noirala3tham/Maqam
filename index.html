@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f8f6">
 <meta name="description" content="تعلّم المقامات بالمقارنة والترديد وتدريب السمع، وحلّل صوتك من الميكروفون أو من ملف.">
-<title>مَقام | تدريب التلاوة والإنشاد ٩</title>
+<title>مَقام | تدريب التلاوة والإنشاد</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2306836a'/%3E%3Cpath d='M8 18v5m6-11v16m6-21v26m6-21v16m6-10v5' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./styles.css"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon192.png"><link rel="apple-touch-icon" href="./icon192.png">
 <link rel="stylesheet" href="./style11.css"></head>
@@ -47,15 +47,21 @@
  </nav>
  <div class="tools"><button id="theme7" class="ico" aria-label="الوضع الليلي" title="الوضع الليلي"><svg><use href="#moon7"/></svg></button><button class="ico" data-dialog="manual" aria-label="طريقة الاستخدام" title="طريقة الاستخدام"><svg><use href="#help"/></svg></button><button class="ico" data-dialog="preferences" aria-label="الإعدادات" title="الإعدادات"><svg><use href="#gear"/></svg></button></div>
 </header>
-<main><section id="read10" class="paper readPage11" hidden>
- <div id="setup10"><h1>اقرأ على مقامك</h1><p class="sub10">اختر المقام وابدأ التلاوة أو الإنشاد مع متابعة بصرية لنغمة صوتك.</p>
- <div class="card10"><label for="mode10">المقام</label><select id="mode10"></select><p id="modeTip10" class="sub10"></p></div>
- <div class="choices10" role="group" aria-label="نوع التدريب"><button id="free10" class="choice10" aria-pressed="true"><b>تلاوة حرّة</b><span>شاهد مكان صوتك على سلّم المقام أثناء القراءة أو الإنشاد.</span></button><button id="guided10" class="choice10" aria-pressed="false"><b>ساعدني أدخل المقام</b><span>اسمع جملة تعليمية قصيرة، ثم اتبع درجاتها بصوتك.</span></button></div>
- <div class="card10"><div class="head10"><b>درجة البداية</b><bdi id="baseText10"></bdi></div><input id="base10" type="range" min="78" max="320" step=".1" value="146.8" dir="ltr" aria-label="تردد درجة البداية"><div class="row10"><button id="hearBase10" class="soft10"><svg><use href="#play"/></svg><span>اسمع البداية</span></button><button id="calibrate10" class="soft10"><svg><use href="#mic"/></svg><span>اضبطها على صوتي</span></button></div><p id="calNote10" class="sub10">اختر طبقة مريحة. يمكنك خفض السلّم أو رفعه.</p></div>
- <button id="startRead10" class="primary10"><svg><use href="#mic"/></svg><span>ابدأ التلاوة</span></button>
- <button id="detectLink10" class="link10">كاشف المقام · تحليل تجريبي ←</button>
+<main><section id="read10" class="paper readPage11" hidden aria-label="تلاوة حية">
+ <div id="setup10"><h1>تلاوة حية</h1><p class="sub10">اقرأ أو أنشد بصوتك الطبيعي. بعد جملة كافية نعرض أقرب المقامات، ثم اختر مقامًا تريد تجربة الانتقال إليه.</p>
+  <details class="card10"><summary>ضبط طبقة الركوز اختياريًا</summary><label for="base10">درجة البداية <bdi id="baseText10"></bdi></label><input id="base10" type="range" min="78" max="320" step=".1" value="146.8" dir="ltr"><p class="sub10">سنقدّر الركوز من صوتك إن أمكن. حرّك المؤشر إذا أردت طبقة مريحة أخرى.</p></details>
+  <button id="startRead10" class="primary10"><svg><use href="#mic"/></svg><span>ابدأ التلاوة الحية</span></button>
+  <p class="sub10">التحليل يتم على جهازك. لا يُحفظ تسجيل الميكروفون.</p>
  </div>
- <div id="reading10" hidden><div class="head10"><div><h1 id="readingTitle10"></h1><span id="micState10" role="status">بانتظار الميكروفون</span></div><button id="expandRead10" class="soft10">توسيع</button></div><div class="chartcard10"><canvas id="voiceChart10" aria-label="نغمة صوتك ودرجات المقام وتردداتها"></canvas><small>البداية من اليسار ← الزمن يتقدّم إلى اليمين</small></div><div class="cue10"><strong id="cueRead10" role="status"></strong><span id="pitchRead10"></span></div><div class="row10"><button id="hearPhrase10" class="soft10"><svg><use href="#play"/></svg><span>اسمع الجملة</span></button><button id="againRead10" class="soft10">من البداية</button></div><button id="stopRead10" class="primary10"><svg><use href="#stop"/></svg>إنهاء التلاوة</button><p class="sub10">الأسماء وفق التصوير التعليمي المختار. الضبط الربع تون تقريبي، ويتغيّر التردّد مع الطبقة.</p></div>
+ <div id="reading10" hidden><div class="head10"><div><h1>أين صوتك الآن؟</h1><span id="micState10" role="status">بانتظار الميكروفون</span></div><button id="expandRead10" class="soft10">توسيع الرسم</button></div>
+  <div class="card10"><strong id="currentMaqam12">أستمع إلى جملتك…</strong><p id="currentHelp12" class="sub10">أكمل الصعود والهبوط حتى تتضح الدرجات والوقفة.</p><div id="liveFive12" class="fiveLive12" role="group" aria-label="أقرب خمسة مقامات"></div></div>
+  <div class="card10"><h2>إلى أي مقام تريد الانتقال؟</h2><p class="sub10">الاقتراحات تدريبات على الدرجات، وليست حكمًا بأنك دخلت المقام.</p><div id="destinations12" class="destinations12"></div><p id="transition12" class="sub10" role="status"></p><button id="resetTransition12" class="soft10" hidden>أعد المسار من أوله</button></div>
+  <details class="card10" id="voicePanel12"><summary>مفاتيح صوت بشري من تلاوة قارئ</summary><p class="sub10">اختر تلاوة محفوظة في مكتبتك أو ملفًا بصوت قارئ منفرد. نستخرج منها مقاطع قصيرة على درجات واضحة دون تغيير طبقتها. قد لا تتوفر كل الدرجات في التسجيل، ولا نغيّر طبقة صوت القارئ أو ننسب للتسجيل مقامًا دون تحقق.</p><div class="row10"><button id="quickHuman12" class="soft10">جرّب تلاوة المنشاوي البشرية</button><label>من مكتبتي<select id="voiceSaved12"><option value="">اختر تلاوة محفوظة</option></select></label><label class="soft10">اختر ملف تلاوة<input id="voiceFile12" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.opus,.aac,.webm"></label></div><p id="voiceState12" class="sub10" role="status">اختر مقام الانتقال وتسجيل قارئ لتفعيل المفاتيح المتاحة.</p><div id="degreeKeys12" class="degreeKeys12"></div><small>المثال المتاح عند الاتصال من <a href="https://alquran.cloud/cdn" target="_blank" rel="noreferrer">Al Quran Cloud</a>؛ يعمل استخدام ملفاتك محليًا.</small></details>
+  <div class="chartcard10"><div class="head10"><b>صوتك وخطّ الدرجة المستهدفة</b><button id="helpAxis12" class="link10">معاني الألوان</button></div><canvas id="voiceChart10" aria-label="محور الدرجات العربية والترددات ومسار التلاوة"></canvas><small>الأخضر صوتك · البنفسجي مسار التدريب · الخطوط الأفقية درجات السلّم</small></div>
+  <div class="cue10" aria-live="polite"><strong id="cueRead10"></strong><span id="pitchRead10"></span></div>
+  <div class="row10"><button id="humanRef12" class="soft10"><svg><use href="#headset"/></svg>استمع إلى تلاوة بشرية</button><button id="stopRead10" class="primary10"><svg><use href="#stop"/></svg>إنهاء التلاوة</button></div>
+  <p class="sub10">لا توجد آلات أو نغمات مُولّدة هنا. المرجع الصوتي تلاوة بشرية؛ لا ننسب لها مقامًا محددًا بلا تحقق.</p>
+ </div>
  <p id="readMessage10" class="notice10" role="status"></p>
 </section>
 <section id="hub7" hidden aria-label="الرئيسية">
@@ -296,7 +302,7 @@
 
  <section class="paper detector" id="detect" hidden aria-label="كاشف المقام">
   <div class="intro">
-   <div class="kicker"><svg><use href="#sound"/></svg><span id="caption">كاشف المقامات · الإصدار ٩</span></div>
+   <div class="kicker"><svg><use href="#sound"/></svg><span id="caption">كاشف المقامات · ترجيح حي</span></div>
    <h1 id="headline" aria-live="polite">ما مقام صوتك؟</h1>
    <p id="desc">اقرأ أو أنشد بصوتك الطبيعي لمدة 20 إلى 30 ثانية، ثم اضغط «إنهاء الاستماع» لترى نتيجة الجلسة كاملة.</p>
   </div>
@@ -317,7 +323,7 @@
    </div>
   </div>
   <div class="results">
-   <div id="best" role="group" aria-label="ترتيب المقامات" hidden></div>
+   <div id="best" role="group" aria-label="أقرب خمسة مقامات" hidden></div><p id="sharesNote12" class="tiny">النسبة حصة نسبية من ترجيحات المقامات الثمانية، وليست احتمالًا مؤكدًا لصحة المقام.</p>
    <div class="line"><h2>مسار نبرة الصوت <button class="bare" data-dialog="about" aria-label="حدود التحليل" title="حدود التحليل"><svg><use href="#info"/></svg></button></h2><span id="quality">بانتظار الصوت</span></div>
    <div class="plot">
     <canvas id="pitchGraph" width="860" height="244" aria-label="تردّد الصوت مع الزمن من اليسار إلى اليمين"></canvas>
@@ -433,7 +439,7 @@
 </section>
 
  <div id="alert" role="alert" hidden></div>
-<div id="dock9" role="navigation" aria-label="اختصارات"><button data-page="hub7"><svg><use href="#house7"/></svg>الرئيسية</button><button id="teacher9"><svg><use href="#mic"/></svg>أتقن تلاوة</button><button id="jumpScale9"><svg><use href="#bars"/></svg>السلّم</button><button id="jumpCoach9"><svg><use href="#timer"/></svg>مدرّبي</button><button id="more9" aria-expanded="false"><i>•••</i>المزيد</button></div></main>
+<div id="dock9" role="navigation" aria-label="اختصارات"><button data-page="hub7"><svg><use href="#house7"/></svg>الرئيسية</button><button id="teacher9"><svg><use href="#mic"/></svg>أتقن تلاوة</button><button id="jumpScale9"><svg><use href="#bars"/></svg>السلّم</button><button id="jumpDetect12" data-page="detect"><svg><use href="#sound"/></svg>الكاشف</button><button id="more9" aria-expanded="false"><i>•••</i>المزيد</button></div></main>
 <footer><svg><use href="#shield"/></svg><span>صوتك يبقى على جهازك. جلب التلاوات ونصّ الآيات يتطلّب الاتصال بالمصادر الخارجية.</span></footer>
 </div>
 <dialog id="quickStart" aria-labelledby="quickName">
@@ -511,6 +517,6 @@
 <script src="./studio.js"></script>
 <script src="./coach.js"></script>
 <script src="./app.js"></script>
-<script src="./axis10.js"></script><script src="./read10.js"></script><script src="./shell11.js"></script><script src="./install.js"></script>
+<script src="./axis10.js"></script><script src="./read10.js"></script><script src="./voice12.js"></script><script src="./shell11.js"></script><script src="./install.js"></script>
 </body>
 </html>

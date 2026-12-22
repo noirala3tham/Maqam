@@ -1,99 +1,135 @@
 'use strict';
 const readCoach10=(()=>{
- let session=null,ticket=0,guided=false,points=[],position=0,hold=null,last=0,canvas=$('voiceChart10'),lastPitch=null,paused=false,started=0,cal=false,calValues=[];
- const config=()=>({mode:+$('mode10').value,base:+$('base10').value});
- const phrase=()=>[0,1,2,3,2,1,0];
- function cue(main,info=''){$('cueRead10').textContent=main;$('pitchRead10').textContent=info}
- function choose(on){guided=on;$('free10').setAttribute('aria-pressed',!on);$('guided10').setAttribute('aria-pressed',on);$('startRead10').querySelector('span').textContent=on?'ابدأ تدريب الدخول':'ابدأ التلاوة'}
- function update(){
-  const {mode,base}=config();$('baseText10').textContent=base.toFixed(1)+' Hz';$('modeTip10').textContent=s6List[mode].tip;
-  try{localStorage.setItem('maqam10.read',JSON.stringify(config()))}catch{}
+ const $id=id=>document.getElementById(id);
+ let session=null,ticket=0,points=[],frames=[],lastPitch=null,started=0,lastFrame=0,lastAnalysis=0;
+ let detected=-1,candidate=-1,candidateCount=0,target=-1,step=0,heldAt=null,manualBase=false,rootMeasured=false;
+ const steps=[0,1,2,3,2,1,0],labels=['الأولى','الثانية','الثالثة','الرابعة'];
+ const base=()=>+$id('base10').value;
+ const cents=hz=>6900+1200*Math.log2(hz/440);
+ const hz=c=>440*2**((c-6900)/1200);
+ const modeName=i=>modes[i]?.name||'غير محدد';
+ function message(main,detail=''){$id('cueRead10').textContent=main;$id('pitchRead10').textContent=detail}
+ function baseText(){ $id('baseText10').textContent=base().toFixed(1)+' Hz'+(rootMeasured&&!manualBase?' · تقدير الركوز':' · طبقة يدوية') }
+ function difference(from,to){
+  if(from<0||to<0)return 'أكمل جملة فيها صعود وهبوط حتى أحدد نقطة انطلاق مناسبة.';
+  const a=modes[from].degrees[0],b=modes[to].degrees[0],changes=[];
+  for(let i=1;i<4;i++){const d=b[i]-a[i];if(Math.abs(d)>=45)changes.push('في الدرجة '+labels[i]+' '+(d>0?'ارفعها':'اخفضها')+' نحو '+Math.abs(d)+' سنت')}
+  return 'من '+modeName(from)+' إلى '+modeName(to)+': ثبّت القرار على طبقة مريحة؛ '+(changes.length?changes.join('، ثم '):'البداية متقاربة، فأكمل المسار حتى الوقفة')+'. هذا مسار تدريب، وليس إثبات انتقال مقامي.';
+ }
+ function transitionDistance(from,to){const a=modes[from].degrees[0],b=modes[to].degrees[0];return [1,2,3].reduce((n,i)=>n+Math.abs(a[i]-b[i]),0)}
+ function renderDestinations(){
+  const box=$id('destinations12');box.replaceChildren();
+  if(detected<0){box.textContent='ستظهر الخيارات بعد أن تتضح الجملة.';return}
+  const order=modes.map((_,i)=>i).filter(i=>i!==detected).sort((a,b)=>transitionDistance(detected,a)-transitionDistance(detected,b));
+  order.forEach((i,k)=>{
+   const b=document.createElement('button');b.type='button';b.textContent=modes[i].name;
+   if(k<3){const small=document.createElement('small');small.textContent=' · أقرب درجات';b.append(small)}
+   b.setAttribute('aria-pressed',String(target===i));b.onclick=()=>selectTarget(i);box.append(b);
+  });
+  $id('transition12').textContent=target>=0?difference(detected,target):'اختر مقامًا لترى كيف تتغير درجات المطلع، ثم اتبع الخط البنفسجي بصوتك.';
+ }
+ function selectTarget(i){
+  target=i;step=0;heldAt=null;$id('resetTransition12').hidden=false;
+  renderDestinations();if(typeof voiceKeys12!=='undefined')voiceKeys12.render();message('ابدأ بدرجة القرار','ثم اتبع الخط البنفسجي. يمكنك تغيير طبقة الركوز لتناسب صوتك.');draw();
  }
  function draw(){
-  const {mode,base}=config(),rows=scaleRows10(mode,base),pitch=lastPitch;
-  const close=pitch?rows.reduce((a,b)=>Math.abs(a.c-pitch)<Math.abs(b.c-pitch)?a:b):null;
-  const ctx=grid10(canvas,rows,{active:close}),{g,x,y,left,w,h}=ctx,time=(performance.now()-started)/1000;
-  if(guided){
-   const steps=phrase(),root=6900+1200*Math.log2(base/440),notes=s6List[mode].notes;
-   const dx=(w-left-12)/steps.length;
-   for(let j=0;j<steps.length;j++){
-    const Y=y(root+notes[steps[j]]),X=left+j*dx;
-    g.strokeStyle=j===position?'#c99a2e':'#7a63a8';g.lineWidth=j===position?5:3;g.beginPath();g.moveTo(X+2,Y);g.lineTo(X+dx-3,Y);g.stroke();
+  const canvas=$id('voiceChart10'),root=cents(base()),activeMode=target>=0?target:detected;
+  const rows=activeMode<0?[]:scaleRows10(activeMode,base(),{lo:-1200,hi:2400});
+  const near=lastPitch==null||!rows.length?null:rows.reduce((a,b)=>Math.abs(a.c-lastPitch)<Math.abs(b.c-lastPitch)?a:b);
+  const ctx=grid10(canvas,rows,{low:root-520,high:root+1690,active:near}),{g,x,y,left,w}=ctx;
+  const now=(performance.now()-started)/1000,a=Math.max(0,now-10),b=a+10;
+  trace10(ctx,points,{a,b,color:'#078b67'});
+  if(target>=0){
+   const ns=modes[target].degrees[0],dx=(w-left-14)/steps.length;
+   for(let i=0;i<steps.length;i++){const Y=y(root+ns[steps[i]]),X=left+i*dx;
+    g.strokeStyle=i===step?'#7455a9':'#ad9ac8';g.lineWidth=i===step?5:3;
+    g.beginPath();g.moveTo(X+3,Y);g.lineTo(X+dx-4,Y);g.stroke();
    }
-   if(pitch!=null){const X=left+Math.min(position,steps.length-1)*dx+dx*.5;g.fillStyle=close&&Math.abs(pitch-close.c)<=42?'#0e6b52':'#d97724';g.beginPath();g.arc(X,y(pitch),6,0,Math.PI*2);g.fill()}
-  }else{
-   const a=Math.max(0,time-10),b=a+10;trace10(ctx,points,{a,b,color:'#0e6b52'});
-   if(pitch!=null){g.fillStyle='#0e6b52';g.beginPath();g.arc(x(time,a,b),y(pitch),6,0,Math.PI*2);g.fill()}
-  }
+   if(lastPitch!=null&&step<steps.length){g.fillStyle='#bf7515';g.beginPath();g.arc(left+(step+.5)*dx,y(lastPitch),6,0,Math.PI*2);g.fill()}
+  }else if(lastPitch!=null){g.fillStyle='#007960';g.beginPath();g.arc(x(now,a,b),y(lastPitch),6,0,Math.PI*2);g.fill()}
  }
- function stop(message=''){
-  ticket++;const old=session;session=null;cal=false;paused=false;lastPitch=null;
+ function stop(note=''){
+  ticket++;const old=session;session=null;lastPitch=null;heldAt=null;if(typeof voiceKeys12!=='undefined')voiceKeys12.stop();
   if(old){cancelAnimationFrame(old.frame);old.stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});try{old.source?.disconnect();old.analyser?.disconnect()}catch{}}
-  $('reading10').hidden=true;$('setup10').hidden=false;
-  $('startRead10').disabled=false;$('calibrate10').disabled=false;
+  $id('setup10').hidden=false;$id('reading10').hidden=true;$id('startRead10').disabled=false;
   document.body.classList.remove('expanded10');
-  if(message)$('readMessage10').textContent=message;
+  if(note)$id('readMessage10').textContent=note;
  }
- async function start(measure=false){
-  stop();cutAudio();const job=++ticket;cal=measure;const {mode,base}=config();
-  $('setup10').hidden=true;$('reading10').hidden=false;$('startRead10').disabled=true;
-  $('readingTitle10').textContent=measure?'قياس نغمة البداية':s6List[mode].name;
-  $('hearPhrase10').hidden=measure;$('againRead10').hidden=measure||!guided;
-  $('readMessage10').textContent='';$('micState10').textContent='بانتظار إذن الميكروفون';
-  cue(measure?'همهم بنغمة مريحة':'اسمح باستخدام الميكروفون');started=performance.now();points=[];position=0;hold=null;calValues=[];last=0;draw();
-  if(!navigator.mediaDevices?.getUserMedia||!window.isSecureContext){stop('الميكروفون يحتاج إلى متصفّح يدعم التسجيل واتصال HTTPS.');return}
+ function classify(now){
+  if(now-lastAnalysis<1200)return;lastAnalysis=now;
+  const r=detectPitch(frames);
+  const shares=shares12(r),list=$id('liveFive12');list.replaceChildren();
+  if(shares.length)for(const one of shares){const row=document.createElement('div'),name=document.createElement('b'),percent=document.createElement('small');
+   name.textContent=modeName(one.id);percent.textContent=one.percent+'٪';row.append(name,percent);list.append(row)}
+  const credible=r?.out?.[0]?.id!=null&&!r.weak&&!r.mixed&&!r.conflict&&r.voiced>=7.5&&r.distinct>=4;
+  if(credible){
+   const id=r.out[0].id;
+   if(id===candidate)candidateCount++;else{candidate=id;candidateCount=1}
+   if(candidateCount>=2&&detected!==id){detected=id;step=0;heldAt=null;renderDestinations()}
+   if(Number.isFinite(r.root)&&!manualBase&&!rootMeasured){
+    let v=hz(r.root);while(v>320)v/=2;while(v<78)v*=2;
+    $id('base10').value=v.toFixed(1);rootMeasured=true;baseText();
+   }
+  }else{candidate=-1;candidateCount=0}
+  $id('currentMaqam12').textContent=detected<0?'لم يتضح المقام بعد':credible?'الأقرب الآن: '+modeName(detected):'الأقرب سابقًا: '+modeName(detected)+' · الترجيح الآن غير محسوم';
+  $id('currentHelp12').textContent=shares.length?'النسب حصص نسبية من ثمانية ترجيحات، وليست يقينًا. يتغير الترجيح مع الجملة والوقفة.':'أكمل جملة أطول بصوت منفرد، مع صعود وهبوط ووقفة واضحة.';
+ }
+ async function start(){
+  stop();cutAudio();const job=++ticket;
+  points=[];frames=[];detected=-1;candidate=-1;candidateCount=0;target=-1;step=0;heldAt=null;rootMeasured=false;lastFrame=0;lastAnalysis=0;
+  started=performance.now();$id('setup10').hidden=true;$id('reading10').hidden=false;$id('startRead10').disabled=true;
+  $id('currentMaqam12').textContent='أستمع إلى جملتك…';$id('liveFive12').replaceChildren();$id('resetTransition12').hidden=true;
+  $id('readMessage10').textContent='';$id('micState10').textContent='بانتظار إذن الميكروفون';
+  renderDestinations();message('اقرأ بصوتك الطبيعي','ستظهر الترجيحات بعد جملة كافية.');draw();
+  if(!navigator.mediaDevices?.getUserMedia||!window.isSecureContext){stop('الميكروفون يحتاج HTTPS ومتصفحًا يدعم التسجيل.');return}
+  let stream;
   try{
    const ac=audioContext();await ac.resume();
-   const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:false,autoGainControl:false}});
+   stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
    if(job!==ticket){stream.getTracks().forEach(t=>t.stop());return}
-   const pitch=makePitch(ac.sampleRate,.002),analyser=ac.createAnalyser(),source=ac.createMediaStreamSource(stream);
-   analyser.fftSize=Math.max(2048,2**Math.ceil(Math.log2(pitch.size)));source.connect(analyser);
-   const state=session={stream,source,analyser,frame:null},samples=new Float32Array(analyser.fftSize),root=6900+1200*Math.log2(base/440),seq=phrase(),notes=s6List[mode].notes;
-   stream.getTracks()[0].onended=()=>{if(session===state)stop('انقطع الميكروفون. يمكنك المحاولة مجددًا.')};
-   $('micState10').textContent='● الميكروفون يعمل · التحليل على جهازك';cue('بانتظار نغمة واضحة');
+   const detector=makePitch(ac.sampleRate,.002),analyser=ac.createAnalyser(),source=ac.createMediaStreamSource(stream);
+   analyser.fftSize=Math.max(2048,2**Math.ceil(Math.log2(detector.size)));source.connect(analyser);
+   const state=session={stream,source,analyser,frame:0},samples=new Float32Array(analyser.fftSize);
+   stream.getTracks()[0].onended=()=>{if(session===state)stop('انقطع الميكروفون. يمكنك البدء مجددًا.')};
+   $id('micState10').textContent='● الميكروفون يعمل · الصوت لا يغادر جهازك';
    function frame(){
     if(session!==state)return;
-    const now=performance.now();state.frame=requestAnimationFrame(frame);if(now-last<38)return;last=now;
-    if(paused){lastPitch=null;draw();return}
-    analyser.getFloatTimeDomainData(samples);const p=pitch.read(samples,samples.length-pitch.size),t=(now-started)/1000;
-    lastPitch=p?.cents??null;points.push(p?{t,c:p.cents}:null);if(points.length>300)points.shift();
-    if(cal){
-     if(p)calValues.push(p.hz);
-     cue('همهم بنغمة مريحة',p?p.hz.toFixed(1)+' Hz':'بانتظار صوت واضح');
-     if(t>=5){
-      const sorted=calValues.sort((a,b)=>a-b);if(sorted.length<25){stop('لم تتضح النغمة. حاول مجددًا في مكان هادئ.');return}
-      let measured=middleNumber(sorted);while(measured>320)measured/=2;while(measured<78)measured*=2;
-      $('base10').value=measured.toFixed(1);update();stop('ضُبطت البداية على '+measured.toFixed(1)+' هرتز. عدّلها إذا لم تكن مريحة.');return;
-     }
-    }else if(!p){hold=null;cue('بانتظار نغمة واضحة','اقرأ بصوت منفرد أو همهم بهدوء.')}
-    else if(guided){
-     const target=root+notes[seq[position]],diff=p.cents-target,good=Math.abs(diff)<=42;
-     if(!good)hold=null;else if(hold==null)hold=now;
-     cue(direction6(diff,42),nameNote10(notes[seq[position]]+(tonicNames10[mode]||0))+' · '+(base*2**(notes[seq[position]]/1200)).toFixed(1)+' Hz');
-     if(hold!=null&&now-hold>520){position++;hold=null;if(position===seq.length){log6.log('scale',seq.length,seq.length,mode,0,{drill:'entry10'});stop('أكملت الجملة التعليمية. جرّب تطبيق حركتها في تلاوتك.');return}}
-    }else{
-     const rows=scaleRows10(mode,base,{lo:-1200,hi:2400}),near=rows.reduce((a,b)=>Math.abs(a.c-p.cents)<Math.abs(b.c-p.cents)?a:b);
-     cue(Math.abs(p.cents-near.c)<=42?'قريب من '+near.name:'بين درجات السلّم',p.hz.toFixed(1)+' Hz · '+(Math.round(p.cents-near.c)>0?'+':'')+Math.round(p.cents-near.c)+' سنت عن '+near.name);
+    const now=performance.now();state.frame=requestAnimationFrame(frame);
+    if(now-lastFrame<38)return;lastFrame=now;
+    if(typeof voiceKeys12!=='undefined'&&voiceKeys12.playing()){lastPitch=null;heldAt=null;draw();return}
+    analyser.getFloatTimeDomainData(samples);
+    const p=detector.read(samples,samples.length-detector.size),t=(now-started)/1000;
+    lastPitch=p?.cents??null;points.push(p?{t,c:p.cents}:null);if(points.length>380)points.shift();
+    frames.push(p);if(frames.length>780)frames.shift();
+    if(frames.length>70)classify(now);
+    if(!p){heldAt=null;message('أنتظر نغمة واضحة','قرّب الميكروفون واقرأ بصوت منفرد.')}
+    else if(target>=0&&step<steps.length){
+     const expected=cents(base())+modes[target].degrees[0][steps[step]],delta=p.cents-expected;
+     const correct=Math.abs(delta)<=48;
+     if(!correct)heldAt=null;else if(heldAt==null)heldAt=now;
+     message(direction6(delta,48)+' · الدرجة '+(step+1),p.hz.toFixed(1)+' Hz · الهدف '+hz(expected).toFixed(1)+' Hz');
+     if(heldAt!=null&&now-heldAt>550){step++;heldAt=null;
+      if(step===steps.length)message('أكملت مسار الدرجات','راجع الوقفة وطابع الجملة مع تلاوة بشرية. هذا لا يثبت اسم المقام.')}
+    }else if(target<0){
+     const currentRows=detected<0?[]:scaleRows10(detected,base(),{lo:-1200,hi:2400});
+     const near=currentRows.length?currentRows.reduce((a,b)=>Math.abs(a.c-p.cents)<Math.abs(b.c-p.cents)?a:b):null;
+     message(near?'صوتك قريب من '+near.name:'أقيس نغمتك الآن',p.hz.toFixed(1)+' Hz'+(near?' · فرق '+Math.round(p.cents-near.c)+' سنت':''));
     }
     draw();
    }
    state.frame=requestAnimationFrame(frame);
-  }catch(e){if(job===ticket)stop(e.name==='NotAllowedError'?'إذن الميكروفون مطلوب. اسمح به من إعدادات المتصفّح ثم حاول مجددًا.':'تعذّر تشغيل الميكروفون. تأكد من جهاز الإدخال.')}
+  }catch(e){stream?.getTracks().forEach(t=>t.stop());if(job===ticket)stop(e.name==='NotAllowedError'?'اسمح للمتصفح باستخدام الميكروفون ثم حاول مجددًا.':'تعذّر تشغيل الميكروفون. تحقق من جهاز الإدخال.')}
  }
- $('mode10').innerHTML=s6List.map((m,i)=>'<option value="'+i+'">'+m.name+'</option>').join('');
- try{const s=JSON.parse(localStorage.getItem('maqam10.read'));if(s6List[s?.mode])$('mode10').value=s.mode;if(s?.base>=78&&s.base<=320)$('base10').value=s.base}catch{}
- $('base10').oninput=update;$('mode10').onchange=update;
- $('free10').onclick=()=>choose(false);$('guided10').onclick=()=>choose(true);
- $('startRead10').onclick=()=>start();$('calibrate10').onclick=()=>start(true);$('stopRead10').onclick=()=>{cutAudio();stop('انتهت الجلسة. لم يُحفَظ تسجيل صوتي.')};
- $('hearBase10').onclick=()=>sound($('hearBase10'),[0],{base:config().base,beat:1.2});
- $('hearPhrase10').onclick=()=>{
-  const {mode,base}=config();paused=true;cue('استمع ثم ردّد');const release=()=>{paused=false;hold=null;points=[];setTimeout(()=>{lastPitch=null},150)};
-  sound($('hearPhrase10'),phrase().map(i=>s6List[mode].notes[i]),{base,beat:.65,finish:release,cancel:release});
- };
- $('againRead10').onclick=()=>{position=0;hold=null;points=[];draw()};
- $('expandRead10').onclick=()=>{const x=document.body.classList.toggle('expanded10');$('expandRead10').textContent=x?'تصغير':'توسيع';draw()};
+ try{const saved=JSON.parse(localStorage.getItem('maqam12.base'));if(saved>=78&&saved<=320){$id('base10').value=saved;manualBase=true}}catch{}
+ baseText();renderDestinations();
+ $id('base10').oninput=()=>{manualBase=true;rootMeasured=false;baseText();if(typeof voiceKeys12!=='undefined')voiceKeys12.render();try{localStorage.setItem('maqam12.base',JSON.stringify(base()))}catch{}draw()};
+ $id('startRead10').onclick=start;
+ $id('stopRead10').onclick=()=>stop('انتهت التلاوة. لم يُحفظ صوت الميكروفون.');
+ $id('resetTransition12').onclick=()=>{step=0;heldAt=null;message('ابدأ بدرجة القرار');draw()};
+ $id('humanRef12').onclick=()=>switchTo('listen8');
+ $id('helpAxis12').onclick=()=>{message('الأخضر: صوتك · البنفسجي: الدرجة المقصودة','أسماء الدرجات على المحور تتغير حسب المقام وطبقة الركوز. الترددات تقريبية.')};
+ $id('expandRead10').onclick=()=>{const wide=document.body.classList.toggle('expanded10');$id('expandRead10').textContent=wide?'تصغير الرسم':'توسيع الرسم';draw()};
  window.addEventListener('resize',()=>{if(session)draw()});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)stop('توقّف الميكروفون عند مغادرة الشاشة.')});
- update();return {stop,active:()=>!!session};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)stop('توقف الميكروفون عند مغادرة الصفحة.')});
+ return {stop,active:()=>!!session,getTarget:()=>target};
 })();
-

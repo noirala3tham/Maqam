@@ -373,14 +373,14 @@ function ranked(info,scores){
  const ranking=Array.from(scores,(s,id)=>({s,id})).sort((a,b)=>b.s-a.s);
  const [first,second]=ranking;
  const weak=first.s-second.s<.14||first.s<.42||info.voiced<7.5||info.distinct<4;
- return {...info,ranking:ranking.slice(0,3),weak,out:[{id:first.id}],ml:true};
+ return {...info,ranking:ranking.slice(0,8),weak,out:[{id:first.id}],ml:true};
 }
 function detectPitch(frames,finish=false,anchor=null){
  if(anchor!==null)return decide(frames,anchor);
  const info=measures(frames);
  if(info.why)return info;
  const ref=frames.length<300?assess(frames):null;
- if(ref?.out?.[0]?.fit>.935&&ref.out[0].present===4&&ref.out[0].walk>.8&&ref.out[0].cadence>.65)return {...ref,strictScale:true};
+ if(ref?.out?.[0]?.fit>.935&&ref.out[0].present===4&&ref.out[0].walk>.8&&ref.out[0].cadence>.65){const raw=pitchVotes(frames),rank=raw?ranked(info,raw).ranking:null;return rank?.[0]?.id===ref.out[0].id?{...ref,ranking:rank,strictScale:true}:{...ref,out:null,ranking:rank,weak:true,why:'overlap'}}
  const raw=pitchVotes(frames);if(!raw)return {...info,why:'short'};
  if(!finish||frames.length*hop<30)return ranked(info,raw);
  // Use separate passages near natural breaks. Never use classification to find the boundaries.

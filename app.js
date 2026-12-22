@@ -80,7 +80,7 @@ function suggest9(rows){
  }
 }
 
-function bottom9(page){for(const [key,p] of [['teacher9','studio'],['jumpScale9','ladder'],['jumpCoach9','coach8']])$(key).setAttribute('aria-pressed',String(p===page));
+function bottom9(page){for(const [key,p] of [['teacher9','studio'],['jumpScale9','ladder'],['jumpDetect12','detect']])$(key).setAttribute('aria-pressed',String(p===page));
  for(const b of all('#dock9 [data-page]'))b.setAttribute('aria-pressed',String(b.dataset.page===page));
  document.body.classList.remove('showMenu9','wideLine9');$('wideLine9').textContent='توسيع';$('more9').setAttribute('aria-expanded','false');
 }
@@ -90,7 +90,7 @@ $('more9').onclick=()=>{
 $('homeMaster9').onclick=()=>studio5.start9(false);
 $('academies9').onclick=()=>ladder6.open(chosen);
 $('jumpScale9').onclick=()=>switchTo('ladder');
-$('jumpCoach9').onclick=()=>switchTo('coach8');
+$('jumpDetect12').onclick=()=>switchTo('detect');
 $('showProfile9').onclick=()=>switchTo('coach8');
 $('teacher9').onclick=()=>studio5.start9(true);
 $('map9').onclick=()=>{ladder6.open(chosen);$('linksMap9').open=true;$('linksMap9').scrollIntoView({block:'center'})};
