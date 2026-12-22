@@ -51,3 +51,4 @@ body.expanded10 #voiceChart10,body.expandedPlayer10 #wholeChart10{height:65vh}
 #read10 .degreeKeys12 button:disabled{opacity:.55;cursor:default}
 #read10 .degreeKeys12 small{font-size:.72rem}
 @media(max-width:450px){#read10 .degreeKeys12{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#read10 #baseLive12{width:100%;accent-color:var(--emerald)}#read10 #baseLiveText12{color:var(--deep);font-weight:700}

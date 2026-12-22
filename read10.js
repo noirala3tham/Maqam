@@ -9,7 +9,7 @@ const readCoach10=(()=>{
  const hz=c=>440*2**((c-6900)/1200);
  const modeName=i=>modes[i]?.name||'غير محدد';
  function message(main,detail=''){$id('cueRead10').textContent=main;$id('pitchRead10').textContent=detail}
- function baseText(){ $id('baseText10').textContent=base().toFixed(1)+' Hz'+(rootMeasured&&!manualBase?' · تقدير الركوز':' · طبقة يدوية') }
+ function baseText(){const label=base().toFixed(1)+' Hz'+(rootMeasured&&!manualBase?' · تقدير الركوز':' · طبقة مريحة تختارها');$id('baseText10').textContent=label;$id('baseLiveText12').textContent=label;$id('baseLive12').value=$id('base10').value}
  function difference(from,to){
   if(from<0||to<0)return 'أكمل جملة فيها صعود وهبوط حتى أحدد نقطة انطلاق مناسبة.';
   const a=modes[from].degrees[0],b=modes[to].degrees[0],changes=[];
@@ -66,13 +66,14 @@ const readCoach10=(()=>{
    const id=r.out[0].id;
    if(id===candidate)candidateCount++;else{candidate=id;candidateCount=1}
    if(candidateCount>=2&&detected!==id){detected=id;step=0;heldAt=null;renderDestinations()}
-   if(Number.isFinite(r.root)&&!manualBase&&!rootMeasured){
-    let v=hz(r.root);while(v>320)v/=2;while(v<78)v*=2;
+   const rootCheck=Number.isFinite(r.root)?r:(!manualBase&&!rootMeasured?assess(frames.slice(-300)):null);
+   if(rootCheck?.out?.[0]?.id===id&&Number.isFinite(rootCheck.root)&&!manualBase&&!rootMeasured){
+    let v=hz(rootCheck.root);while(v>320)v/=2;while(v<78)v*=2;
     $id('base10').value=v.toFixed(1);rootMeasured=true;baseText();
    }
   }else{candidate=-1;candidateCount=0}
   $id('currentMaqam12').textContent=detected<0?'لم يتضح المقام بعد':credible?'الأقرب الآن: '+modeName(detected):'الأقرب سابقًا: '+modeName(detected)+' · الترجيح الآن غير محسوم';
-  $id('currentHelp12').textContent=shares.length?'النسب حصص نسبية من ثمانية ترجيحات، وليست يقينًا. يتغير الترجيح مع الجملة والوقفة.':'أكمل جملة أطول بصوت منفرد، مع صعود وهبوط ووقفة واضحة.';
+  $id('currentHelp12').textContent=(shares.length?'النسب حصص نسبية من ثمانية ترجيحات، وليست يقينًا. يتغير الترجيح مع الجملة والوقفة.':'أكمل جملة أطول بصوت منفرد، مع صعود وهبوط ووقفة واضحة.')+(detected>=0&&!manualBase&&!rootMeasured?' لم يثبت القرار؛ اضبط طبقة الركوز لتناسب صوتك.':'');
  }
  async function start(){
   stop();cutAudio();const job=++ticket;
@@ -122,7 +123,8 @@ const readCoach10=(()=>{
  }
  try{const saved=JSON.parse(localStorage.getItem('maqam12.base'));if(saved>=78&&saved<=320){$id('base10').value=saved;manualBase=true}}catch{}
  baseText();renderDestinations();
- $id('base10').oninput=()=>{manualBase=true;rootMeasured=false;baseText();if(typeof voiceKeys12!=='undefined')voiceKeys12.render();try{localStorage.setItem('maqam12.base',JSON.stringify(base()))}catch{}draw()};
+ $id('base10').oninput=()=>{manualBase=true;rootMeasured=false;baseText();step=0;heldAt=null;if(typeof voiceKeys12!=='undefined')voiceKeys12.render();try{localStorage.setItem('maqam12.base',JSON.stringify(base()))}catch{}draw()};
+ $id('baseLive12').oninput=()=>{$id('base10').value=$id('baseLive12').value;$id('base10').oninput()};
  $id('startRead10').onclick=start;
  $id('stopRead10').onclick=()=>stop('انتهت التلاوة. لم يُحفظ صوت الميكروفون.');
  $id('resetTransition12').onclick=()=>{step=0;heldAt=null;message('ابدأ بدرجة القرار');draw()};
