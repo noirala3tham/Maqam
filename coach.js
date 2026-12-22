@@ -2,7 +2,7 @@
 const judge8=(()=>{
  let vec=null,round=0;
  const button=(name,fn)=>{const b=document.createElement('button');b.className='mini5';b.textContent=name;b.onclick=fn;return b};
- $('label8').innerHTML='<option value="">اختر مقامًا تعرفه</option>'+s6List.map((s,i)=>'<option value="'+i+'">'+s.name+'</option>').join('');
+ $('label8').innerHTML='<option value="">اختر مقامًا تعرفه</option>'+s6List.map((s,i)=>s.id==='panjgah'?'':'<option value="'+i+'">'+s.name+'</option>').join('');
  function paint(){
   const items=log6.data.examples8,list=$('examples8'),out=$('nearest8');
   list.replaceChildren();out.replaceChildren();

@@ -54,13 +54,14 @@ const log6=(()=>{
 const ladder6=(()=>{
  let mic=null,shown=-1,jobs=0;
  const opts=a=>a.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');
- $('modeL6').innerHTML=opts(s6List.map(v=>v.name));
+const scaleOpts13=()=>s6List.map((s,i)=>s.id==='panjgah'?'':'<option value="'+i+'">'+s.name+'</option>').join('');
+ $('modeL6').innerHTML=scaleOpts13();
  $('fromD6').innerHTML=$('toD6').innerHTML=opts(scaleName6);$('toD6').value=1;
  $('key6').value=147;
- try{log6.merge(JSON.parse(localStorage.getItem('mq.practice.6')))}catch{}
+ try{log6.merge(JSON.parse(localStorage.getItem('mq.practice.6')))}catch{}if(log6.data.mode===9)log6.data.mode=0;
  const kind=()=>$('drill6').value;
  let seed7=Date.now()>>>0,lastNote7=null;
-$('other7').innerHTML=opts(s6List.map(l=>l.name));$('other7').value='1';
+$('other7').innerHTML=scaleOpts13();$('other7').value='1';
 function guide7(v,ans){
  const track=$('pin7');
  track.hidden=!ans||v.exam;
@@ -215,7 +216,7 @@ function linkLesson9(){
   b.onclick=()=>{if(!mic){if(drill==='exam')bottom9('ladder');$('drill6').value=drill;reset();$('lmain9').scrollIntoView({block:'start'})}};$('levels9').append(b);
  }
 }
-$('toScale9').innerHTML=opts(s6List.map(l=>l.name));$('toScale9').value='1';$('toScale9').onchange=()=>{cutAudio();linkLesson9()};
+$('toScale9').innerHTML=scaleOpts13();$('toScale9').value='1';$('toScale9').onchange=()=>{cutAudio();linkLesson9()};
 
 
  function target(k){
@@ -347,7 +348,7 @@ $('toScale9').innerHTML=opts(s6List.map(l=>l.name));$('toScale9').value='1';$('t
  function open(id){
   stop();$('modeL6').value=id;$('drill6').value='up';log6.data.mode=id;log6.saveIt();switchTo('ladder');
  }
- $('openL6').onclick=()=>open(chosen);$('pan6').onclick=()=>open(9);
+ $('openL6').onclick=()=>open(chosen);
  return {stop,reset,open,draw,paintLine9,lessonTick9};
 })();
 
@@ -437,12 +438,8 @@ function expanded6(r,frames){
  info.textContent=(different?'اختلفت نتيجة الفواصل عن ترجيح النموذج. راجع القرار والقفلة قبل اعتماد أيّ منهما. ':'')+text+(near.length?'توافقت '+near[0].hit+' من '+choices.length+' درجات مع السلم الأقرب. اضغط الاسم لتجربته.':'لم أجد تقاربًا كافيًا مع السلالم بهذا القرار.')+' التردّدات المرصودة بالهرتز — '+notes+'.';
  for(const q of near.slice(0,5)){
   const b=document.createElement('button');b.className='mini5';
-  b.textContent=q.l.name+(q.l.id==='rast'?' · مشترك مع البنجكاه':'');b.onclick=()=>ladder6.open(s6List.indexOf(q.l));buttons.append(b);if(q.l.id==='rast'){const p=document.createElement('button');p.className='mini5';p.textContent='قارن بقفلة البنجكاه العراقي';p.onclick=()=>{ladder6.open(9);$('drill6').value='phrase';ladder6.reset()};buttons.append(p)}
+  b.textContent=q.l.name;b.onclick=()=>ladder6.open(s6List.indexOf(q.l));buttons.append(b);
  }
 }
-function showPan6(){
- const opened=$('panelPan6');opened.hidden=!opened.hidden;
-}
-$('panInfo6').onclick=showPan6;
 $('shortcut6').onclick=()=>switchTo('ladder');
 

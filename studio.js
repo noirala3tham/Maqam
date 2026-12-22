@@ -913,7 +913,7 @@ function review6(){
 }
 
 const tag6=$('tag6');
-tag6.innerHTML='<option value="">دون تصنيف</option>'+s6List.map(l=>'<option>'+l.name+'</option>').join('');
+tag6.innerHTML='<option value="">دون تصنيف</option>'+s6List.filter(l=>l.id!=='panjgah').map(l=>'<option>'+l.name+'</option>').join('');
 function showTags6(){
  if(!ref)return;
  tag6.value=ref.tag||'';$('note6').value=ref.note||'';
@@ -1680,7 +1680,7 @@ $('seek10').oninput=()=>{audio10.currentTime=+$('seek10').value;fullHistory10=[]
 $('speed10').onchange=()=>{audio10.preservesPitch=true;audio10.playbackRate=+$('speed10').value};
 $('monitor10').onclick=monitorFull10;
 $('relative10').onchange=()=>{offsetSamples10=[];offset10=$('relative10').value==='same'?0:null;fullHistory10=[];paintFull10()};
-$('wholeMode10').innerHTML=s6List.map((m,i)=>'<option value="'+i+'">'+m.name+'</option>').join('');
+$('wholeMode10').innerHTML=s6List.map((m,i)=>m.id==='panjgah'?'':'<option value="'+i+'">'+m.name+'</option>').join('');
 $('wholeMode10').onchange=$('wholeBase10').oninput=paintFull10;
 $('expandWhole10').onclick=()=>{const x=document.body.classList.toggle('expandedPlayer10');$('expandWhole10').textContent=x?'تصغير':'توسيع';paintFull10()};
 $('cutWhole10').onclick=()=>{

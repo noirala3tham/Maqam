@@ -732,7 +732,7 @@ function switchTo(page){bottom9(page);
  cutAudio();cancelVoice();if(isActive())endLive();notify('');
  $(tab).hidden=true;tab=page;$(page).hidden=false;
  all('nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- if(page==='studio')studio5.enter();if(page==='read10')voiceKeys12.refresh();
+ if(page==='studio')studio5.enter();
  if(page==='listen8')studio5.radio8.enter();if(page==='coach8')coach8();
  if(page==='ladder')ladder6.draw();
  if(page==='guide')drawAtlas();
