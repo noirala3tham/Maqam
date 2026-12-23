@@ -18,11 +18,16 @@ window.texts23=(()=>{
    if(!list.length){status('textListStatus23',query||kind!=='all'?'لا توجد نصوص مطابقة.':'مكتبتك النصية فارغة. اضغط «أضف نصًا» لتضع قصيدة أو ابتهالًا أو نشيدًا.');return}
    status('textListStatus23',list.length+' نصًا محفوظًا على هذا الجهاز.');
    for(const item of list){
-    const button=document.createElement('button');button.type='button';button.className='textCard23';
+    const card=document.createElement('article');card.className='textCard23';
+    const openButton=document.createElement('button');openButton.type='button';openButton.className='textCardOpen23';
     const title=document.createElement('b');title.textContent=item.name;
     const kindLine=document.createElement('small');kindLine.textContent=(kinds[item.kind]||'نص')+' · مقام الأداء: '+maqam(item.maqamId);
     const info=document.createElement('span');info.textContent=item.length+' أسطر · '+new Date(item.at).toLocaleDateString('ar');
-    button.append(title,kindLine,info);button.onclick=()=>open(item);root.append(button);
+    openButton.append(title,kindLine,info);openButton.onclick=()=>open(item);
+    const actions=document.createElement('div');actions.className='textCardActions23';
+    const editButton=document.createElement('button');editButton.type='button';editButton.textContent='تعديل';editButton.setAttribute('aria-label','تعديل '+item.name);editButton.onclick=()=>edit(item);
+    const deleteButton=document.createElement('button');deleteButton.type='button';deleteButton.className='remove5';deleteButton.textContent='حذف';deleteButton.setAttribute('aria-label','حذف '+item.name);deleteButton.onclick=()=>removeText(item);
+    actions.append(editButton,deleteButton);card.append(openButton,actions);root.append(card);
    }
   }catch{status('textListStatus23','تعذّر فتح النصوص المحفوظة في هذا المتصفح.')}
  }
@@ -53,13 +58,30 @@ window.texts23=(()=>{
   $id('beginText23').disabled=!selected.size;
   $id('beginText23').textContent=selected.size?'افتح تدريب '+selected.size+' '+(selected.size===1?'سطر':'أسطر'):'اختر أبياتًا للتدريب';
  }
- function editor(item=null){
+ function editor(item=null,content=[]){
   editId=item?.id||null;
   $id('textEditorTitle23').textContent=editId?'تعديل النص والمقام':'أضف نصًا';
   $id('titleInput23').value=item?.name||'';$id('kindInput23').value=item?.kind||'poem';
   $id('maqamInput25').value=item?.maqamId||'';
-  $id('linesInput23').value=item?lines.join('\n'):'';
+  $id('linesInput23').value=item?content.join('\n'):'';
   status('textEditorStatus23','');$id('textEditor23').showModal();$id('titleInput23').focus();
+ }
+ async function edit(item){
+  try{
+   const blob=await vault5.audio(item.id);if(!blob)throw Error('missing');
+   const content=parse(await blob.text());if(!content.length)throw Error('empty');
+   editor(item,content);
+  }catch{
+   status(current?.id===item.id?'textChooseStatus23':'textListStatus23','تعذّر قراءة النص لتعديله. استخدم نسخة احتياطية إن كانت متوفرة.');
+  }
+ }
+ async function removeText(item){
+  if(!confirm('حذف «'+item.name+'» نهائيًا من هذا الجهاز؟'))return;
+  try{
+   await vault5.remove([item.id]);
+   if(current?.id===item.id)browse();
+   else await render();
+  }catch{status(current?.id===item.id?'textChooseStatus23':'textListStatus23','تعذّر حذف النص.')}
  }
  async function save(e){
   e.preventDefault();
@@ -85,11 +107,8 @@ window.texts23=(()=>{
   window.textReciter25.open({id:current.id,name:current.name,kind:current.kind,maqamId:current.maqamId,lines:chosen});
  }
  $id('addText23').onclick=()=>editor();
- $id('editText23').onclick=()=>editor(current);
- $id('deleteText23').onclick=async()=>{
-  if(!current||!confirm('حذف «'+current.name+'» نهائيًا من هذا الجهاز؟'))return;
-  try{await vault5.remove([current.id]);browse()}catch{status('textChooseStatus23','تعذّر حذف النص.')}
- };
+ $id('editText23').onclick=()=>edit(current);
+ $id('deleteText23').onclick=()=>current&&removeText(current);
  $id('backTexts23').onclick=browse;
  $id('allLines23').onclick=()=>{selected=new Set(lines.map((_,i)=>i));drawLines()};
  $id('clearLines23').onclick=()=>{selected.clear();drawLines()};
