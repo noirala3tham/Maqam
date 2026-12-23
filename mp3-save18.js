@@ -7,6 +7,7 @@ const mp3Save18=(()=>{
   $id('mp3Actions18').hidden=!source;
   $id('mp3Status18').textContent='';
   $id('downloadMp318').disabled=false;
+  $id('saveRecording20').disabled=false;$id('saveRecording20').textContent='أضف إلى مكتبتي';
  }
  function clear(){set(null,null,'')}
  function loadEncoder(){
@@ -49,19 +50,26 @@ const mp3Save18=(()=>{
   a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
  }
+ async function prepare(){
+  const item=source;if(!item)throw Error('missing');
+  const job=token;
+  if(!item.mp3)item.mp3=item.blob.type==='audio/mpeg'||/\.mp3$/i.test(item.name||'')?item.blob:await encode(item,job);
+  if(job!==token)throw Error('cancelled');
+  return {blob:item.mp3,name:item.name||'تلاوتي',length:item.clipData.data.length/item.clipData.rate};
+ }
  async function download(){
-  const item=source;if(!item)return;
+  if(!source)return;
   const job=token,button=$id('downloadMp318');
   button.disabled=true;$id('mp3Status18').textContent='أجهّز الصوت على جهازك…';
   try{
-   if(!item.mp3)item.mp3=item.blob.type==='audio/mpeg'||/\.mp3$/i.test(item.name||'')?item.blob:await encode(item,job);
+   const item=await prepare();
    if(job!==token)return;
    const filename=(item.name||'تلاوتي').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_').slice(0,70)||'تلاوتي';
-   save(item.mp3,filename+'.mp3');
+   save(item.blob,filename+'.mp3');
    $id('mp3Status18').textContent='تم تجهيز ملف MP3.';
   }catch(e){if(job===token)$id('mp3Status18').textContent='تعذّر تحويل هذا التسجيل. جرّب مقطعًا أقصر أو متصفحًا حديثًا.'}
   finally{if(job===token)button.disabled=false}
  }
  $id('downloadMp318').onclick=download;
- return {set,clear};
+ return {set,clear,prepare};
 })();

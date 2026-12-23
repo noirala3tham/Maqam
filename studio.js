@@ -654,9 +654,10 @@ async function fetchVerse(){
   const refs=rows.filter(i=>i.type==='ref');
   $('libraryCount').textContent=refs.length;
   $('continue5').hidden=!refs.length;
-  const latest=rows[0]?.type==='take'?refs.find(i=>i.id===rows[0].parent):refs[0];
+  const recent=rows.find(i=>i.type==='ref'||i.type==='take');
+  const latest=recent?.type==='take'?refs.find(i=>i.id===recent.parent):refs[0];
   if(latest){
-   $('last5').textContent='تابع التدريب · '+latest.name;$('last5').onclick=()=>loadRow(rows[0]);
+   $('last5').textContent='تابع التدريب · '+latest.name;$('last5').onclick=()=>loadRow(latest);
   }
   if(ref){
    $('sSaved').textContent=ok&&rows.some(r=>r.id===ref.id)?'محفوظ في مكتبتي على هذا الجهاز':'في هذه الجلسة';
@@ -695,7 +696,7 @@ async function fetchVerse(){
   $('allRefs5').hidden=!parent;$('filter5').hidden=!!parent;
   $('archiveHead5').textContent=parent?'محاولاتي':'مكتبتي';
   const wanted=rows.filter(r=>parent?r.parent===parent.id:r.type==='ref'&&(!$('onlyStars6').checked||r.star)&&cleanName([r.name,r.tag,r.note].join(' ')).includes(query));
-  $('libraryInfo').textContent=parent?parent.name:'التلاوات ومحاولاتك المحفوظة هنا · '+(rows.reduce((s,r)=>s+r.size,0)/1048576).toFixed(1)+' م.ب';
+  $('libraryInfo').textContent=parent?parent.name:'التلاوات ومحاولاتك المحفوظة هنا · '+(rows.filter(r=>r.type==='ref'||r.type==='take').reduce((s,r)=>s+r.size,0)/1048576).toFixed(1)+' م.ب';
   if(!wanted.length){
    const p=document.createElement('p');p.textContent=parent?'ستظهر محاولاتك هنا بعد تسجيلها.':query||$('onlyStars6').checked?'لا توجد نتائج مطابقة.':'اختر آية أو افتح تلاوة من جهازك لتظهر هنا.';list.append(p);
   }
@@ -724,6 +725,7 @@ async function fetchVerse(){
   $('archive5').scrollTop=0;
  }
  async function library(parent=null){
+  recordingLibrary20.show('studio');
   if(mic5)abort();else stopSound();
   activeParent=parent;$('filter5').value='';$('recResult6').replaceChildren();await refresh();drawLibrary();$('archive5').showModal();
  }

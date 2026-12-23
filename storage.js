@@ -92,7 +92,7 @@ async function unpack5(file,password){
  if(!Array.isArray(items)||items.length>50000)fail();
  const ids=new Set(),rows=[],parents=new Set(items.filter(x=>x.type==='ref').map(x=>x.id));
  for(const item of items){
-  if(!/^[0-9a-f]{32}$/.test(item.id)||ids.has(item.id)||!['ref','take'].includes(item.type)||typeof item.name!=='string'||item.name.length>300||!Number.isSafeInteger(item.size)||item.size<1||item.size>100*1024*1024||!Number.isFinite(item.at)||!Number.isFinite(item.length)||item.length<=0||!Number.isFinite(item.a)||!Number.isFinite(item.b)||item.b<=item.a||item.a<0||item.b-item.a>41||item.type==='take'&&!parents.has(item.parent))fail();
+  if(!/^[0-9a-f]{32}$/.test(item.id)||ids.has(item.id)||!['ref','take','recording'].includes(item.type)||typeof item.name!=='string'||item.name.length>300||!Number.isSafeInteger(item.size)||item.size<1||item.size>100*1024*1024||!Number.isFinite(item.at)||!Number.isFinite(item.length)||item.length<=0||(item.type!=='recording'&&(!Number.isFinite(item.a)||!Number.isFinite(item.b)||item.b<=item.a||item.a<0||item.b-item.a>41))||(item.type==='take'&&!parents.has(item.parent)))fail();
   ids.add(item.id);
   const blocks=[];
   for(let j=0;j<item.size;j+=2097152)blocks.push(await take(Math.min(2097152,item.size-j)+16));

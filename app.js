@@ -1,8 +1,8 @@
 'use strict';
 function route7(id,fn){$(id).onclick=()=>{switchTo('studio');fn?.()}}
 route7('demo7',()=>studio5.demo7());route7('start7',()=>studio5.free9());route7('backup7',()=>$('sBackup').click());route7('library7',()=>$('sLibrary').click());
-route7('quick7',()=>$('sLibrary').click());
-route7('dockLibrary19',()=>$('sLibrary').click());
+route7('quick7',()=>{$('sLibrary').click();recordingLibrary20.show('recordings')});
+route7('dockLibrary19',()=>{$('sLibrary').click();recordingLibrary20.show('recordings')});
 $('today7').onclick=log6.show;
 $('lad7').onclick=()=>switchTo('ladder');$('ear7').onclick=()=>switchTo('training');
 async function dashboard7(){remember9();
@@ -13,7 +13,7 @@ async function dashboard7(){remember9();
   $(id).style.setProperty('--pct7',Math.min(100,count/total*100)+'%');
  }
  $('ladText7').textContent=s6List[d.mode].name+' · ابدأ من '+d.base+' هرتز';
- const list=await vault5.items(),row=list[0];
+ const list=await vault5.items(),row=list.find(x=>x.type==='ref'||x.type==='take');
  $('size7').textContent='('+list.length+')';
  $('continue7').textContent=row?'أكمل المحاكاة':'ترديد جملة';
  $('recent7').textContent=row?row.name:'اختر مقطعًا وكرّره مرتين';

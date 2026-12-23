@@ -43,3 +43,25 @@ body.expanded10 #voiceChart10,body.expandedPlayer10 #wholeChart10{height:65vh}
 .contextLinks19 button{border:1px solid var(--line);border-radius:11px;background:var(--soft9,var(--tint));color:var(--deep);padding:9px 13px;min-height:42px;font-weight:650;cursor:pointer}
 .contextLinks19 button:hover{border-color:var(--emerald)}
 @media(max-width:760px){#dock9{grid-template-columns:repeat(4,minmax(0,1fr))!important}#dock9 button{min-width:0;font-size:.78rem}#dock9 button svg{width:19px;height:19px}}
+
+/* Personal recordings library */
+.libraryTabs20{display:flex;gap:6px;padding:4px;margin:12px 0 18px;border-radius:14px;background:var(--soft9,#ebf8f1)}
+.libraryTabs20 button{flex:1;min-height:42px;padding:8px;border:0;border-radius:11px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+.libraryTabs20 button[aria-pressed=true]{background:var(--card9,#fff);color:var(--deep);box-shadow:0 1px 7px #0001}
+#studioArchive20[hidden],#recordingsArchive20[hidden]{display:none!important}
+#recordingRows20{display:grid;gap:12px;margin:16px 0}
+.recordingRow20{border:1px solid var(--line);border-radius:15px;background:var(--card9,#fff);padding:14px;display:grid;gap:12px}
+.recordingHeading20{display:grid;gap:3px;overflow-wrap:anywhere}
+.recordingHeading20 small{color:var(--muted);line-height:1.6}
+.recordingControls20{display:flex;gap:7px;flex-wrap:wrap}
+.recordingControls20 button{min-height:38px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);color:var(--deep);background:var(--soft9,#ebf8f1);font:inherit;font-size:.85rem;cursor:pointer}
+.recordingControls20 button:hover{border-color:var(--emerald)}
+.recordingPlayer20 audio{display:block;width:100%;min-height:48px}
+.rename20{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.rename20 input,#recordingName20{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card9,#fff);color:var(--ink);font:inherit}
+.rename20 button{min-height:40px;border-radius:10px;border:1px solid var(--line);padding:7px 11px;background:var(--soft9,#ebf8f1);color:var(--deep)}
+#saveRecordingForm20{display:grid;gap:13px}
+#saveRecordingForm20 label{font-weight:700}
+#saveRecordingStatus20,#recordingLibraryStatus20{color:var(--muted);line-height:1.6}
+#saveRecordingForm20 button{min-height:44px}
+@media(max-width:500px){.recordingControls20 button{flex:1 1 42%}.libraryTabs20 button{font-size:.84rem}}
