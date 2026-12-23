@@ -14,7 +14,7 @@ async function dashboard7(){remember9();
  }
  $('ladText7').textContent=s6List[d.mode].name+' · ابدأ من '+d.base+' هرتز';
  const list=await vault5.items(),row=list.find(x=>x.type==='ref'||x.type==='take');
- $('size7').textContent='('+list.length+')';
+ $('size7').textContent='('+list.filter(x=>x.type!=='text').length+')';
  $('continue7').textContent=row?'أكمل المحاكاة':'ترديد جملة';
  $('recent7').textContent=row?row.name:'اختر مقطعًا وكرّره مرتين';
  route7('resume7',()=>{if(row)studio5.resume7(row)});
