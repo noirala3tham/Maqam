@@ -200,7 +200,7 @@
  <details class="card10"><summary>السلّم والطبقة</summary><p class="sub10">اختر السلّم المرجعي للرسم. الاختيار اليدوي لا يثبت مقام التسجيل. يظهر صوتك بعد تعويض فرق الطبقة في وضع «من بدايتي».</p><div class="row10"><label>المقام<select id="wholeMode10"></select></label><label>درجة البداية بالهرتز<input id="wholeBase10" type="number" value="146.8" min="65" max="600" step=".1"></label><label>المقارنة<select id="relative10"><option value="auto">من بدايتي</option><option value="same">نفس طبقة القارئ</option></select></label></div></details>
 </section>
 
-<div id="sCut" class="sBox"><button id="backFull11" class="mini5" hidden>العودة للتسجيل الكامل</button><section id="masterPanel9" hidden>
+<div id="sCut" class="sBox"><div id="simpleFlow21" class="simpleFlow21"><b>تدرّب على الجملة نفسها</b><div class="simpleFlowActions21"><button id="hearGuide21" type="button">١ · اسمع</button><button id="twiceGuide21" type="button"><svg><use href="#play"/></svg><span>كرّر السماع مرتين</span></button><button id="recordGuide21" type="button">٢ · ردّد</button><button id="compareGuide21" type="button" disabled>٣ · اسمع الفرق</button></div><small id="simpleFlowHint21">اختر جملة قصيرة، ثم استمع إليها وردّدها بصوتك. بعد التسجيل ستسمع صوتك وصوت القارئ.</small></div><button id="backFull11" class="mini5" hidden>العودة للتسجيل الكامل</button><section id="masterPanel9" hidden>
  <div class="head9"><b>أتقن تلاوة</b><span id="masterStep9"></span><button class="textbtn" id="free9">محاكاة حرّة</button></div>
  <div id="flow9" aria-label="مراحل التدرّب"></div>
  <div class="head9"><h2 id="task9"></h2><button class="textbtn" id="edit9">تحديد الجملة</button></div>
@@ -303,7 +303,7 @@
    </div>
   </div>
   <div class="results">
-   <div id="best" role="group" aria-label="أقرب خمسة مقامات" hidden></div><p id="sharesNote12" class="tiny">النسبة حصة نسبية من ترجيحات المقامات الثمانية، وليست احتمالًا مؤكدًا لصحة المقام.</p>
+   <div id="resultClarity21" class="resultClarity21" role="status" aria-live="polite" hidden><b id="clarityTitle21"></b><span id="clarityDetail21"></span></div><div id="best" role="group" aria-label="أقرب خمسة مقامات" hidden></div><p id="sharesNote12" class="tiny">النسبة حصة نسبية من ترجيحات المقامات الثمانية، وليست احتمالًا مؤكدًا لصحة المقام.</p>
    <div class="line"><h2>مسار نبرة الصوت <button class="bare" data-dialog="about" aria-label="حدود التحليل" title="حدود التحليل"><svg><use href="#info"/></svg></button></h2><span id="quality">بانتظار الصوت</span></div>
    <div class="plot">
     <canvas id="pitchGraph" width="860" height="244" aria-label="تردّد الصوت مع الزمن من اليسار إلى اليمين"></canvas>

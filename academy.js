@@ -127,7 +127,7 @@ let totalFrames=[],fullAnalysis=null,segment=-1;
 function wipeParts(){
  totalFrames=[];fullAnalysis=null;segment=-1;
  $('parts').hidden=true;$('partList').replaceChildren();
- $('best').hidden=true;$('manualBox').hidden=true;$('manualBox').open=false;
+ $('best').hidden=true;$('resultClarity21').hidden=true;$('manualBox').hidden=true;$('manualBox').open=false;
 }
 function selectSegment(idx){
  stopPlayback();
@@ -196,6 +196,14 @@ function report(r,done=false,manual=false){
   }
  }
  analysis=r;updateLink();
+ const clarity=$('resultClarity21');
+ clarity.hidden=!done;
+ if(done){
+  const clear=!!(r?.out?.length&&r.ml&&!r.weak&&!r.mixed&&!r.conflict);
+  clarity.dataset.state=clear?'enough':'uncertain';
+  $('clarityTitle21').textContent=clear?'كافٍ للتحليل · الأقرب '+modes[r.out[0].id].name:'غير محسوم';
+  $('clarityDetail21').textContent=clear?'النغمات الملتقطة تسمح بترجيح آلي. قارن البدائل الخمسة؛ هذه ليست شهادة مؤكدة بالمقام.':r?.mixed?'تغيّر الترجيح بين الجمل. اختر جزءًا واحدًا للمراجعة.':r?.conflict?'تعارضت أجزاء المقطع؛ جرّب جملة واحدة بصوت واضح.':r?.weak?'البدائل متقاربة. اقرأ جملة أطول مع قفلة واضحة.':r?.out?.length?'الأقرب '+modes[r.out[0].id].name+' من مقارنة فواصل تجريبية؛ يلزم صوت أوضح للتحقق.':(words[r?.why]||words.short);
+ }
  const locked=!!$('rootChoice').value;
  $('compare').hidden=!r?.out;
  $('rootPlay').disabled=!r?.root&&!locked;
@@ -240,6 +248,7 @@ function report(r,done=false,manual=false){
 function home(){
  stopPlayback();job++;closeMic();notify('');
  sessionTime=0;analysis=null;setAudio(null,'');clearChart();
+ $('resultClarity21').hidden=true;
  setMode('idle','جاهز للاستماع');
  setHeadline('كاشف المقامات · الإصدار ٨','ما مقام صوتك؟','سجّل تلاوتك أو إنشادك بصوتك، ثم استمع إليها واحفظ المقطع بصيغة MP3.');
 }

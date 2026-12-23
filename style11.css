@@ -65,3 +65,18 @@ body.expanded10 #voiceChart10,body.expandedPlayer10 #wholeChart10{height:65vh}
 #saveRecordingStatus20,#recordingLibraryStatus20{color:var(--muted);line-height:1.6}
 #saveRecordingForm20 button{min-height:44px}
 @media(max-width:500px){.recordingControls20 button{flex:1 1 42%}.libraryTabs20 button{font-size:.84rem}}
+
+/* Clear detector verdict and a compact recitation loop */
+.resultClarity21{display:grid;gap:4px;margin:0 0 13px;padding:13px 16px;border-radius:14px;border:1px solid #a7daca;background:#eef9f3;color:var(--deep);line-height:1.6}
+.resultClarity21[data-state=uncertain]{border-color:#e9d3ae;background:#fff8eb;color:#795421}
+.resultClarity21 b{font-size:1.04rem}.resultClarity21 span{font-size:.89rem}
+.resultClarity21[hidden]{display:none!important}
+.simpleFlow21{display:grid;gap:11px;margin:12px 0 17px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card9,#fff)}
+.simpleFlow21>b{font-size:1.05rem;color:var(--deep)}
+.simpleFlowActions21{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.simpleFlowActions21 button{min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:5px;border:1px solid var(--line);border-radius:11px;padding:8px;background:var(--soft9,#ebf8f1);color:var(--deep);font:inherit;font-weight:700;cursor:pointer}
+.simpleFlowActions21 button:nth-child(3){background:var(--emerald);color:white}
+.simpleFlowActions21 button:disabled{opacity:.55;cursor:not-allowed}
+.simpleFlowActions21 svg{width:17px;height:17px}
+.simpleFlow21 small{color:var(--muted);line-height:1.5}
+@media(max-width:650px){.simpleFlowActions21{grid-template-columns:repeat(2,minmax(0,1fr))}.simpleFlowActions21 button{font-size:.83rem}}

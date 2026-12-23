@@ -272,7 +272,7 @@ async function fetchVerse(){
   closePlayer6();
   stopSound();$('studio').classList.add('hasRef');ref={...entry,pcm};pieces=cuts;oldCut=null;attempt=null;match=null;
   $('sWork').hidden=false;$('sOpen').hidden=true;$('sNew').hidden=false;
-  $('sTitle').textContent=ref.name;$('sResult').hidden=true;$('sRecord').hidden=true;$('sCut').hidden=false;
+  $('sTitle').textContent=ref.name;$('compareGuide21').disabled=true;$('sResult').hidden=true;$('sRecord').hidden=true;$('sCut').hidden=false;
   const count=Math.min(2400,Math.floor(pcm.length/130));peaks=[];
   for(let k=0;k<count;k++){
    let hi=0,stop=Math.floor((k+1)*pcm.length/count);
@@ -287,10 +287,10 @@ async function fetchVerse(){
  function setCut(a,b,saveIt=true,keepUndo=false){
   stopSound();attempt=null;match=null;selectedTime=null;
   if(!keepUndo)oldCut=null;
-  $('undo5').hidden=!oldCut;$('sResult').hidden=true;
+  $('undo5').hidden=!oldCut;$('compareGuide21').disabled=true;$('sResult').hidden=true;
   ref.a=clip(a,0,ref.length-1);ref.b=clip(b,ref.a+1,Math.min(ref.length,ref.a+40));
   $('start5').value=seconds(ref.a).replace('٫','.');$('end5').value=seconds(ref.b).replace('٫','.');
-  $('sLength').textContent=dur().toFixed(2)+' ثانية';$('sTo').textContent=clock(ref.length);
+  $('sLength').textContent=dur().toFixed(2)+' ثانية';$('simpleFlowHint21').textContent='الجملة المختارة: '+dur().toFixed(1)+' ثانية. استمع، ثم ردّد، ثم اسمع الفرق. يمكنك تكرار السماع مرتين بضغطة واحدة.';$('sTo').textContent=clock(ref.length);
   seq=pieces.findIndex(([x,y])=>ref.a>=x&&ref.a<y);if(seq<0)seq=0;
   $('piece5').value=seq;$('before5').disabled=!seq;$('after5').disabled=seq===pieces.length-1;
   head=ref.a;$('sMarker').hidden=true;say('');drawWave();
@@ -429,6 +429,10 @@ async function fetchVerse(){
  function refPart(t=0,end=dur(),rate=+$('rate5').value){return {data:current().subarray(Math.round(t*R),Math.round(end*R)),t,rate}}
  function myPart(t=0,end=attempt.length,rate=1){return {data:attempt.pcm.subarray(Math.round(t*R),Math.round(end*R)),t,mine:true,rate}}
  function playReference(absolute=ref.a){queueAudio([refPart(absolute-ref.a)],$('listen5'),null,true)}
+ $('hearGuide21').onclick=()=>{$('listen5').click()};
+ $('twiceGuide21').onclick=()=>queueAudio([refPart(),refPart()],$('twiceGuide21'));
+ $('recordGuide21').onclick=()=>askMic(true);
+ $('compareGuide21').onclick=()=>{if(attempt)$('whole5').click()};
  $('listen5').onclick=()=>{playReference();$('targetBox6').scrollIntoView({block:'nearest'})};$('repeat6').onchange=()=>{$('loop5').checked=true};$('rate5').onchange=()=>{if(playing5)speaker.playbackRate=+$('rate5').value};
  $('my5').onclick=()=>queueAudio([myPart()],$('my5'));
  $('whole5').onclick=()=>queueAudio([refPart(0,dur(),1),myPart()],$('whole5'));
@@ -557,7 +561,7 @@ async function fetchVerse(){
  }
  const spotTip=diff=>Math.abs(diff)>500?'هناك فرق كبير في الطبقة. تأكّد أولًا من توافق الكلمات والوقف، فقد تكون المحاذاة غير دقيقة.':diff>55?'نغمتك أعلى هنا بعد مراعاة فرق الطبقة. جرّب خفض النغمة قليلًا مع الحفاظ على علوّ الصوت المريح.':diff< -55?'نغمتك أخفض هنا بعد مراعاة فرق الطبقة. جرّب رفع النغمة قليلًا دون زيادة شدّة الصوت.':'النغمتان متقاربتان هنا. استمع إلى توقيت الصعود والهبوط وموضع الوقف.';
  function showResult(){
-  $('sResult').hidden=false;
+  $('sResult').hidden=false;$('compareGuide21').disabled=!attempt;
   const ok=!!match?.line;$('ending6').hidden=!ok;review6(); 
   const areas=focus8(match);
   if(areas?.length){
@@ -665,7 +669,7 @@ async function fetchVerse(){
   }
  }
  async function refresh(){rows=await vault.items();paintState()}
- function resetView(){resetFull10();wordBack9=null;wordsState9=[];captured9=null;
+ function resetView(){$('compareGuide21').disabled=true;resetFull10();wordBack9=null;wordsState9=[];captured9=null;
   cancelAll();$('studio').classList.remove('hasRef');ref=null;attempt=null;match=null;pieces=[];peaks=[];oldCut=null;
   $('sTitle').textContent=guided9?'أتقن تلاوة':'تدرّب مع قارئك المفضّل';$('sOpen').hidden=false;$('sWork').hidden=true;$('sNew').hidden=true;$('recovery5').hidden=true;say('');paintState();rise();
  }
