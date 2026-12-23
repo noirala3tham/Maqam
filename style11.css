@@ -80,3 +80,14 @@ body.expanded10 #voiceChart10,body.expandedPlayer10 #wholeChart10{height:65vh}
 .simpleFlowActions21 svg{width:17px;height:17px}
 .simpleFlow21 small{color:var(--muted);line-height:1.5}
 @media(max-width:650px){.simpleFlowActions21{grid-template-columns:repeat(2,minmax(0,1fr))}.simpleFlowActions21 button{font-size:.83rem}}
+
+/* A plain choice between solo and reciting with the sheikh. */
+.readMode22{border:0;padding:0;margin:0;min-width:0}
+.readMode22 legend{font-weight:700;margin-bottom:8px;color:var(--deep)}
+.readMode22{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.readMode22 legend{grid-column:1/-1}
+.readMode22 label{display:flex;gap:9px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft9,#ebf8f1);cursor:pointer;line-height:1.5}
+.readMode22 label:has(input:checked){border-color:var(--emerald);box-shadow:inset 0 0 0 1px var(--emerald)}
+.readMode22 input{margin:5px 0 0;accent-color:var(--emerald);flex:none}
+.readMode22 span{font-weight:700}.readMode22 small{display:block;color:var(--muted);font-weight:400}
+@media(max-width:570px){.readMode22{grid-template-columns:1fr}}

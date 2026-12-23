@@ -431,7 +431,7 @@ async function fetchVerse(){
  function playReference(absolute=ref.a){queueAudio([refPart(absolute-ref.a)],$('listen5'),null,true)}
  $('hearGuide21').onclick=()=>{$('listen5').click()};
  $('twiceGuide21').onclick=()=>queueAudio([refPart(),refPart()],$('twiceGuide21'));
- $('recordGuide21').onclick=()=>askMic(true);
+ $('recordGuide21').onclick=()=>{if($('withGuide22').checked)$('only7').checked=false;askMic(false)};
  $('compareGuide21').onclick=()=>{if(attempt)$('whole5').click()};
  $('listen5').onclick=()=>{playReference();$('targetBox6').scrollIntoView({block:'nearest'})};$('repeat6').onchange=()=>{$('loop5').checked=true};$('rate5').onchange=()=>{if(playing5)speaker.playbackRate=+$('rate5').value};
  $('my5').onclick=()=>queueAudio([myPart()],$('my5'));
@@ -892,12 +892,15 @@ function beginFollow6(v){
 }
 function controls6(){
  const together=$('style6').value==='together';
+ $('soloGuide22').checked=$('style6').value==='echo';$('withGuide22').checked=together;
  if(together&&!$('pace6').disabled){$('pace6').dataset.before=$('pace6').value;$('pace6').value='fixed'}
  else if(!together&&$('pace6').disabled)$('pace6').value=$('pace6').dataset.before||'adaptive';
  $('pace6').disabled=together;
  $('followHelp6').textContent=together?'ضع سماعات. ستقرأ مع القارئ بعد العدّ وبسرعته المحدّدة.':$('style6').value==='blind'?'سيختفي الرسم والنص أثناء الاختبار، وتظهر النتيجة بعد التسجيل.':$('pace6').value==='adaptive'?'يتقدّم المؤشر مع نغمتك ويتوقّف عند السكوت. المتابعة تقديرية ولا تتعرّف على الكلمات.':'يتقدّم المؤشر مع الوقت بعد العدّ حتى لو سكتّ. اتبع الخط بالسرعة المحدّدة.';
  $('practice5').querySelector('span').textContent=together?'اقرأ مع القارئ':$('style6').value==='blind'?'ابدأ الاختبار':'اسمع ثم سجّل';
 }
+$('soloGuide22').onchange=()=>{if($('soloGuide22').checked){$('style6').value='echo';controls6()}};
+$('withGuide22').onchange=()=>{if($('withGuide22').checked){$('only7').checked=false;$('style6').value='together';controls6()}};
 $('style6').onchange=$('pace6').onchange=controls6;
 $('offset6').onchange=()=>{$('transpose7').checked=$('offset6').value==='personal';$('setBase6').hidden=$('offset6').value!=='custom'};
 $('setBase6').onclick=()=>switchTo('ladder');
