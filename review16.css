@@ -1,0 +1,19 @@
+#myReview16[hidden]{display:none!important}
+#myReview16{margin:26px 0 18px;border:1px solid var(--line,#d9e7df);border-radius:22px;background:var(--card9,#fff);padding:clamp(18px,4vw,28px);box-shadow:0 8px 30px rgba(13,78,58,.045)}
+#myReview16 .reviewKicker16{color:var(--emerald,#087d61);font-weight:700;font-size:.82rem}
+#myReview16 h2{font-size:clamp(1.25rem,3.3vw,1.65rem);margin:8px 0 6px;color:var(--ink,#182c25)}
+#myReview16 .reviewHead16 p,#myReview16>small{color:var(--muted,#61746b);line-height:1.75;margin:0}
+#myReview16 .reviewCards16{display:grid;gap:10px;margin:20px 0}
+#myReview16 .reviewCard16{width:100%;text-align:right;border:1px solid var(--line,#d9e7df);background:var(--card9,#fff);color:var(--ink,#182c25);border-radius:15px;padding:15px 17px;display:grid;gap:6px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+#myReview16 .reviewCard16:hover{border-color:var(--emerald,#087d61);transform:translateY(-1px)}
+#myReview16 .reviewCard16[aria-current=true]{border:2px solid var(--emerald,#087d61);background:var(--soft9,#ecf8f1)}
+#myReview16 .reviewCard16 .reviewTop16{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#myReview16 .reviewCard16 b{font-size:1.04rem}
+#myReview16 .reviewCard16 time{font-variant-numeric:tabular-nums;color:var(--muted,#61746b);direction:ltr}
+#myReview16 .reviewCard16 .reviewExplanation16{line-height:1.75;color:var(--muted,#61746b);font-size:.92rem}
+#myReview16 .reviewCard16 small{color:var(--emerald,#087d61)}
+#myReview16 .reviewDownload16{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line,#d9e7df);padding-top:17px}
+#myReview16 .reviewDownload16 button{min-height:46px;border-radius:12px;padding:10px 16px;flex:1 1 190px;font-weight:700}
+#myReview16 .reviewDownload16 button:disabled{opacity:.6;cursor:wait}
+#myReview16 #reviewStatus16{min-height:1.4em;color:var(--muted,#61746b);font-size:.88rem;margin:12px 0}
+@media(max-width:560px){#myReview16{padding:18px 15px}#myReview16 .reviewDownload16{display:grid}#myReview16 .reviewCard16{padding:14px}}

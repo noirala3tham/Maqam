@@ -1,6 +1,6 @@
 'use strict';
-const version='maqam15-fresh-20261222',base=self.registration.scope,prefix='maqam-shell-'+base+'-',key=prefix+version;
-const files=["academy.js","app.js","audio-engine.js","axis10.js","coach.js","comparison.js","icon192.png","icon512.png","index.html","install.js","manifest.webmanifest","melody.js","scales.js","shell11.js","storage.js","studio.js","style11.css","styles.css","tracker.js","training.js"];
+const version='maqam16-my-recitation-20261223',base=self.registration.scope,prefix='maqam-shell-'+base+'-',key=prefix+version;
+const files=["academy.js","app.js","audio-engine.js","axis10.js","coach.js","comparison.js","icon192.png","icon512.png","index.html","install.js","manifest.webmanifest","melody.js","lame.min.js","review16.js","review16.css","scales.js","shell11.js","storage.js","studio.js","style11.css","styles.css","tracker.js","training.js"];
 const shell=new Set(files.map(f=>new URL(f,base).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(key);

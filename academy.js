@@ -5,7 +5,7 @@ const svg=s=>'<svg aria-hidden="true"><use href="#'+s+'"/></svg>';
 function icon(el,id){el.querySelector('use').setAttribute('href','#'+id)}
 function clock(t){const s=Math.max(0,Math.floor(t));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 let mode='idle',ctx=null,live=null,job=0,analysis=null,sessionTime=0,alertTimer;
-let audio=null,current=null,playing=null,held=0,wavePeaks=[],tab='studio',quiz;
+let audio=null,myAudioSource=null,current=null,playing=null,held=0,wavePeaks=[],tab='studio',quiz;
 let lastFrames=[],pendingId=-1,streak=0,clockLabel="";
 const words={
  unstable:'النغمات تتغيّر بسرعة أو لا تتكرّر بما يكفي. جرّب جملة واضحة بصوت منفرد.',
@@ -51,7 +51,7 @@ function setMode(next,label){
  $('rootPicker').hidden=true;
  $('evidence').hidden=true;
  $('quality').textContent=busy?'قيد القياس':'بانتظار الصوت';
- $('start').querySelector('span').textContent=pending?'إلغاء':busy?'إنهاء الاستماع':idle?'ابدأ الاستماع':'ابدأ استماعًا جديدًا';
+ $('start').querySelector('span').textContent=pending?'إلغاء':busy?'إنهاء التسجيل':idle?'سجّل وحلّل صوتي':'سجّل تلاوة جديدة';
  icon($('start'),busy?'stop':'mic');icon($('center'),busy?'stop':'mic');
  $('center').setAttribute('aria-label',$('start').textContent);
  $('choose').disabled=busy;
@@ -147,6 +147,7 @@ function displayResult(result){
  result=shortSections8(lastFrames,evidence8(lastFrames,result));
  totalFrames=lastFrames;fullAnalysis=result;segment=-1;
  report(result,true);
+ if(audio&&myAudioSource)recitationReport16.render({clipData:audio,blob:myAudioSource,frames:totalFrames,result,name:$('audioName').textContent});
  const list=$('partList');list.replaceChildren();
  $('parts').hidden=!result.sections?.length;
  if(!result.sections?.length)return;
@@ -160,7 +161,7 @@ function displayResult(result){
  const summary=r=>r.out?(r.weak?'محتمل · ':'')+modes[r.out[0].id].name:'غير كافٍ';
  entry(-1,'كامل المقطع',summary(result));
  result.sections.forEach((s,k)=>entry(k,clock(s.start*hop)+' – '+clock(s.end*hop),summary(s.result)));
- $('pieceHelp').textContent=audio?'اختر جزءًا لمراجعة نتيجته وضبط المشغّل على بدايته.':'اختر جزءًا لمراجعة نتيجته. لا يُخزّن صوت الميكروفون.';
+ $('pieceHelp').textContent=audio?'اختر جزءًا لمراجعة نتيجته وضبط المشغّل على بدايته.':'اختر جزءًا لمراجعة نتيجته. يُجهَّز تسجيلك للاستماع والتحميل بعد إنهائه.';
 }
 function shares12(r){
  if(!r?.ranking||r.ranking.length<5)return [];
@@ -202,7 +203,7 @@ function report(r,done=false,manual=false){
  $('degrees').textContent=r?.distinct||'—';
  $('evidence').hidden=true;drawPitch(lastFrames);
  const part=segment===-1?null:fullAnalysis.sections[segment];
- const scope=part?'الجزء '+(segment+1):mode==='file'?'التسجيل كاملًا':done?'الاستماع كاملًا':'تحليل مباشر';
+ const scope=part?'الجزء '+(segment+1):mode==='file'?'التسجيل كاملًا':done?'التلاوة كاملة':'تحليل مباشر';
  const subject=locked?'مقارنة يدوية للسلّم':scope;
  $('best').hidden=!r?.ranking;
  renderFive12(r);
@@ -240,7 +241,7 @@ function home(){
  stopPlayback();job++;closeMic();notify('');
  sessionTime=0;analysis=null;setAudio(null,'');clearChart();
  setMode('idle','جاهز للاستماع');
- setHeadline('كاشف المقامات · الإصدار ٨','ما مقام صوتك؟','اقرأ أو أنشد بصوتك الطبيعي لمدة 20 إلى 30 ثانية، ثم اضغط «إنهاء الاستماع» لترى نتيجة الجلسة كاملة.');
+ setHeadline('كاشف المقامات · الإصدار ٨','ما مقام صوتك؟','سجّل تلاوتك أو إنشادك بصوتك، ثم استمع إليها وراجع شرح المقاطع وحمّلها.');
 }
 
 
@@ -281,7 +282,7 @@ function paint(t){
  dialRequest=0;
  if(t-prevTime>30){
   if(live||playing?.kind==='player'||mode==='loading')drawDial(t);
-  if(playing?.kind==='player')drawTrack(position());
+  if(playing?.kind==='player'){drawTrack(position());recitationReport16.sync(position())}
   prevTime=t;
  }
  if(live||playing?.kind==='player'||mode==='loading')startPaint();
@@ -296,9 +297,9 @@ function audioContext(){
  return ctx;
 }
 function audioError(){notify('تعذّر تشغيل الصوت في هذا المتصفح. افتح الصفحة في متصفح حديث ثم أعد المحاولة.')}
-function setAudio(clipData,name){
- held=0;audio=clipData;
- if(!audio){$('audioName').textContent='';$('audioName').title='';wavePeaks=[];return}
+function setAudio(clipData,name,sourceBlob=null){
+ held=0;audio=clipData;myAudioSource=sourceBlob;
+ if(!audio){recitationReport16.clear();$('audioName').textContent='';$('audioName').title='';wavePeaks=[];return}
  $('audioName').textContent=name;$('audioName').title=name;
  $('playSample').setAttribute('aria-label','تشغيل التسجيل');
  const data=audio.data, count=80;
@@ -340,7 +341,7 @@ function stopPlayback(pause=false){
  if(p.kind!=='compare')icon(p.btn,'play');
  if(p.kind==='player'){
   $('playSample').setAttribute('aria-label',held?'متابعة التشغيل':'تشغيل التسجيل');
-  drawTrack(held);drawDial();
+  drawTrack(held);recitationReport16.sync(held);drawDial();
  }else if(p.kind==='question')$('question').querySelector('span').textContent='استمع من جديد';
  else if(p.kind==='compare')$('compare').textContent='سماع درجات '+modes[analysis.out[0].id].name;
 }
@@ -380,15 +381,34 @@ function closeMic(){
  if(!live)return;
  const take=live;live=null;
  clearInterval(take.loop);
+ if(take.rec&&take.rec.state!=='inactive')try{take.rec.stop()}catch{}
  for(const track of take.stream.getTracks()){track.onended=null;track.stop()}
  take.src.disconnect();take.analyser.disconnect();
 }
 function endLive(){
  if(!live){home();return}
- const frames=live.history.slice();job++;closeMic();
+ const take=live,frames=take.history.slice(),token=++job;
+ const recorded=take.rec?new Promise(resolve=>{
+  const done=()=>resolve(new Blob(take.recChunks,{type:take.rec.mimeType||'audio/webm'}));
+  if(take.rec.state==='inactive')done();
+  else take.rec.addEventListener('stop',done,{once:true});
+ }):Promise.resolve(null);
+ closeMic();
  const last=frames.findLastIndex(x=>x!=null);
- lastFrames=frames.slice(0,last+1);const r=detectPitch(lastFrames,true);
- setMode('done','انتهى الاستماع');displayResult(r);
+ lastFrames=frames.slice(0,last+1);
+ const result=detectPitch(lastFrames,true);
+ setMode('done','انتهى التسجيل');displayResult(result);
+ recorded.then(async blob=>{
+  if(token!==job)return;
+  if(!blob?.size){notify('اكتمل التحليل، لكن المتصفح لم يوفّر ملف تسجيل. جرّب متصفحًا يدعم تسجيل الصوت.');return}
+  const ac=audioContext(),buf=await ac.decodeAudioData(await blob.arrayBuffer());
+  if(token!==job)return;
+  const samples=buf.getChannelData(0);
+  setAudio({buf,data:samples,rate:buf.sampleRate},'تلاوتي',blob);
+  setMode('done','جاهز للاستماع والتحميل');
+  recitationReport16.render({clipData:audio,blob,frames:totalFrames,result:fullAnalysis,name:'تلاوتي'});
+  $('pieceHelp').textContent='شغّل التسجيل واضغط بطاقة في الشرح للاستماع إلى موضعها.';
+ }).catch(()=>{if(token===job)notify('تم التحليل، لكن تعذّر فتح التسجيل الصوتي. جرّب متصفحًا حديثًا.')});
 }
 function tick(){
  const m=live;if(!m)return;
@@ -442,10 +462,19 @@ async function begin(){
   analyser.fftSize=Math.min(32768,Math.max(2048,2**Math.ceil(Math.log2(pitch.size))));
   analyser.smoothingTimeConstant=.64;analyser.minDecibels=-92;analyser.maxDecibels=-14;
   src.connect(analyser);
-  live={stream,src,analyser,pitch,pcm:new Float32Array(analyser.fftSize),bins:new Uint8Array(128),frames:[],history:[],began:performance.now(),lastVoice:0,ticks:0};
+  const recChunks=[];let rec=null;
+  try{
+   if(window.MediaRecorder){
+    const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+    rec=new MediaRecorder(stream,type?{mimeType:type}:undefined);
+    rec.ondataavailable=e=>{if(e.data?.size)recChunks.push(e.data)};
+    rec.start(1000);
+   }
+  }catch{rec=null}
+  live={stream,src,analyser,pitch,rec,recChunks,pcm:new Float32Array(analyser.fftSize),bins:new Uint8Array(128),frames:[],history:[],began:performance.now(),lastVoice:0,ticks:0};
   stream.getAudioTracks()[0].onended=()=>{if(key===job){endLive();notify('انقطع اتصال الميكروفون. يمكنك بدء استماع جديد.')}};
   setMode('listening','جارٍ الاستماع');report(null);
-  $('liveNote').lastElementChild.textContent='ابدأ القراءة أو الإنشاد الآن.';
+  $('liveNote').lastElementChild.textContent=rec?'ابدأ القراءة الآن. التسجيل والتحليل على جهازك فقط.':'ابدأ القراءة الآن. هذا المتصفح لا يتيح حفظ التسجيل.';
   live.loop=setInterval(tick,Math.round(hop*1000));startPaint();
  }catch(e){
   stream?.getTracks().forEach(t=>t.stop());if(key!==job)return;
@@ -487,7 +516,7 @@ $('file').onchange=async e=>{
    if(key!==job)return;
   }
   lastFrames=frames;const result=detectPitch(frames,true);
-  sessionTime=buf.duration;setAudio({buf,data:samples,rate},file.name);
+  sessionTime=buf.duration;setAudio({buf,data:samples,rate},file.name,file);
   setMode('file','اكتمل التحليل');displayResult(result);
  }catch{if(key===job)failure('تعذّرت قراءة الملف','اختر تسجيلًا صوتيًا سليمًا بصيغة يدعمها متصفحك، مثل MP3 أو WAV.')}
 };
