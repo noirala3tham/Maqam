@@ -8,7 +8,7 @@
 <title>مَقام | تدريب التلاوة والإنشاد</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2306836a'/%3E%3Cpath d='M8 18v5m6-11v16m6-21v26m6-21v16m6-10v5' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./styles.css"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon192.png"><link rel="apple-touch-icon" href="./icon192.png">
-<link rel="stylesheet" href="./style11.css"><link rel="stylesheet" href="./review16.css"></head>
+<link rel="stylesheet" href="./style11.css"></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
  <symbol id="house7" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3ZM10 20v-6h4v6"/></symbol><symbol id="moon7" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></symbol><symbol id="mic" viewBox="0 0 24 24"><rect x="8.45" y="2" width="7.1" height="13" rx="3.55"/><path d="M5 10v1.3a7 7 0 0 0 14 0V10m-7 8.5V22m-3 0h6"/></symbol>
@@ -287,7 +287,7 @@
   <div class="intro">
    <div class="kicker"><svg><use href="#sound"/></svg><span id="caption">كاشف المقامات · ترجيح حي</span></div>
    <h1 id="headline" aria-live="polite">ما مقام صوتك؟</h1>
-   <p id="desc">سجّل تلاوتك أو إنشادك بصوتك، ثم استمع إليها وراجع شرح المقاطع وحمّلها. اضغط «إنهاء الاستماع» عند الانتهاء.</p>
+   <p id="desc">سجّل تلاوتك أو إنشادك بصوتك، ثم استمع إليها واحفظ المقطع بصيغة MP3. اضغط «إنهاء الاستماع» عند الانتهاء.</p>
   </div>
   <div class="monitor" id="monitor">
    <div class="status-line">
@@ -338,13 +338,9 @@
     <div class="wave"><canvas id="seekGraph" width="580" height="84" aria-hidden="true"></canvas><input type="range" aria-label="موضع التشغيل" id="seek" min="0" max="1000" value="0"></div>
     <bdi dir="ltr" id="length">00:00</bdi>
    </div>
+   <div id="mp3Actions18" hidden><button id="downloadMp318" type="button" class="solid">حفظ المقطع MP3</button><span id="mp3Status18" role="status" aria-live="polite"></span></div>
    <section id="parts" hidden><h2>المقام عبر الوقت</h2><div id="partList"></div><small id="pieceHelp"></small></section>
-   <section id="myReview16" class="review16" hidden aria-label="تلاوتي مع التحليل">
-    <div class="reviewHead16"><span class="reviewKicker16">تلاوتك فقط</span><h2>اسمع التلاوة وافهم التحليل</h2><p>شغّل التسجيل من المشغّل أعلاه. يُظهر الخط مواضع الصعود والنزول، وتتلوّن المقاطع حسب الترجيح. اضغط بطاقة لتسمعها وتقرأ سبب الترجيح.</p></div>
-    <div class="reviewGraph17"><div class="graphTitle17"><b>مسار صوتك</b><small>أعلى ↑ · أخفض ↓ · الخطوط الملوّنة مقاطع مرجّحة</small></div><div id="reviewGraphSvg17" class="graphSvg17" aria-label="خط طبقة الصوت عبر الزمن"></div><div id="reviewLegend17" class="reviewLegend17"></div></div><div id="reviewRail17" class="reviewRail17" aria-label="المقاطع الزمنية"></div><div id="reviewCards16" class="reviewCards16"></div>
-    <div class="reviewDownload16"><button id="downloadMp316" class="solid" type="button">تحميل صوتي MP3</button><button id="downloadReport16" class="outline" type="button">تحميل الصوت مع الشرح</button></div>
-    <p id="reviewStatus16" role="status" aria-live="polite"></p><small>التحليل تقديري؛ ظهور مقام في مقطع لا يثبت انتقالًا مقاميًا. يبقى الصوت على جهازك.</small>
-   </section>
+
    <div class="actionRow" id="review" hidden><button id="again" class="textbtn"><svg><use href="#reset"/></svg>مسح التحليل</button><button id="compare" class="textbtn">سماع المقام</button></div>
    <button id="toLesson" hidden><svg><use href="#book"/></svg><span>ابدأ التعلّم</span><b aria-hidden="true">‹</b></button>
    <div id="liveNote" hidden><svg><use href="#sound"/></svg><span></span></div>
@@ -466,7 +462,7 @@
  <div class="line"><h2 id="howTitle">كيف تستخدم مَقام؟</h2><button class="ico dismiss" aria-label="إغلاق"><svg><use href="#close"/></svg></button></div>
  <h3>الخطّ المباشر</h3><p>تُظهر الكرة موضع نغمتك. الأخضر قريب من الهدف، والأحمر يعني فرقًا يحتاج إلى مراجعة. «بتوقيتي» يتبع شكل النغمة ويقف عند سكوتك. قد يضيع الموضع مع التكرار أو اختلاف الكلمات. «بتوقيت القارئ» يتابع عقارب الساعة بالسرعة المختارة. ابدأ بعد العدّ؛ ضع سماعات في المرافقة.</p>
 <p>«من بدايتي» يقدّر الفارق من أوّل نغماتك، و«نفس القارئ» يقارن التردّد مباشرة. «مدى صوتي» ينقل منتصف النغمات إلى وسط مداك الملتقط، و«بداية السلّم» تضبط أول نغمة يدويًا. لا يتغيّر تسجيل القارئ نفسه. تتمّ مواءمة التسجيلين من جديد عند المراجعة.</p>
-<p>للمزامنة نطلب آية واحدة مع صوتها وتوقيت كلماتها عند التوفر من <a href="https://quran.com" target="_blank" rel="noreferrer">Quran.com</a>. تظهر الكلمات تبعًا لموضع المؤشر، ولا تُرسل محاولتك. يمكنك ضبط التوقيت يدويًا.</p><h3>مصادر إضافية</h3><p>للسور الكاملة <a href="https://www.mp3quran.net/ar" target="_blank" rel="noreferrer">المكتبة الصوتية للقرآن الكريم</a> و<a href="https://way2quran.com/ar/reciters/ahmed-bin-talib-hamid" target="_blank" rel="noreferrer">الطريق إلى القرآن</a>. لنصّ الآيات Al Quran Cloud و<a href="https://quran-json.risanb.com/" target="_blank" rel="noreferrer">Quran JSON</a>. يحفظ المتصفّح نصّ السورة عند توفّر المساحة.</p><h3>لمحاكاة أيّ قارئ</h3><p>افتح تلاوة من جهازك أو اختر آية من القائمة. حدّد جملة من 5 إلى 15 ثانية. اضغط «اسمع ثم سجّل»، واستمع إلى القارئ ثم ردّد الكلمات نفسها بعد العدّ. استخدم سماعات لتجنّب الصدى وحافظ على التجويد والوقف.</p><p>عند المقارنة، اختر موضعًا على الرسم ثم اضغط «اسمع الفرق». يُشغّل القارئ أولًا ثم محاولتك. جرّب خفض السرعة أو كرّر الجزء وحده. قد يخطئ تقدير النغمة مع الزخارف والوقفات.</p><h3>مكتبتي</h3><p>تُحفظ التلاوات والمحاولات محليًا عند توافر التخزين. قد تفقدها عند تغيير المتصفّح أو نقل الملف أو مسح بياناته. استخدم «نقل مكتبتي وتقدّمي» لإنشاء نسخة مشفّرة. لاسترجاع تقدّم الإصدار السابق استخدم «تعلّم» ثم «تقدّمي» واختر «استعادة التقدّم».</p><p>مصادر الآيات عبر الإنترنت هي <a href="https://alquran.cloud/cdn" target="_blank" rel="noopener noreferrer">Al Quran Cloud</a> و<a href="https://everyayah.com/data/" target="_blank" rel="noopener noreferrer">EveryAyah</a>. تتفاوت إتاحة التسجيلات حسب القارئ والاتصال.</p><h3>للتعلّم</h3><p>افتح «تعلّم» واسمع جملة الدرس كاملة، ثم قارنها بمقام قريب وردّد الدرجات. ستجد شرح المصطلحات في كل درس. من «الدليل» يمكنك مراجعة المقامات والفروع واختبار نفسك.</p><h3>من الميكروفون</h3><p>اضغط «سجّل وحلّل صوتي» واسمح باستخدام الميكروفون. اقرأ وحدك في مكان هادئ، ثم اضغط «إنهاء التسجيل». يمكنك تشغيل تلاوتك، وسماع المقاطع مع شرحها، وتنزيل MP3 أو تقرير تفاعلي. يبقى التسجيل مؤقتًا في هذه الصفحة حتى تبدأ جلسة أخرى أو تغادرها.</p>
+<p>للمزامنة نطلب آية واحدة مع صوتها وتوقيت كلماتها عند التوفر من <a href="https://quran.com" target="_blank" rel="noreferrer">Quran.com</a>. تظهر الكلمات تبعًا لموضع المؤشر، ولا تُرسل محاولتك. يمكنك ضبط التوقيت يدويًا.</p><h3>مصادر إضافية</h3><p>للسور الكاملة <a href="https://www.mp3quran.net/ar" target="_blank" rel="noreferrer">المكتبة الصوتية للقرآن الكريم</a> و<a href="https://way2quran.com/ar/reciters/ahmed-bin-talib-hamid" target="_blank" rel="noreferrer">الطريق إلى القرآن</a>. لنصّ الآيات Al Quran Cloud و<a href="https://quran-json.risanb.com/" target="_blank" rel="noreferrer">Quran JSON</a>. يحفظ المتصفّح نصّ السورة عند توفّر المساحة.</p><h3>لمحاكاة أيّ قارئ</h3><p>افتح تلاوة من جهازك أو اختر آية من القائمة. حدّد جملة من 5 إلى 15 ثانية. اضغط «اسمع ثم سجّل»، واستمع إلى القارئ ثم ردّد الكلمات نفسها بعد العدّ. استخدم سماعات لتجنّب الصدى وحافظ على التجويد والوقف.</p><p>عند المقارنة، اختر موضعًا على الرسم ثم اضغط «اسمع الفرق». يُشغّل القارئ أولًا ثم محاولتك. جرّب خفض السرعة أو كرّر الجزء وحده. قد يخطئ تقدير النغمة مع الزخارف والوقفات.</p><h3>مكتبتي</h3><p>تُحفظ التلاوات والمحاولات محليًا عند توافر التخزين. قد تفقدها عند تغيير المتصفّح أو نقل الملف أو مسح بياناته. استخدم «نقل مكتبتي وتقدّمي» لإنشاء نسخة مشفّرة. لاسترجاع تقدّم الإصدار السابق استخدم «تعلّم» ثم «تقدّمي» واختر «استعادة التقدّم».</p><p>مصادر الآيات عبر الإنترنت هي <a href="https://alquran.cloud/cdn" target="_blank" rel="noopener noreferrer">Al Quran Cloud</a> و<a href="https://everyayah.com/data/" target="_blank" rel="noopener noreferrer">EveryAyah</a>. تتفاوت إتاحة التسجيلات حسب القارئ والاتصال.</p><h3>للتعلّم</h3><p>افتح «تعلّم» واسمع جملة الدرس كاملة، ثم قارنها بمقام قريب وردّد الدرجات. ستجد شرح المصطلحات في كل درس. من «الدليل» يمكنك مراجعة المقامات والفروع واختبار نفسك.</p><h3>من الميكروفون</h3><p>اضغط «سجّل وحلّل صوتي» واسمح باستخدام الميكروفون. اقرأ وحدك في مكان هادئ، ثم اضغط «إنهاء التسجيل». يمكنك تشغيل تلاوتك وحفظ الصوت بصيغة MP3. يبقى التسجيل مؤقتًا في هذه الصفحة حتى تبدأ جلسة أخرى أو تغادرها.</p>
  <h3>من ملف صوتي</h3><p>اختر تسجيلًا قصيرًا من جهازك مثل MP3 أو WAV بحجم لا يتجاوز 64 ميغابايت. في التسجيلات الأطول من نصف دقيقة، يمكنك اختيار جزء لمراجعة ترجيحه وسماع التسجيل من بدايته. اختلاف الترجيح بين الأجزاء قد يكون خطأ في التقدير.</p>
  <h3>عند تعذّر تشغيل الميكروفون</h3><p>افتح الصفحة في متصفح مستقل، وتحقق من إذن الميكروفون في إعدادات الموقع والجهاز. يمكنك دائمًا تجربة ملف صوتي مدعوم.</p>
  <p class="muted">يتوقف الاستماع عند مغادرة الكاشف أو إخفاء الصفحة.</p>
@@ -505,6 +501,6 @@
 <script src="./studio.js"></script>
 <script src="./coach.js"></script>
 <script src="./app.js"></script>
-<script src="./axis10.js"></script><script src="./shell11.js"></script><script src="./review16.js"></script><script src="./install.js"></script>
+<script src="./axis10.js"></script><script src="./shell11.js"></script><script src="./mp3-save18.js"></script><script src="./install.js"></script>
 </body>
 </html>

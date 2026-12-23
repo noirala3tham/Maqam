@@ -27,3 +27,9 @@ body.expanded10 #voiceChart10,body.expandedPlayer10 #wholeChart10{height:65vh}
 
 #best{grid-template-columns:repeat(5,minmax(0,1fr))}#best>div{min-width:0;padding:9px 4px}#best b{font-size:.95rem}#best small{font-size:.72rem}.matchBar12{display:block;height:5px;border-radius:5px;background:linear-gradient(to left,#0b8a6c var(--match),#d7e9e1 var(--match));margin:7px 5px 2px}#best>div:first-child .matchBar12{background:linear-gradient(to left,#fff var(--match),#70bea8 var(--match))}#sharesNote12{margin:0 0 14px;color:var(--muted);font-size:.8rem;line-height:1.5}@media(max-width:490px){#best{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}#best b{font-size:.75rem}#best small{font-size:.65rem}}
 
+
+#mp3Actions18[hidden]{display:none!important}
+#mp3Actions18{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 18px}
+#mp3Actions18 button{min-height:44px;border-radius:12px;padding:9px 18px}
+#mp3Actions18 button:disabled{opacity:.6}
+#mp3Status18{color:var(--muted);font-size:.9rem;line-height:1.5}

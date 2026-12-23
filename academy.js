@@ -5,7 +5,7 @@ const svg=s=>'<svg aria-hidden="true"><use href="#'+s+'"/></svg>';
 function icon(el,id){el.querySelector('use').setAttribute('href','#'+id)}
 function clock(t){const s=Math.max(0,Math.floor(t));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 let mode='idle',ctx=null,live=null,job=0,analysis=null,sessionTime=0,alertTimer;
-let audio=null,myAudioSource=null,current=null,playing=null,held=0,wavePeaks=[],tab='studio',quiz;
+let audio=null,current=null,playing=null,held=0,wavePeaks=[],tab='studio',quiz;
 let lastFrames=[],pendingId=-1,streak=0,clockLabel="";
 const words={
  unstable:'النغمات تتغيّر بسرعة أو لا تتكرّر بما يكفي. جرّب جملة واضحة بصوت منفرد.',
@@ -147,7 +147,7 @@ function displayResult(result){
  result=shortSections8(lastFrames,evidence8(lastFrames,result));
  totalFrames=lastFrames;fullAnalysis=result;segment=-1;
  report(result,true);
- if(audio&&myAudioSource)recitationReport16.render({clipData:audio,blob:myAudioSource,frames:totalFrames,result,name:$('audioName').textContent});
+
  const list=$('partList');list.replaceChildren();
  $('parts').hidden=!result.sections?.length;
  if(!result.sections?.length)return;
@@ -241,7 +241,7 @@ function home(){
  stopPlayback();job++;closeMic();notify('');
  sessionTime=0;analysis=null;setAudio(null,'');clearChart();
  setMode('idle','جاهز للاستماع');
- setHeadline('كاشف المقامات · الإصدار ٨','ما مقام صوتك؟','سجّل تلاوتك أو إنشادك بصوتك، ثم استمع إليها وراجع شرح المقاطع وحمّلها.');
+ setHeadline('كاشف المقامات · الإصدار ٨','ما مقام صوتك؟','سجّل تلاوتك أو إنشادك بصوتك، ثم استمع إليها واحفظ المقطع بصيغة MP3.');
 }
 
 
@@ -282,7 +282,7 @@ function paint(t){
  dialRequest=0;
  if(t-prevTime>30){
   if(live||playing?.kind==='player'||mode==='loading')drawDial(t);
-  if(playing?.kind==='player'){drawTrack(position());recitationReport16.sync(position())}
+  if(playing?.kind==='player')drawTrack(position())
   prevTime=t;
  }
  if(live||playing?.kind==='player'||mode==='loading')startPaint();
@@ -298,9 +298,9 @@ function audioContext(){
 }
 function audioError(){notify('تعذّر تشغيل الصوت في هذا المتصفح. افتح الصفحة في متصفح حديث ثم أعد المحاولة.')}
 function setAudio(clipData,name,sourceBlob=null){
- held=0;audio=clipData;myAudioSource=sourceBlob;
- if(!audio){recitationReport16.clear();$('audioName').textContent='';$('audioName').title='';wavePeaks=[];return}
- $('audioName').textContent=name;$('audioName').title=name;
+ held=0;audio=clipData;
+ if(!audio){mp3Save18.clear();$('audioName').textContent='';$('audioName').title='';wavePeaks=[];return}
+ $('audioName').textContent=name;$('audioName').title=name;mp3Save18.set(clipData,sourceBlob,name);
  $('playSample').setAttribute('aria-label','تشغيل التسجيل');
  const data=audio.data, count=80;
  wavePeaks=Array.from({length:count},(_,i)=>{
@@ -341,7 +341,7 @@ function stopPlayback(pause=false){
  if(p.kind!=='compare')icon(p.btn,'play');
  if(p.kind==='player'){
   $('playSample').setAttribute('aria-label',held?'متابعة التشغيل':'تشغيل التسجيل');
-  drawTrack(held);recitationReport16.sync(held);drawDial();
+  drawTrack(held);drawDial();
  }else if(p.kind==='question')$('question').querySelector('span').textContent='استمع من جديد';
  else if(p.kind==='compare')$('compare').textContent='سماع درجات '+modes[analysis.out[0].id].name;
 }
@@ -406,8 +406,7 @@ function endLive(){
   const samples=buf.getChannelData(0);
   setAudio({buf,data:samples,rate:buf.sampleRate},'تلاوتي',blob);
   setMode('done','جاهز للاستماع والتحميل');
-  recitationReport16.render({clipData:audio,blob,frames:totalFrames,result:fullAnalysis,name:'تلاوتي'});
-  $('pieceHelp').textContent='شغّل التسجيل واضغط بطاقة في الشرح للاستماع إلى موضعها.';
+  $('pieceHelp').textContent='يمكنك الاستماع إلى التسجيل واختيار جزء من التحليل أعلاه.';
  }).catch(()=>{if(token===job)notify('تم التحليل، لكن تعذّر فتح التسجيل الصوتي. جرّب متصفحًا حديثًا.')});
 }
 function tick(){
