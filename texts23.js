@@ -3,7 +3,7 @@ window.texts23=(()=>{
  const $id=id=>document.getElementById(id);
  const kindName={poem:'قصيدة',prayer:'ابتهال',nasheed:'نشيد',muwashah:'موشح'};
  // Original short practice texts. They are examples, not attributed classical works.
- const examples=[
+ const examples=window.textCatalog24||[
   {id:'sample-poem',kind:'poem',name:'على مهل',lines:['على مهلٍ نمضي إذا طال الطريق','وفي سكون القلب ينمو كل ضوء','نرفع الصوت الذي يرجو الصواب','ثم نعود إلى الهدوء بلا عناء']},
   {id:'sample-prayer',kind:'prayer',name:'دعاء السكينة',lines:['يا ربّ، اجعل في فؤادي سكينة','وارزق لساني صدق الدعاء','إن ضاق صدري فبابك واسع','وبذكرك يحلو الرجاء']},
   {id:'sample-nasheed',kind:'nasheed',name:'إلى الخير',lines:['نمضي إلى الخير بخطوٍ ثابت','ونصون عهدًا في القلوب نراه','إن لاح فجرٌ في البعيد تبسّمنا','فالخير يبدأ حين نرعاه']},
@@ -27,6 +27,7 @@ window.texts23=(()=>{
   try{
    const items=[...examples,...await personal()].filter(x=>(kind==='all'||x.kind===kind)&&(!query||x.name.toLocaleLowerCase('ar').includes(query)));
    if(!items.length){status('textListStatus23','لا توجد نصوص مطابقة. يمكنك إضافة نصّك من الزر أعلاه.');return}
+   status('textListStatus23',items.length+' نصًا متاحًا للقراءة والتدريب.');
    for(const item of items){
     const card=document.createElement('button');card.type='button';card.className='textCard23';
     const title=document.createElement('b');title.textContent=item.name;
