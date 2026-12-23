@@ -2,6 +2,7 @@
 function route7(id,fn){$(id).onclick=()=>{switchTo('studio');fn?.()}}
 route7('demo7',()=>studio5.demo7());route7('start7',()=>studio5.free9());route7('backup7',()=>$('sBackup').click());route7('library7',()=>$('sLibrary').click());
 route7('quick7',()=>$('sLibrary').click());
+route7('dockLibrary19',()=>$('sLibrary').click());
 $('today7').onclick=log6.show;
 $('lad7').onclick=()=>switchTo('ladder');$('ear7').onclick=()=>switchTo('training');
 async function dashboard7(){remember9();
@@ -80,19 +81,15 @@ function suggest9(rows){
  }
 }
 
-function bottom9(page){for(const [key,p] of [['teacher9','studio'],['jumpScale9','ladder'],['jumpDetect12','detect']])$(key).setAttribute('aria-pressed',String(p===page));
- for(const b of all('#dock9 [data-page]'))b.setAttribute('aria-pressed',String(b.dataset.page===page));
- document.body.classList.remove('showMenu9','wideLine9');$('wideLine9').textContent='توسيع';$('more9').setAttribute('aria-expanded','false');
+function bottom9(page){
+ const primary=primaryPage19(page);
+ for(const b of all('#dock9 [data-page]'))b.setAttribute('aria-pressed',String(b.dataset.page===primary));
+ document.body.classList.remove('wideLine9');$('wideLine9').textContent='توسيع';
 }
-$('more9').onclick=()=>{
- const open=document.body.classList.toggle('showMenu9');$('more9').setAttribute('aria-expanded',String(open));
-};
+$('goHome19').onclick=()=>switchTo('hub7');
 $('homeMaster9').onclick=()=>studio5.start9(false);
 $('academies9').onclick=()=>ladder6.open(chosen);
-$('jumpScale9').onclick=()=>switchTo('ladder');
-$('jumpDetect12').onclick=()=>switchTo('detect');
 $('showProfile9').onclick=()=>switchTo('coach8');
-$('teacher9').onclick=()=>studio5.start9(true);
 $('map9').onclick=()=>{ladder6.open(chosen);$('linksMap9').open=true;$('linksMap9').scrollIntoView({block:'center'})};
 $('theme7').addEventListener('click',()=>{if(tab==='ladder')ladder6.paintLine9()});
 window.addEventListener('pagehide',()=>{if(tab==='studio')studio5.halt();if(tab==='ladder')ladder6.stop(true)});

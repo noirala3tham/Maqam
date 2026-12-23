@@ -31,19 +31,15 @@
 <div class="corner top" aria-hidden="true"></div><div class="corner bottom" aria-hidden="true"></div>
 <div class="shell">
 <header>
- <div class="brand" aria-label="مقام">
+ <button type="button" class="brand" id="goHome19" aria-label="العودة للرئيسية">
   <svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.6"><path d="M4 25v7m7.3-15v22m7.4-28v33M26 15v33m7.3-37v33m7.4-27v22M48 25v7"/><path d="M26 2v3" stroke-width="5.3"/></svg>
   <span>مَقام</span>
- </div>
- <nav aria-label="أقسام مقام">
-  <button data-page="hub7"><svg><use href="#house7"/></svg>الرئيسية</button>
-  <button data-page="studio" aria-current="page"><svg><use href="#mic"/></svg>المحاكاة</button>
-  <button data-page="ladder"><svg><use href="#bars"/></svg>السلّم</button>
- <button data-page="listen8"><svg><use href="#headset"/></svg>التلاوات</button><button data-page="coach8"><svg><use href="#timer"/></svg>مدرّبي</button><button data-page="detect"><svg><use href="#sound"/></svg>كاشف المقام</button>
+ </button>
+ <nav aria-label="الأقسام الرئيسية">
+  <button data-page="detect"><svg><use href="#sound"/></svg>كاشف المقام</button>
+  <button data-page="studio"><svg><use href="#mic"/></svg>المحاكاة</button>
   <button data-page="learn"><svg><use href="#book"/></svg>تعلّم</button>
-  <button data-page="training"><svg><use href="#headset"/></svg>تدريب السمع</button>
-  <button data-page="guide"><svg><use href="#bars"/></svg>الدليل</button>
-  <button id="quick7">مكتبتي</button>
+  <button id="quick7" aria-haspopup="dialog"><svg><use href="#book"/></svg>مكتبتي</button>
  </nav>
  <div class="tools"><button id="theme7" class="ico" aria-label="الوضع الليلي" title="الوضع الليلي"><svg><use href="#moon7"/></svg></button><button class="ico" data-dialog="manual" aria-label="طريقة الاستخدام" title="طريقة الاستخدام"><svg><use href="#help"/></svg></button><button class="ico" data-dialog="preferences" aria-label="الإعدادات" title="الإعدادات"><svg><use href="#gear"/></svg></button></div>
 </header>
@@ -157,6 +153,7 @@
   <div><div class="sTag"><svg><use href="#sound"/></svg>استوديو المحاكاة</div><h1 id="sTitle">تدرّب مع قارئك المفضّل</h1></div>
   <div class="sGroup"><button class="mini5" id="modeToggle9">أتقن تلاوة</button><button class="mini5" id="sNew" hidden>تلاوة أخرى</button><button class="mini5" id="sLibrary"><svg><use href="#book"/></svg>مكتبتي <span id="libraryCount">0</span></button></div>
  </div>
+ <details class="contextLinks19"><summary>التلاوات والمدرّب</summary><div><button type="button" data-page="listen8">مكتبة التلاوات</button><button type="button" data-page="coach8">مدرّبي الشخصي</button></div></details>
  <section id="entry9" hidden><div class="head9"><b>٨ خطوات من السماع إلى الذاكرة</b><button class="textbtn" id="demoMaster9">جرّب بنغمة توضيحية</button></div>اختر آية أو افتح تسجيلًا، ثم حدّد جملة قصيرة. لكل جملة تقدّم مستقل محفوظ على جهازك عند توفّر مساحة.</section><div id="sOpen"><div class="sForm">
    <p>اختر تلاوة، ثم اتبع خطّ القارئ بصوتك. ابدأ بجملة قصيرة من 5 إلى 15 ثانية.</p>
    <label for="qar5">القارئ</label>
@@ -351,7 +348,7 @@
     <div class="line"><h2>مسار التعلّم</h2><button class="smallBtn" id="progressBtn">تقدّمي</button></div>
     <p id="pathSummary"></p><div id="journey"><i></i></div>
     <div class="row7"><button class="mini5" id="academies9">السلّم التفاعلي · ٢٦ مقامًا وفرعًا</button><button class="textbtn" id="map9">خريطة الانتقالات</button></div><div id="lessonList" aria-label="الدروس"></div>
-    <div class="routeFoot">ابدأ بالبياتي ثم قارنه بالصبا. يمكنك الانتقال لأي درس في أي وقت.</div>
+    <div class="routeFoot">ابدأ بالبياتي ثم قارنه بالصبا. يمكنك الانتقال لأي درس في أي وقت.</div><details class="contextLinks19"><summary>تعلّم بطرق أخرى</summary><div><button type="button" data-page="ladder">السلّم التفاعلي</button><button type="button" data-page="training">تدريب السمع</button><button type="button" data-page="guide">دليل المقامات</button></div></details>
   </aside>
   <article class="studio">
     <div class="line lessonTop"><span id="lessonTag"></span><button id="basicsBtn" class="textbtn">مصطلحات الدرس <svg><use href="#help"/></svg></button></div>
@@ -423,7 +420,12 @@
 </section>
 
  <div id="alert" role="alert" hidden></div>
-<div id="dock9" role="navigation" aria-label="اختصارات"><button data-page="hub7"><svg><use href="#house7"/></svg>الرئيسية</button><button id="teacher9"><svg><use href="#mic"/></svg>أتقن تلاوة</button><button id="jumpScale9"><svg><use href="#bars"/></svg>السلّم</button><button id="jumpDetect12" data-page="detect"><svg><use href="#sound"/></svg>الكاشف</button><button id="more9" aria-expanded="false"><i>•••</i>المزيد</button></div></main>
+<div id="dock9" role="navigation" aria-label="الأقسام الرئيسية">
+<button id="jumpDetect12" data-page="detect"><svg><use href="#sound"/></svg>الكاشف</button>
+<button id="teacher9" data-page="studio"><svg><use href="#mic"/></svg>المحاكاة</button>
+<button id="jumpLearn19" data-page="learn"><svg><use href="#book"/></svg>تعلّم</button>
+<button id="dockLibrary19" aria-haspopup="dialog"><svg><use href="#book"/></svg>مكتبتي</button>
+</div></main>
 <footer><svg><use href="#shield"/></svg><span>صوتك يبقى على جهازك. جلب التلاوات ونصّ الآيات يتطلّب الاتصال بالمصادر الخارجية.</span></footer>
 </div>
 <dialog id="quickStart" aria-labelledby="quickName">

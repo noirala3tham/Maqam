@@ -33,3 +33,13 @@ body.expanded10 #voiceChart10,body.expandedPlayer10 #wholeChart10{height:65vh}
 #mp3Actions18 button{min-height:44px;border-radius:12px;padding:9px 18px}
 #mp3Actions18 button:disabled{opacity:.6}
 #mp3Status18{color:var(--muted);font-size:.9rem;line-height:1.5}
+
+/* Four clear destinations, with the related tools kept in their sections. */
+#goHome19{appearance:none;border:0;background:transparent;padding:0;cursor:pointer;text-align:right;color:inherit;font:inherit}
+#goHome19:focus-visible,.contextLinks19 button:focus-visible{outline:3px solid var(--emerald);outline-offset:3px}
+.contextLinks19{margin:13px 0 20px;border:1px solid var(--line);border-radius:15px;background:var(--card9,#fff);padding:10px 14px;color:var(--ink)}
+.contextLinks19 summary{cursor:pointer;font-size:.9rem;font-weight:700;color:var(--deep);list-style-position:inside}
+.contextLinks19>div{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px}
+.contextLinks19 button{border:1px solid var(--line);border-radius:11px;background:var(--soft9,var(--tint));color:var(--deep);padding:9px 13px;min-height:42px;font-weight:650;cursor:pointer}
+.contextLinks19 button:hover{border-color:var(--emerald)}
+@media(max-width:760px){#dock9{grid-template-columns:repeat(4,minmax(0,1fr))!important}#dock9 button{min-width:0;font-size:.78rem}#dock9 button svg{width:19px;height:19px}}
