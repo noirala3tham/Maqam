@@ -26,7 +26,7 @@ const mp3Save18=(()=>{
   const node=offline.createBufferSource();node.buffer=buf;node.connect(offline.destination);node.start();
   return (await offline.startRendering()).getChannelData(0);
  }
- async function encode(item,job){
+ async function encode(item,job,progress){
   await loadEncoder();if(job!==token)throw Error('cancelled');
   const pcm=await resample(item.clipData.data,item.clipData.rate);
   if(job!==token)throw Error('cancelled');
@@ -37,7 +37,7 @@ const mp3Save18=(()=>{
    const encoded=encoder.encodeBuffer(n===block?values:values.subarray(0,n));
    if(encoded.length)parts.push(encoded);
    if(at%(block*96)===0){
-    $id('mp3Status18').textContent='تحويل الصوت إلى MP3: '+Math.round(100*at/pcm.length)+'٪';
+    if(progress)progress(Math.round(100*at/pcm.length));else $id('mp3Status18').textContent='تحويل الصوت إلى MP3: '+Math.round(100*at/pcm.length)+'٪';
     await new Promise(done=>setTimeout(done,0));
     if(job!==token)throw Error('cancelled');
    }
@@ -57,6 +57,13 @@ const mp3Save18=(()=>{
   if(job!==token)throw Error('cancelled');
   return {blob:item.mp3,name:item.name||'تلاوتي',length:item.clipData.data.length/item.clipData.rate};
  }
+ async function prepareExternal(clipData,blob,name,progress){
+  if(!clipData?.data?.length||!blob?.size)throw Error('missing');
+  const job=token,item={clipData,blob,name};
+  const mp3=blob.type==='audio/mpeg'?blob:await encode(item,job,progress);
+  if(job!==token)throw Error('cancelled');
+  return {blob:mp3,name:name||'قراءتي',length:clipData.data.length/clipData.rate};
+ }
  async function download(){
   if(!source)return;
   const job=token,button=$id('downloadMp318');
@@ -71,5 +78,5 @@ const mp3Save18=(()=>{
   finally{if(job===token)button.disabled=false}
  }
  $id('downloadMp318').onclick=download;
- return {set,clear,prepare};
+ return {set,clear,prepare,prepareExternal};
 })();

@@ -61,7 +61,7 @@ function setMode(next,label){
  $('compare').hidden=!analysis?.out;
  $('readHz').hidden=true;
  $('time').textContent=clock(sessionTime);
- window.texts23?.onDetectorMode(next,label);
+ 
  drawDial();
 }
 const asHz=c=>440*2**((c-6900)/1200);
@@ -196,7 +196,7 @@ function report(r,done=false,manual=false){
    r={...r,out:null,why:'pending',ranking:null};
   }
  }
- analysis=r;updateLink();window.texts23?.updateResult(r,done);
+ analysis=r;updateLink();
  const clarity=$('resultClarity21');
  clarity.hidden=!done;
  if(done){
@@ -309,8 +309,8 @@ function audioContext(){
 function audioError(){notify('تعذّر تشغيل الصوت في هذا المتصفح. افتح الصفحة في متصفح حديث ثم أعد المحاولة.')}
 function setAudio(clipData,name,sourceBlob=null){
  held=0;audio=clipData;
- if(!audio){mp3Save18.clear();$('audioName').textContent='';$('audioName').title='';wavePeaks=[];window.texts23?.onAudioReady(false);return}
- $('audioName').textContent=name;$('audioName').title=name;mp3Save18.set(clipData,sourceBlob,name);window.texts23?.onAudioReady(!!sourceBlob);
+ if(!audio){mp3Save18.clear();$('audioName').textContent='';$('audioName').title='';wavePeaks=[];return}
+ $('audioName').textContent=name;$('audioName').title=name;mp3Save18.set(clipData,sourceBlob,name);
  $('playSample').setAttribute('aria-label','تشغيل التسجيل');
  const data=audio.data, count=80;
  wavePeaks=Array.from({length:count},(_,i)=>{
@@ -398,7 +398,6 @@ function closeMic(){
 function endLive(){
  if(!live){home();return}
  const take=live,frames=take.history.slice(),token=++job;
- const recordingTitle=window.texts23?.recordingName('تلاوتي')||'تلاوتي';
  const recorded=take.rec?new Promise(resolve=>{
   const done=()=>resolve(new Blob(take.recChunks,{type:take.rec.mimeType||'audio/webm'}));
   if(take.rec.state==='inactive')done();
@@ -415,7 +414,7 @@ function endLive(){
   const ac=audioContext(),buf=await ac.decodeAudioData(await blob.arrayBuffer());
   if(token!==job)return;
   const samples=buf.getChannelData(0);
-  setAudio({buf,data:samples,rate:buf.sampleRate},recordingTitle,blob);
+  setAudio({buf,data:samples,rate:buf.sampleRate},'تلاوتي',blob);
   setMode('done','جاهز للاستماع والتحميل');
   $('pieceHelp').textContent='يمكنك الاستماع إلى التسجيل واختيار جزء من التحليل أعلاه.';
  }).catch(()=>{if(token===job)notify('تم التحليل، لكن تعذّر فتح التسجيل الصوتي. جرّب متصفحًا حديثًا.')});
@@ -430,7 +429,7 @@ function tick(){
  const n=Math.round(+$('windowSize').value/hop);
  if(m.frames.length>n)m.frames.splice(0,m.frames.length-n);
  if(p)m.lastVoice=sessionTime;
- window.texts23?.updatePitch(p,sessionTime);
+ 
  if(++m.ticks%4===0){
   $('time').textContent=clock(sessionTime);
   $('readHz').hidden=!p||!$('hzOption').checked;
@@ -765,14 +764,16 @@ function showStage(n){
 function rise(){if(window.scrollTo)window.scrollTo({top:0,behavior:'instant'})}
 function primaryPage19(page){return ({ladder:'learn',training:'learn',guide:'learn',listen8:'studio',coach8:'studio'})[page]||page}
 function switchTo(page){bottom9(page);
+ if(tab==='textPractice25'&&page!=='textPractice25')window.textReciter25?.stop();
  if(tab==='listen8')studio5.radio8.stop();if(tab==='detect')judge8.stop();
  if(document.body.classList.contains('stage7'))stage7(false);if(page==='hub7')dashboard7();
  if(tab==='training')studio5.stopBank6();
  if(tab==='ladder')ladder6.stop();if(tab==='studio')studio5.exitFull10();
  if(tab==='studio')studio5.halt();
  cutAudio();cancelVoice();if(isActive())endLive();notify('');
- const previous=tab;$(tab).hidden=true;tab=page;$(page).hidden=false;window.texts23?.onPage(page,previous);
+ $(tab).hidden=true;tab=page;$(page).hidden=false;
  all('header nav [data-page]').forEach(b=>{if(b.dataset.page===primaryPage19(page))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(page==='texts23')window.texts23?.browse();
  if(page==='studio')studio5.enter();
  if(page==='listen8')studio5.radio8.enter();if(page==='coach8')coach8();
  if(page==='ladder')ladder6.draw();
