@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id), data=window.MAQAM_EXAMPLES27||[];
 const names={saba:'صبا',ajam:'عجم',kurd:'كرد',bayati:'بياتي',hijaz:'حجاز',rast:'راست',sikah:'سيكاه',nahawand:'نهاوند'};
 const sel=$('exampleMaqam27'),search=$('exampleSearch27'),list=$('exampleList27'),more=$('exampleMore27'),audio=$('exampleAudio27'),count=$('exampleCount27'),now=$('exampleNow27'),status=$('exampleStatus27');
-const published=new Set(['kurd']);
+const published=new Set(['saba','ajam','kurd','bayati','hijaz','rast','sikah','nahawand']);
 let limit=24,filtered=[],current=null,lessonKey='';
 sel.innerHTML='<option value="">كل المقامات</option>'+Object.entries(names).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('');
 const fmt=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
