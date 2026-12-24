@@ -38,7 +38,7 @@
  <nav aria-label="الأقسام الرئيسية">
   <button data-page="detect"><svg><use href="#sound"/></svg>كاشف المقام</button>
   <button data-page="studio"><svg><use href="#mic"/></svg>المحاكاة</button>
-  <button data-page="learn"><svg><use href="#book"/></svg>تعلّم</button><button data-page="texts23"><svg><use href="#book"/></svg>النصوص</button>
+  <button data-page="learn"><svg><use href="#book"/></svg>تعلّم</button><button data-page="texts23"><svg><use href="#book"/></svg>النصوص</button><button data-page="examples27"><svg><use href="#headset"/></svg>أمثلة التلاوات</button>
   <button id="quick7" aria-haspopup="dialog"><svg><use href="#book"/></svg>مكتبتي</button>
  </nav>
  <div class="tools"><button id="theme7" class="ico" aria-label="الوضع الليلي" title="الوضع الليلي"><svg><use href="#moon7"/></svg></button><button class="ico" data-dialog="manual" aria-label="طريقة الاستخدام" title="طريقة الاستخدام"><svg><use href="#help"/></svg></button><button class="ico" data-dialog="preferences" aria-label="الإعدادات" title="الإعدادات"><svg><use href="#gear"/></svg></button></div>
@@ -379,7 +379,7 @@
       </div>
       <div class="lessonNote"><b>ما الذي أسمعه؟</b><p id="listenTip"></p></div>
       <details class="more"><summary>كيف يُبنى هذا المقام؟</summary><p id="lessonPath"></p><p>نعزف درجات تقريبية للتدريب. قد تختلف دقّة الضبط والسير بين المؤدّين.</p><a id="studyLink" target="_blank" rel="noopener noreferrer">التدوين وأمثلة إضافية على عالم المقامات ↗</a></details>
-      <div id="quranExample"><a id="recitersLink" target="_blank" rel="noopener noreferrer">تلاوات من مزامير ↗</a><p id="listeningTask"></p></div>
+      <div id="quranExample"><a id="recitersLink" target="_blank" rel="noopener noreferrer">تلاوات من مزامير ↗</a><p id="listeningTask"></p></div><button id="lessonExamples27" type="button" class="outline">استمع إلى تلاوات هذا المقام</button>
     </div>
     <div id="compareBox" hidden>
      <div class="workbox">
@@ -409,6 +409,12 @@
     </div>
     <div class="lessonNav"><button id="previous" class="textbtn">السابق</button><button id="forward" class="solid"></button></div>
   </article>
+</section>
+<section id="examples27" class="paper examples27" hidden aria-label="أمثلة التلاوات حسب المقام">
+ <div class="sTop"><div><div class="sTag">مكتبة الاستماع</div><h1>تلاوات مصنّفة حسب المقام</h1><p class="hint5">تصنيف الملفات من مجموعتك المرجعية. بعض التلاوات طويلة وقد تتضمن انتقالات؛ اختر مقطعًا واضحًا للاستماع والمقارنة.</p></div></div>
+ <div class="exampleFilters27"><label>المقام<select id="exampleMaqam27"></select></label><label>ابحث عن قارئ أو سورة<input id="exampleSearch27" type="search" placeholder="ابحث في العناوين"></label></div>
+ <div class="examplePlayer27"><b id="exampleNow27">اختر تلاوة من القائمة</b><audio id="exampleAudio27" controls preload="none" playsinline></audio><p id="exampleStatus27" role="status"></p></div>
+ <p id="exampleCount27" class="hint5"></p><div id="exampleList27" class="exampleList27"></div><button id="exampleMore27" type="button" class="textbtn" hidden>اعرض المزيد</button>
 </section>
 <section id="training" class="paper other exam" hidden aria-labelledby="trainingHead">
  <div class="line"><span class="greenText">تدريب السمع</span><button class="smallBtn" id="earStats">تقدّمي</button></div>
@@ -522,7 +528,7 @@
 <script src="./studio.js"></script>
 <script src="./coach.js"></script>
 <script src="./app.js"></script>
-<script src="./axis10.js"></script><script src="./shell11.js"></script><script src="./mp3-save18.js"></script><script src="./recordings20.js"></script><script src="./texts23.js"></script><script src="./text-reciter25.js"></script><script src="./install.js"></script>
+<script src="./axis10.js"></script><script src="./shell11.js"></script><script src="./mp3-save18.js"></script><script src="./recordings20.js"></script><script src="./texts23.js"></script><script src="./text-reciter25.js"></script><script src="./examples27-data.js"></script><script src="./examples27.js"></script><script src="./install.js"></script>
 
 </body>
 </html>

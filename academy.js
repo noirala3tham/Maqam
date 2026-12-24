@@ -749,6 +749,7 @@ function loadLesson(id,part=0){
  $('quranExample').hidden=!l.maz;
  $('recitersLink').href=l.maz?'https://mazameer.com/sound/'+l.maz+'/':refLink(l.ref);
  $('listeningTask').textContent=l.task;
+ window.examples27?.lesson(id);
  $('practiceTask').textContent=l.task+' جرّب بعدها جملة قصيرة بصوتك من دون المثال.';
  $('listenBox').querySelector('details').open=false;
  drawCompare();showStage(part);drawPath();
@@ -765,6 +766,7 @@ function rise(){if(window.scrollTo)window.scrollTo({top:0,behavior:'instant'})}
 function primaryPage19(page){return ({ladder:'learn',training:'learn',guide:'learn',listen8:'studio',coach8:'studio'})[page]||page}
 function switchTo(page){bottom9(page);
  if(tab==='textPractice25'&&page!=='textPractice25')window.textReciter25?.stop();
+ if(tab==='examples27'&&page!=='examples27')window.examples27?.stop();
  if(tab==='listen8')studio5.radio8.stop();if(tab==='detect')judge8.stop();
  if(document.body.classList.contains('stage7'))stage7(false);if(page==='hub7')dashboard7();
  if(tab==='training')studio5.stopBank6();
@@ -774,6 +776,7 @@ function switchTo(page){bottom9(page);
  $(tab).hidden=true;tab=page;$(page).hidden=false;
  all('header nav [data-page]').forEach(b=>{if(b.dataset.page===primaryPage19(page))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(page==='texts23')window.texts23?.browse();
+ if(page==='examples27')window.examples27?.enter();
  if(page==='studio')studio5.enter();
  if(page==='listen8')studio5.radio8.enter();if(page==='coach8')coach8();
  if(page==='ladder')ladder6.draw();
