@@ -1,6 +1,6 @@
 'use strict';
-const version='maqam32-maqam-grid-20261225',base=self.registration.scope,prefix='maqam-shell-'+base+'-',key=prefix+version;
-const files=["academy.js","app.js","audio-engine.js","axis10.js","coach.js","comparison.js","icon192.png","icon512.png","index.html","install.js","manifest.webmanifest","melody.js","lame.min.js","mp3-save18.js","recordings20.js","scales.js","shell11.js","storage.js","studio.js","style11.css?v=20261225-grid","styles.css","tracker.js","training.js","text-reciter25.js","texts23.js","examples27-data.js","examples27.js?v=20261225-grid"];
+const version='maqam33-maqam-grid-20261225',base=self.registration.scope,prefix='maqam-shell-'+base+'-',key=prefix+version;
+const files=["academy.js","app.js","audio-engine.js","axis10.js","coach.js","comparison.js","icon192.png","icon512.png","index.html","install.js","manifest.webmanifest","melody.js","lame.min.js","mp3-save18.js","recordings20.js","scales.js","shell11.js","storage.js","studio.js","style11.css?v=20261225-grid","styles.css","tracker.js","training.js","text-reciter25.js","texts23.js","examples27-data.js","examples27.js?v=20261225-grid2"];
 const shell=new Set(files.map(f=>new URL(f,base).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(key);
