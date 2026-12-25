@@ -347,8 +347,9 @@ const userLearned=(()=>{
  try{
   const raw=Uint8Array.from(atob(m.vectors),x=>x.charCodeAt(0));
   const labels=Uint8Array.from(atob(m.labels),x=>x.charCodeAt(0));
-  if(raw.length!==labels.length*384||labels.length!==m.count)return [];
-  return Array.from(labels,(id,i)=>({id,x:raw.subarray(i*384,(i+1)*384)}));
+  const groups=Uint8Array.from(atob(m.groups||''),x=>x.charCodeAt(0));
+  if(raw.length!==labels.length*384||labels.length!==m.count||groups.length!==labels.length*2)return [];
+  return Array.from(labels,(id,i)=>({id,group:groups[2*i]+256*groups[2*i+1],x:raw.subarray(i*384,(i+1)*384)}));
  }catch{return []}
 })();
 function pitchVotes(frames){
@@ -360,8 +361,13 @@ function pitchVotes(frames){
   for(let k=0;k<8;k++)scores[k]+=s*row.w[k];
  }
  if(!userLearned.length)return scores;
- const nearest=userLearned.map(row=>({id:row.id,s:similarity(kernelParts(row.x,v))}))
-  .sort((a,b)=>b.s-a.s).slice(0,25);
+ const byFile=new Map();
+ for(const row of userLearned){
+  const s=similarity(kernelParts(row.x,v));
+  const previous=byFile.get(row.group);
+  if(!previous||s>previous.s)byFile.set(row.group,{id:row.id,s});
+ }
+ const nearest=[...byFile.values()].sort((a,b)=>b.s-a.s).slice(0,25);
  const sums=new Float64Array(8),weights=new Float64Array(8);
  nearest.forEach((row,j)=>{
   const w=Math.exp((row.s-nearest[0].s)*18)/(1+j*.15);
