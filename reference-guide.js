@@ -47,5 +47,7 @@ function build(host,key){
 }
 document.getElementById('exampleAudio27')?.addEventListener('play',stop);
 window.referenceGuide={lesson:id=>build(document.getElementById('lessonReferenceGuide'),keys[id]),library:key=>build(document.getElementById('libraryReferenceGuide'),key),stop};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.addEventListener('pagehide',stop);
 window.referenceGuide.lesson(typeof chosen==='number'?chosen:0);
 })();
