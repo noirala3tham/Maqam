@@ -6,7 +6,7 @@ const sel=$('exampleMaqam27'),search=$('exampleSearch27'),list=$('exampleList27'
 let limit=24,filtered=[],current=null,lessonKey='';
 sel.innerHTML=Object.entries(names).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('');
 const fmt=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
-function stopAudio(){audio.pause();audio.removeAttribute('src');audio.load();current=null;now.textContent='اختر تلاوة من القائمة';status.textContent=''}
+function stopAudio(){audio.pause();audio.removeAttribute('src');current=null;now.textContent='اختر تلاوة من القائمة';status.textContent=''}
 function showGrid(){stopAudio();detail.hidden=true;browse.hidden=false;grid.replaceChildren();
  for(const [key,name] of Object.entries(names)){
   const total=data.filter(x=>x.maqam===key).length;
@@ -22,7 +22,7 @@ function render(){filtered=data.filter(x=>x.maqam===sel.value&&(!search.value||x
  filtered.slice(0,limit).forEach((x,i)=>{const row=document.createElement('button');row.type='button';row.className='exampleRow27'+(current?.id===x.id?' selected':'');row.innerHTML='<span class="exampleIndex27">'+String(i+1).padStart(2,'0')+'</span><span class="exampleTitle27"></span><small>'+fmt(x.bytes)+'</small><span aria-hidden="true">▶</span>';row.querySelector('.exampleTitle27').textContent=x.title;row.onclick=()=>play(x);list.append(row)});more.hidden=filtered.length<=limit}
 function play(x){current=x;audio.src=x.url;now.textContent=x.title+' · '+names[x.maqam];status.textContent='جارِ تحميل التلاوة…';audio.play().then(()=>status.textContent='').catch(()=>status.textContent='اضغط تشغيل من المشغّل. إذا لم يفتح الملف، تحقق من اتصالك.');render()}
 function open(key){document.querySelector('header nav [data-page="examples27"]')?.click();if(names[key])choose(key);else showGrid()}
-back.onclick=showGrid;sel.onchange=()=>choose(sel.value);search.oninput=()=>{limit=24;render()};more.onclick=()=>{limit+=24;render()};audio.onplaying=()=>status.textContent='';audio.onerror=()=>status.textContent='تعذّر تحميل هذه التلاوة من رابط الاستضافة.';
+back.onclick=showGrid;sel.onchange=()=>choose(sel.value);search.oninput=()=>{limit=24;render()};more.onclick=()=>{limit+=24;render()};audio.onplaying=()=>status.textContent='';audio.onerror=()=>{if(audio.hasAttribute('src'))status.textContent='تعذّر تحميل هذه التلاوة من رابط الاستضافة.'};
 const lessonButton=$('lessonExamples27');if(lessonButton)lessonButton.onclick=()=>open(lessonKey);
 window.examples27={enter:showGrid,stop:()=>audio.pause(),lesson:id=>{if(lessonButton){lessonKey=['bayati','hijaz','rast','saba','nahawand','kurd','ajam','sikah','nikriz'][id]||'';lessonButton.hidden=!names[lessonKey]}},open};
 showGrid();
