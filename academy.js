@@ -749,7 +749,7 @@ function loadLesson(id,part=0){
  $('quranExample').hidden=!l.maz;
  $('recitersLink').href=l.maz?'https://mazameer.com/sound/'+l.maz+'/':refLink(l.ref);
  $('listeningTask').textContent=l.task;
- window.examples27?.lesson(id);
+ window.examples27?.lesson(id);window.referenceGuide?.lesson(id);
  $('practiceTask').textContent=l.task+' جرّب بعدها جملة قصيرة بصوتك من دون المثال.';
  $('listenBox').querySelector('details').open=false;
  drawCompare();showStage(part);drawPath();
@@ -764,7 +764,7 @@ function showStage(n){
 }
 function rise(){if(window.scrollTo)window.scrollTo({top:0,behavior:'instant'})}
 function primaryPage19(page){return ({ladder:'learn',training:'learn',guide:'learn',listen8:'studio',coach8:'studio'})[page]||page}
-function switchTo(page){bottom9(page);
+function switchTo(page){bottom9(page);window.referenceGuide?.stop();
  if(tab==='textPractice25'&&page!=='textPractice25')window.textReciter25?.stop();
  if(tab==='examples27'&&page!=='examples27')window.examples27?.stop();
  if(tab==='listen8')studio5.radio8.stop();if(tab==='detect')judge8.stop();
