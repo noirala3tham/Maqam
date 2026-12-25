@@ -42,7 +42,7 @@ body.expanded10 #voiceChart10,body.expandedPlayer10 #wholeChart10{height:65vh}
 .contextLinks19>div{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px}
 .contextLinks19 button{border:1px solid var(--line);border-radius:11px;background:var(--soft9,var(--tint));color:var(--deep);padding:9px 13px;min-height:42px;font-weight:650;cursor:pointer}
 .contextLinks19 button:hover{border-color:var(--emerald)}
-@media(max-width:760px){#dock9{grid-template-columns:repeat(4,minmax(0,1fr))!important}#dock9 button{min-width:0;font-size:.78rem}#dock9 button svg{width:19px;height:19px}}
+@media(min-width:761px){#dockLibrary19{display:none}}\n@media(max-width:760px){#dock9{grid-template-columns:repeat(5,minmax(0,1fr))!important}#dock9 button{min-width:0;font-size:.78rem}#dock9 button svg{width:19px;height:19px}}
 
 /* Personal recordings library */
 .libraryTabs20{display:flex;gap:6px;padding:4px;margin:12px 0 18px;border-radius:14px;background:var(--soft9,#ebf8f1)}
