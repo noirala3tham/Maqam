@@ -35,8 +35,8 @@ function build(host,key){
   'لاحظ كيف انتهت الجملة، ثم حاول تكرار حركتها بصوتك.'
  ];
  const labels3=['١ · البداية','٢ · وسط الجملة','٣ · النهاية'];
- const picks=ref.markers.map((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=labels3[i];b.onclick=()=>{picks.forEach(x=>x.classList.remove('selected'));b.classList.add('selected');explain.textContent=desc[i];start(Math.max(ref.start,t-.25))};buttons.append(b);return b});
- function start(t){if(active&&active!==audio)active.pause();active=audio;audio.currentTime=t;audio.play().then(()=>play.textContent='Ⅱ إيقاف مؤقت').catch(()=>{explain.textContent='تعذّر تشغيل الملف. تحقق من الاتصال ثم حاول مجددًا.'})}
+ const picks=ref.markers.map((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=labels3[i];b.onclick=()=>{picks.forEach(x=>x.classList.remove('selected'));b.classList.add('selected');explain.textContent=desc[i];start(Math.max(ref.start,t-(i===2?2:.25)))};buttons.append(b);return b});
+ function start(t){document.getElementById('exampleAudio27')?.pause();if(active&&active!==audio)active.pause();active=audio;audio.currentTime=t;audio.play().then(()=>play.textContent='Ⅱ إيقاف مؤقت').catch(()=>{explain.textContent='تعذّر تشغيل الملف. تحقق من الاتصال ثم حاول مجددًا.'})}
  play.onclick=()=>{if(!audio.paused){audio.pause();return}start(audio.currentTime>=ref.end-.1||audio.currentTime<ref.start?ref.start:audio.currentTime)};
  audio.ontimeupdate=()=>{const ratio=Math.max(0,Math.min(1,(audio.currentTime-ref.start)/(ref.end-ref.start)));const dot=plot.querySelector('.refPlayhead');if(dot)dot.setAttribute('cx',(12+676*ratio).toFixed(1));if(audio.currentTime>=ref.end){audio.pause();audio.currentTime=ref.start}};
  audio.onpause=()=>play.textContent='▶ استمع إلى المقطع';
@@ -45,6 +45,7 @@ function build(host,key){
  const caveat=document.createElement('p');caveat.className='refCaveat';caveat.textContent='الخط تقدير لارتفاع الصوت من التسجيل؛ اسم المقام هو تصنيف الملف في المكتبة، ولا يكفي شكل الخط وحده لتحديد المقام.';
  card.append(head,plot,labels,buttons,explain,play,caveat,audio);host.append(card);
 }
+document.getElementById('exampleAudio27')?.addEventListener('play',stop);
 window.referenceGuide={lesson:id=>build(document.getElementById('lessonReferenceGuide'),keys[id]),library:key=>build(document.getElementById('libraryReferenceGuide'),key),stop};
 window.referenceGuide.lesson(typeof chosen==='number'?chosen:0);
 })();
