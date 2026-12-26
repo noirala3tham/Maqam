@@ -170,12 +170,13 @@ function shares12(r){
  const sum=weights.reduce((a,b)=>a+b,0)||1;
  return r.ranking.slice(0,5).map((x,i)=>({id:x.id,percent:Math.round(weights[i]*100/sum)}));
 }
+const maqamColors30={bayati:'#f4b665',hijaz:'#a793ff',rast:'#69aaff',saba:'#ff789f',nahawand:'#c992ff',kurd:'#73c7ed',ajam:'#f4d16b',sikah:'#e690d0'};
 function renderFive12(r){
  const root=$('best');root.replaceChildren();
  if(!r?.ranking?.length)return;
  for(const item of shares12(r)){
   const card=document.createElement('div'),name=document.createElement('b'),score=document.createElement('small'),bar=document.createElement('span');
-  name.textContent=modes[item.id].name;score.textContent=item.percent+'٪';bar.className='matchBar12';bar.style.setProperty('--match',item.percent+'%');
+  name.textContent=modes[item.id].name;score.textContent=item.percent+'٪';bar.className='matchBar12';bar.style.setProperty('--match',item.percent+'%');card.className='maqamMatch30';card.style.setProperty('--maqam-color',maqamColors30[modes[item.id].key]||'#9baaff');
   card.append(name,score,bar);root.append(card);
  }
 }
