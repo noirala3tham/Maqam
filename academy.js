@@ -170,7 +170,7 @@ function shares12(r){
  const sum=weights.reduce((a,b)=>a+b,0)||1;
  return r.ranking.slice(0,5).map((x,i)=>({id:x.id,percent:Math.round(weights[i]*100/sum)}));
 }
-const maqamColors30={bayati:'#d5aa7e',hijaz:'#a99ed0',rast:'#85a9cf',saba:'#ca91a8',nahawand:'#ac96c2',kurd:'#8bb4c4',ajam:'#ccbb88',sikah:'#c8a0bf'};
+const maqamColors30={bayati:'#c5a26f',hijaz:'#bb806d',rast:'#7899a9',saba:'#b47c87',nahawand:'#8397a5',kurd:'#9bb8bf',ajam:'#c1ae77',sikah:'#a8807a'};
 function renderFive12(r){
  const root=$('best');root.replaceChildren();
  if(!r?.ranking?.length)return;
@@ -252,7 +252,7 @@ function home(){
  sessionTime=0;analysis=null;setAudio(null,'');clearChart();
  $('resultClarity21').hidden=true;
  setMode('idle','جاهز للاستماع');
- setHeadline('كاشف المقامات · الإصدار ٨','ما مقام صوتك؟','سجّل تلاوتك أو إنشادك بصوتك، ثم استمع إليها واحفظ المقطع بصيغة MP3.');
+ setHeadline('كاشف المقامات · الإصدار ٨','ما مقام صوتك؟','اقرأ أو أنشد، وشاهد أقرب المقامات ثم استمع لتسجيلك.');
 }
 
 
