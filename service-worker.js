@@ -1,6 +1,6 @@
 'use strict';
-const version='maqam41-visual-redesign-init-20261226',base=self.registration.scope,prefix='maqam-shell-'+base+'-',key=prefix+version;
-const files=["academy.js?v=20261226-init","app.js?v=20261226-init2","user-model.js?v=20261225-expertphrases","audio-engine.js?v=20261225-expertphrases","axis10.js","coach.js","comparison.js","icon192.png","icon512.png","index.html","install.js","manifest.webmanifest","melody.js","lame.min.js","mp3-save18.js","recordings20.js","scales.js","shell11.js","storage.js","studio.js","style11.css?v=20261225-refs","ui28.css?v=20261226","styles.css","tracker.js","training.js","text-reciter25.js","texts23.js","examples27-data.js","learning-references.js","reference-guide.js","examples27.js?v=20261225-refs"];
+const version='maqam42-glass-ui-20261226',base=self.registration.scope,prefix='maqam-shell-'+base+'-',key=prefix+version;
+const files=["academy.js?v=20261226-init","app.js?v=20261226-glass","user-model.js?v=20261225-expertphrases","audio-engine.js?v=20261225-expertphrases","axis10.js","coach.js","comparison.js","icon192.png","icon512.png","index.html","install.js","manifest.webmanifest","melody.js","lame.min.js","mp3-save18.js","recordings20.js","scales.js","shell11.js","storage.js","studio.js","style11.css?v=20261225-refs","ui28.css?v=20261226","glass29.css?v=20261226-glass","assets/GE-SS-Two-Bold.otf","styles.css","tracker.js","training.js","text-reciter25.js","texts23.js","examples27-data.js","learning-references.js","reference-guide.js","examples27.js?v=20261225-refs"];
 const shell=new Set(files.map(f=>new URL(f,base).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(key);
