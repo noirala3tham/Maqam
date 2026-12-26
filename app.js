@@ -21,10 +21,10 @@ async function dashboard7(){remember9();
 }
 function night7(on){
  document.body.classList.toggle('night7',on);$('theme7').setAttribute('aria-pressed',String(on));
- try{localStorage.setItem('mq.night',on?'1':'0')}catch{}
+ try{localStorage.setItem('mq.glass.theme',on?'1':'0')}catch{}
 }
 $('theme7').onclick=()=>night7(!document.body.classList.contains('night7'));
-try{const saved=localStorage.getItem('mq.night');night7(saved===null||saved==='1')}catch{night7(true)}
+try{const saved=localStorage.getItem('mq.glass.theme');night7(saved===null||saved==='1')}catch{night7(true)}
 function stage7(on){
  document.body.classList.toggle('stage7',on);
  $('wide7').textContent=on?'تصغير':'توسيع';
