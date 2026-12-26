@@ -24,7 +24,7 @@ function night7(on){
  try{localStorage.setItem('mq.night',on?'1':'0')}catch{}
 }
 $('theme7').onclick=()=>night7(!document.body.classList.contains('night7'));
-try{night7(localStorage.getItem('mq.night')==='1')}catch{}
+try{const saved=localStorage.getItem('mq.night');night7(saved===null||saved==='1')}catch{night7(true)}
 function stage7(on){
  document.body.classList.toggle('stage7',on);
  $('wide7').textContent=on?'تصغير':'توسيع';
