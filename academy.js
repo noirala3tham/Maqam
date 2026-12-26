@@ -76,16 +76,16 @@ function drawPitch(frames){
  const span=Math.max(480,b-a+155),mid=(b+a)/2;
  const high=mid+span/2, y=c=>8+((high-c)/span)*(h-26);
  const left=points.length?42:10;
- g.lineWidth=1;g.font='12px Segoe UI, Arial';g.fillStyle='#4c7569';g.textAlign='left';g.direction='ltr';
+ g.lineWidth=1;g.font='12px Segoe UI, Arial';g.fillStyle='#534c75';g.textAlign='left';g.direction='ltr';
  for(let i=0;i<4;i++){
   const value=high-i*span/3,py=y(value);
-  g.beginPath();g.moveTo(left,py);g.lineTo(w-7,py);g.strokeStyle='#dfebe5';g.stroke();
+  g.beginPath();g.moveTo(left,py);g.lineTo(w-7,py);g.strokeStyle='#e0dfeb';g.stroke();
   if(points.length)g.fillText(Math.round(asHz(value))+'',5,py+4);
  }
  if(!points.length)return;
  g.fillText('Hz',6,h-3);g.textAlign='right';g.fillText(clock(frames.length*hop),w-7,h-2);
  g.textAlign='left';g.fillText('00:00',left,h-2);
- g.strokeStyle='#00876b';g.fillStyle='#00876b';g.lineWidth=2;g.lineJoin='round';g.lineCap='round';
+ g.strokeStyle='#2300c4';g.fillStyle='#2300c4';g.lineWidth=2;g.lineJoin='round';g.lineCap='round';
  let last=null;
  for(let i=0;i<frames.length;i++){
   let p=frames[i];if(!p||Math.abs(p.cents-mid)>span*.5){last=null;continue}
@@ -265,16 +265,16 @@ function drawDial(now=0){
  const t=(signal||idleActive||mode==='loading'&&moving)?now*.002:0;
  pen.setTransform(2,0,0,2,420,420);pen.clearRect(-210,-210,420,420);
  const ring=(r,stroke,width=1)=>{pen.beginPath();pen.arc(0,0,r,0,tau);pen.strokeStyle=stroke;pen.lineWidth=width;pen.stroke()};
- ring(193,'#b2decd',1.1);ring(171,'#c4e7da',.8);ring(68,'#b2e4d3',1);
+ ring(193,'#b8b2de',1.1);ring(171,'#c9c4e7',.8);ring(68,'#b9b2e4',1);
  pen.lineCap='round';
  for(let i=0;i<160;i++){
   const ang=i*tau/160;
   const c=Math.cos(ang),s=Math.sin(ang),r=i%5?183:180;
-  pen.strokeStyle=i%5?'#b2dacd':'#84bfaf';pen.lineWidth=i%5?1.15:1.6;
+  pen.strokeStyle=i%5?'#b8b2da':'#8e84bf';pen.lineWidth=i%5?1.15:1.6;
   pen.beginPath();pen.moveTo(c*r,s*r);pen.lineTo(186*c,186*s);pen.stroke();
  }
  const gradient=pen.createLinearGradient(-128,-139,140,140);
- gradient.addColorStop(0,'#8ddcc2');gradient.addColorStop(.28,'#3db890');gradient.addColorStop(.6,'#009574');gradient.addColorStop(1,'#006858');
+ gradient.addColorStop(0,'#998ddc');gradient.addColorStop(.28,'#503db8');gradient.addColorStop(.6,'#2500d2');gradient.addColorStop(1,'#2000a5');
  for(let i=0;i<112;i++){
   const a=tau*i/112, c=Math.cos(a),s=Math.sin(a);
   const u=Math.sin(3*a+1.04+t*.6)*.20+Math.sin(5*a-.62-t*.7)*.125+Math.cos(8*a+.15+t)*.11+Math.cos(14*a-1.4+t)*.077+Math.sin(i*59.1)*.075;
@@ -286,7 +286,7 @@ function drawDial(now=0){
  }
  for(let i=0;i<8;i++){
   const a=i*tau/8, x=193*Math.cos(a),y=193*Math.sin(a);
-  pen.beginPath();pen.arc(x,y,i%2?4.4:5.6,0,tau);pen.fillStyle=i%2?'#6dbaa2':'#0d9b78';pen.fill();pen.strokeStyle='#eff9f3';pen.lineWidth=2.2;pen.stroke();
+  pen.beginPath();pen.arc(x,y,i%2?4.4:5.6,0,tau);pen.fillStyle=i%2?'#796dba':'#3312d3';pen.fill();pen.strokeStyle='#f0eff9';pen.lineWidth=2.2;pen.stroke();
  }
 }
 function paint(t){
@@ -335,7 +335,7 @@ function drawTrack(sec){
  for(let i=0;i<bars;i++){
   const x=(i+.5)*w/bars;
   const h=1.5+14*wavePeaks[Math.floor(i/bars*wavePeaks.length)];
-  g.strokeStyle=i/bars<f?'#007d60':'#9cbdb2';g.beginPath();g.moveTo(x,19.5-h);g.lineTo(x,19.5+h);g.stroke();
+  g.strokeStyle=i/bars<f?'#2000ba':'#a19cbd';g.beginPath();g.moveTo(x,19.5-h);g.lineTo(x,19.5+h);g.stroke();
  }
  $('length').textContent=clock(sec>0?sec:duration());$('seek').value=String(Math.round(f*1000));
  $('seek').setAttribute('aria-valuetext',clock(sec)+' من '+clock(duration()));
@@ -722,11 +722,11 @@ function compareText(i,j){
 }
 function curve(notes,color,labels=false){
  const coords=notes.map((v,k)=>[27+k*99,126-v*.136]);
- return '<polyline points="'+coords.map(c=>c.join(',')).join(' ')+'" stroke="'+color+'" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+coords.map(([x,y],k)=>'<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="white" stroke="'+color+'" stroke-width="3"/>'+(labels?'<text x="'+x+'" y="155" fill="#426359" text-anchor="middle" font-size="15">'+(k+1)+'</text>':'')).join('');
+ return '<polyline points="'+coords.map(c=>c.join(',')).join(' ')+'" stroke="'+color+'" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+coords.map(([x,y],k)=>'<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="white" stroke="'+color+'" stroke-width="3"/>'+(labels?'<text x="'+x+'" y="155" fill="#474263" text-anchor="middle" font-size="15">'+(k+1)+'</text>':'')).join('');
 }
 function drawCompare(){
  $('rival').innerHTML=optionsFor(chosen);$('rival').value=other;
- $('contrastPlot').innerHTML='<svg aria-label="درجات '+label(chosen)+' بالأخضر ودرجات '+label(other)+' بالبنفسجي" viewBox="0 0 450 165">'+curve(lessons[chosen].notes,'#008467',true)+curve(lessons[other].notes,'#8055af')+'</svg>';
+ $('contrastPlot').innerHTML='<svg aria-label="درجات '+label(chosen)+' بالأخضر ودرجات '+label(other)+' بالبنفسجي" viewBox="0 0 450 165">'+curve(lessons[chosen].notes,'#2200c1',true)+curve(lessons[other].notes,'#8055af')+'</svg>';
  $('exampleA').querySelector('span').textContent=label(chosen);$('exampleB').querySelector('span').textContent=label(other);
  $('difference').textContent=compareText(chosen,other);
 }
