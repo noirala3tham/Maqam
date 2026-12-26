@@ -139,3 +139,5 @@ body.night7 #detect .monitor{box-shadow:inset 0 0 0 1px var(--ui-line)}
  footer{font-size:.79rem}
 }
 @media(prefers-reduced-motion:reduce){button,.homeDestCard28{transition:none!important}}
+
+body.night7 #dock9 button[aria-pressed=true]{background:#285242;color:#b3e9ca}
