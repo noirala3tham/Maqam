@@ -95,5 +95,4 @@ $('theme7').addEventListener('click',()=>{if(tab==='ladder')ladder6.paintLine9()
 window.addEventListener('pagehide',()=>{if(tab==='studio')studio5.halt();if(tab==='ladder')ladder6.stop(true)});
 
 
-settings();home();
-switchTo('hub7');
+window.addEventListener('load',()=>{settings();home();switchTo('hub7')});
