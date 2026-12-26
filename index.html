@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0c1b">
+<meta name="theme-color" content="#15191b">
 <meta name="description" content="تعلّم المقامات بالمقارنة والترديد وتدريب السمع، وحلّل صوتك من الميكروفون أو من ملف.">
 <title>مَقام | تدريب التلاوة والإنشاد</title>
-<link rel="icon" type="image/svg+xml" href="./icon30.svg">
-<link rel="stylesheet" href="./styles.css?v=20261226-spectrum"><link rel="manifest" href="./manifest.webmanifest?v=20261226-spectrum"><link rel="apple-touch-icon" href="./icon30.svg">
-<link rel="stylesheet" href="./style11.css?v=20261226-spectrum"><link rel="stylesheet" href="./ui28.css?v=20261226-spectrum">
-<link rel="stylesheet" href="./glass29.css?v=20261226-spectrum">
-<link rel="stylesheet" href="./identity30.css?v=20261226-quietglass"></head>
+<link rel="icon" type="image/svg+xml" href="./icon30.svg?v=20261226-serene">
+<link rel="stylesheet" href="./styles.css?v=20261226-serene"><link rel="manifest" href="./manifest.webmanifest?v=20261226-serene"><link rel="apple-touch-icon" href="./icon30.svg?v=20261226-serene">
+<link rel="stylesheet" href="./style11.css?v=20261226-serene"><link rel="stylesheet" href="./ui28.css?v=20261226-serene">
+<link rel="stylesheet" href="./glass29.css?v=20261226-serene">
+<link rel="stylesheet" href="./identity30.css?v=20261226-serene"></head>
 <body class="night7">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
  <symbol id="house7" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3ZM10 20v-6h4v6"/></symbol><symbol id="moon7" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></symbol><symbol id="mic" viewBox="0 0 24 24"><rect x="8.45" y="2" width="7.1" height="13" rx="3.55"/><path d="M5 10v1.3a7 7 0 0 0 14 0V10m-7 8.5V22m-3 0h6"/></symbol>
@@ -312,7 +312,7 @@
   <div class="intro">
    <div class="kicker"><svg><use href="#sound"/></svg><span id="caption">كاشف المقامات · ترجيح حي</span></div>
    <h1 id="headline" aria-live="polite">ما مقام صوتك؟</h1>
-   <p id="desc">سجّل تلاوتك أو إنشادك بصوتك، ثم استمع إليها واحفظ المقطع بصيغة MP3. اضغط «إنهاء الاستماع» عند الانتهاء.</p>
+   <p id="desc">اقرأ أو أنشد، وشاهد أقرب المقامات ثم استمع لتسجيلك.</p>
   </div>
   <div class="monitor" id="monitor">
    <div class="status-line">
@@ -331,7 +331,15 @@
    </div>
   </div>
   <div class="results">
-   <div id="resultClarity21" class="resultClarity21" role="status" aria-live="polite" hidden><b id="clarityTitle21"></b><span id="clarityDetail21"></span></div><div id="best" role="group" aria-label="أقرب خمسة مقامات" hidden></div><p id="sharesNote12" class="tiny">النسبة حصة نسبية من ترجيحات المقامات الثمانية، وليست احتمالًا مؤكدًا لصحة المقام.</p>
+   <div id="resultClarity21" class="resultClarity21" role="status" aria-live="polite" hidden><b id="clarityTitle21"></b><span id="clarityDetail21"></span></div><div id="best" role="group" aria-label="أقرب خمسة مقامات" hidden></div><p id="sharesNote12" class="tiny">النسب ترجيح نسبي وليست حكمًا يقينيًا.</p>
+<div id="player" hidden>
+    <button id="playSample" class="round" aria-label="تشغيل التسجيل"><svg><use href="#play"/></svg></button>
+    <span id="audioName">التسجيل</span>
+    <div class="wave"><canvas id="seekGraph" width="580" height="84" aria-hidden="true"></canvas><input type="range" aria-label="موضع التشغيل" id="seek" min="0" max="1000" value="0"></div>
+    <bdi dir="ltr" id="length">00:00</bdi>
+   </div>
+   <div id="mp3Actions18" hidden><button id="downloadMp318" type="button" class="solid">حفظ المقطع MP3</button><button id="saveRecording20" type="button" class="outline">أضف إلى مكتبتي</button><span id="mp3Status18" role="status" aria-live="polite"></span></div>
+   <details id="detectDetails31" class="detectDetails31"><summary>تفاصيل التحليل <span>مسار الصوت وأجزاء التسجيل</span></summary><div class="detectDetailsBody31">
    <div class="line"><h2>مسار نبرة الصوت <button class="bare" data-dialog="about" aria-label="حدود التحليل" title="حدود التحليل"><svg><use href="#info"/></svg></button></h2><span id="quality">بانتظار الصوت</span></div>
    <div class="plot">
     <canvas id="pitchGraph" width="860" height="244" aria-label="تردّد الصوت مع الزمن من اليسار إلى اليمين"></canvas>
@@ -357,16 +365,10 @@
 <p role="status" id="savedNote8"></p><b id="examplesCount8"></b><div id="examples8"></div>
 </details></section>
 <div id="expanded6" hidden><b>مقارنة السلالم · تجريبية</b><p id="fixture6"></p><div id="scaleCandidates6" class="sGroup"></div><p>هذه مطابقة للفواصل، وقد تتشابه عدّة مقامات. غيّر القرار في المقارنة اليدوية إذا لزم.</p></div>
-<div id="player" hidden>
-    <button id="playSample" class="round" aria-label="تشغيل التسجيل"><svg><use href="#play"/></svg></button>
-    <span id="audioName">التسجيل</span>
-    <div class="wave"><canvas id="seekGraph" width="580" height="84" aria-hidden="true"></canvas><input type="range" aria-label="موضع التشغيل" id="seek" min="0" max="1000" value="0"></div>
-    <bdi dir="ltr" id="length">00:00</bdi>
-   </div>
-   <div id="mp3Actions18" hidden><button id="downloadMp318" type="button" class="solid">حفظ المقطع MP3</button><button id="saveRecording20" type="button" class="outline">أضف إلى مكتبتي</button><span id="mp3Status18" role="status" aria-live="polite"></span></div>
    <section id="parts" hidden><h2>المقام عبر الوقت</h2><div id="partList"></div><small id="pieceHelp"></small></section>
 
    <div class="actionRow" id="review" hidden><button id="again" class="textbtn"><svg><use href="#reset"/></svg>مسح التحليل</button><button id="compare" class="textbtn">سماع المقام</button></div>
+   </div></details>
    <button id="toLesson" hidden><svg><use href="#book"/></svg><span>ابدأ التعلّم</span><b aria-hidden="true">‹</b></button>
    <div id="liveNote" hidden><svg><use href="#sound"/></svg><span></span></div>
   </div>
@@ -536,17 +538,17 @@
 <noscript>فعّل جافاسكربت في المتصفح لتشغيل كاشف المقام.</noscript>
 <dialog id="saveRecordingDialog20" class="dialog5" aria-labelledby="saveRecordingHead20"><div class="line"><h2 id="saveRecordingHead20">احفظ تلاوتك في مكتبتي</h2><button id="closeSaveRecording20" type="button" class="ico" aria-label="إغلاق"><svg><use href="#close"/></svg></button></div><form id="saveRecordingForm20"><label for="recordingName20">اسم التسجيل</label><input id="recordingName20" type="text" maxlength="120" required><p class="hint5">سنحوّل الصوت إلى MP3 ونحفظه على هذا الجهاز. يمكنك تنزيله لاحقًا أو إدخاله في النسخة الاحتياطية.</p><button id="confirmSaveRecording20" type="submit" class="solid">احفظ في مكتبتي</button><p id="saveRecordingStatus20" role="status"></p></form></dialog>
 <script src="./user-model.js?v=20261225-expertphrases"></script><script src="./audio-engine.js?v=20261225-expertphrases"></script>
-<script src="./academy.js?v=20261226-mutedmatch"></script>
+<script src="./academy.js?v=20261226-serene"></script>
 <script src="./comparison.js"></script>
 <script src="./storage.js"></script>
 <script src="./melody.js"></script>
 <script src="./tracker.js"></script>
 <script src="./scales.js"></script>
-<script src="./training.js?v=20261226-spectrum"></script>
-<script src="./studio.js?v=20261226-spectrum"></script>
+<script src="./training.js?v=20261226-serene"></script>
+<script src="./studio.js?v=20261226-serene"></script>
 <script src="./coach.js"></script>
 <script src="./app.js?v=20261226-glass2"></script>
-<script src="./axis10.js?v=20261226-spectrum"></script><script src="./shell11.js"></script><script src="./mp3-save18.js"></script><script src="./recordings20.js"></script><script src="./texts23.js"></script><script src="./text-reciter25.js"></script><script src="./examples27-data.js"></script><script src="./learning-references.js"></script><script src="./examples27.js?v=20261225-refs"></script><script src="./reference-guide.js"></script><script src="./install.js"></script>
+<script src="./axis10.js?v=20261226-serene"></script><script src="./shell11.js"></script><script src="./mp3-save18.js"></script><script src="./recordings20.js"></script><script src="./texts23.js"></script><script src="./text-reciter25.js?v=20261226-serene"></script><script src="./examples27-data.js"></script><script src="./learning-references.js"></script><script src="./examples27.js?v=20261225-refs"></script><script src="./reference-guide.js"></script><script src="./install.js"></script>
 
 </body>
 </html>
