@@ -130,3 +130,7 @@ footer{color:var(--ui-muted)}
 }
 @supports not ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))){.paper,.homeDestCard28,.homeProgress28,.homeMore28,#dock9{background:#1d2c34!important}body:not(.night7) :is(.paper,.homeDestCard28,.homeProgress28,.homeMore28,#dock9){background:#eaf1ef!important}}
 @media(prefers-reduced-motion:reduce){.homeDestCard28{transition:none}}
+
+/* Keep destination cards legible when a reader selects the light palette. */
+body:not(.night7) .homeDestCard28,body:not(.night7) .homeDestCard28:nth-child(n){background:linear-gradient(142deg,#183f4b,#18534f 70%,#22445b)!important;border-color:#ffffffa3;color:#fff!important}
+body:not(.night7) .homeDestCard28 small{color:#e4f4f0!important}
