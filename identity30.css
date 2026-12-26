@@ -238,3 +238,45 @@ body:not(.night7) #dock9 button[aria-pressed=true]{background:#e7e1d3!important;
  #best>div .matchPercent30{font-size:.77rem;padding:3px 6px;min-width:42px}
  .detectDetails31>summary span{font-size:.7rem}
 }
+
+
+/* Illustrated recitation guide */
+.referenceGuide .refCard{max-width:none;margin:20px 0 26px;padding:clamp(16px,2.4vw,30px)!important;border:1px solid #dbe5ed39!important;border-radius:26px!important;background:linear-gradient(145deg,#c8d7df14,#8099a612 58%,#c7b69c12)!important;box-shadow:inset 0 1px #ffffff35,0 20px 50px -36px #0008!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#eff3f5!important}
+.referenceGuide .refHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin-bottom:18px}
+.referenceGuide .refHead h3{font-size:clamp(1.35rem,2vw,1.8rem);color:#f4f6f7!important}
+.referenceGuide .refHead p{font-size:.9rem;color:#c5d1d8!important;margin:0}
+.referenceGuide .refPlot{height:clamp(270px,29vw,390px);min-height:0;border-radius:22px;border:1px solid #cddde84d;background:radial-gradient(circle at 16% 15%,#9eb6c238,transparent 46%),linear-gradient(155deg,#1b2933eb,#2b3a44dc 75%,#38464dba);box-shadow:inset 0 1px #ffffff2b,inset 0 -35px 70px #111c2654,0 16px 40px -28px #091218;overflow:hidden;direction:ltr}
+#libraryReferenceGuide .refPlot svg,#lessonReferenceGuide .refPlot svg{display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;fill:none;stroke:none;overflow:visible}
+.referenceGuide .refGrid{stroke:#c3d0d94a;stroke-width:1;stroke-dasharray:4 7}
+.referenceGuide .refAxisText{fill:#c8d4db;stroke:none;font:600 17px sans-serif}
+.referenceGuide .refPathGlow{fill:none;stroke:#9dc4d1;stroke-width:14;stroke-opacity:.21;stroke-linecap:round;stroke-linejoin:round}
+.referenceGuide .refPath{fill:none;stroke:url(#refTraceGradient);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.referenceGuide .refMarkerHalo{fill:#c6d9e031;stroke:#c5d6dd8c;stroke-width:1.5}
+.referenceGuide .refMarker{fill:#d4e3e8;stroke:#23343d;stroke-width:2}
+.referenceGuide .refMarkGroup text{fill:#26343c;stroke:none;font:700 13px sans-serif;pointer-events:none}
+.referenceGuide .refMarkGroup{cursor:pointer}
+.referenceGuide .refMarkGroup:hover .refMarkerHalo,.referenceGuide .refMarkGroup.active .refMarkerHalo{fill:#e7c9a562;stroke:#e5d6be}
+.referenceGuide .refCursor{stroke:#d5e3e6a8;stroke-width:1.5;stroke-dasharray:5 5}
+.referenceGuide .refPlayhead{fill:#e9d7b9;stroke:#293843;stroke-width:3}
+.referenceGuide .refPlotLabels{margin:9px 5px 16px;color:#d1dce2;font-size:.87rem}
+.referenceGuide .refPoints{gap:10px}
+.referenceGuide .refPoints button{min-height:76px;padding:11px 14px;border:1px solid #c5d4dc40;border-radius:15px;background:#eef3f414;color:#edf2f4;text-align:right;transition:background .2s,border-color .2s}
+.referenceGuide .refPoints button b{display:block;font-size:.98rem}
+.referenceGuide .refPoints button small{display:block;margin-top:4px;color:#cfdae0;font-size:.79rem;line-height:1.4}
+.referenceGuide .refPoints button:hover,.referenceGuide .refPoints button.selected{background:#d9e6eb29;border-color:#dceaf18c;box-shadow:inset 0 1px #fff2}
+.referenceGuide .refExplain{min-height:0;margin:16px 0;padding:12px 15px;border-inline-start:3px solid #d2b895;border-radius:8px;background:#d7e5eb12;color:#ecf1f3;font-size:.95rem}
+.referenceGuide .refMaqamCue{margin:14px 0 17px;padding:16px 20px;border:1px solid #c6d4da45;border-radius:16px;background:#cad8df14}
+.referenceGuide .refMaqamCue span{display:block;color:#d9c19e;font-size:.76rem;font-weight:700}
+.referenceGuide .refMaqamCue strong{display:block;margin:3px 0;color:#f4f6f7;font-size:1.13rem}
+.referenceGuide .refMaqamCue p{margin:5px 0 0;color:#e0e8eb;line-height:1.8;font-size:.94rem}
+.referenceGuide .refPlay{padding:12px 22px;font-size:1rem}
+.referenceGuide .refCaveat{margin:14px 0 0;color:#c9d3d8;font-size:.76rem;line-height:1.75}
+body:not(.night7) .referenceGuide .refCard{background:linear-gradient(145deg,#f3f7f9ed,#e6edf1e8)!important;color:#263d4b!important;border-color:#c6d5dd!important}
+body:not(.night7) .referenceGuide :is(.refHead h3,.refMaqamCue strong){color:#243b48!important}
+body:not(.night7) .referenceGuide :is(.refHead p,.refPlotLabels,.refMaqamCue p,.refCaveat){color:#405765!important}
+body:not(.night7) .referenceGuide .refPoints button{color:#2c4554;background:#d5e2e985;border-color:#b8cbd5}
+body:not(.night7) .referenceGuide .refPoints button small{color:#475e6d}
+body:not(.night7) .referenceGuide .refExplain{color:#2b4554;background:#d6e3ea}
+body:not(.night7) .referenceGuide .refMaqamCue{background:#dce8ee;border-color:#b7cbd5}
+body:not(.night7) .referenceGuide .refMaqamCue span{color:#806b4b}
+@media(max-width:600px){.referenceGuide .refCard{padding:16px!important;border-radius:21px!important}.referenceGuide .refPlot{height:290px}.referenceGuide .refHead{display:block}.referenceGuide .refHead p{margin-top:6px}.referenceGuide .refPoints{gap:6px}.referenceGuide .refPoints button{padding:9px 7px;min-height:79px}.referenceGuide .refPoints button b{font-size:.84rem}.referenceGuide .refPoints button small{font-size:.7rem}.referenceGuide .refMaqamCue{padding:14px}.referenceGuide .refPlotLabels{font-size:.78rem}}
