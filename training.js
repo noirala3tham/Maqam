@@ -67,7 +67,7 @@ function guide7(v,ans){
  track.hidden=!ans||v.exam;
  if(track.hidden){$('needle7').textContent='—';return}
  track.style.left=clip(50+ans.diff/4,1,99)+'%';
- track.style.background=ans.ok?'#2405b2':'#b94e27';
+ track.style.background=ans.ok?'#526c83':'#b94e27';
  $('needle7').textContent=(ans.diff>0?'+':'')+Math.round(ans.diff)+' ¢';
  if(v.buffer.length>=3&&Math.max(...v.buffer)-Math.min(...v.buffer)<44){
   lastNote7={pitch:ans.pitch,target:ans.target};
@@ -145,7 +145,7 @@ function renderRibbon9(lesson){
  if(!w||!h)return;
  if(cv.width!==Math.round(w*scale)||cv.height!==Math.round(h*scale)){cv.width=Math.round(w*scale);cv.height=Math.round(h*scale)}
  const g=cv.getContext('2d');g.setTransform(scale,0,0,scale,0,0);g.clearRect(0,0,w,h);
- const dark=document.body.classList.contains('night7'),muted=dark?'#b4add7':'#5c5778',light=dark?'#4c4279':'#e2e1ec',teal=dark?'#8d7de7':'#2a0cb4',gold=dark?'#ffd68f':'#a76818',bad=dark?'#ff987d':'#bf452c';
+ const dark=document.body.classList.contains('night7'),muted=dark?'#b4c3d0':'#576978',light=dark?'#485f73':'#e1e7ec',teal=dark?'#a0b3c4':'#567189',gold=dark?'#ffd68f':'#a76818',bad=dark?'#ff987d':'#bf452c';
  const dt=(w-24)/seq.length,x=t=>12+t*dt,min=Math.min(...seq.map(i=>notes[i])),max=Math.max(...seq.map(i=>notes[i]));
  const gap=Math.max(120,max-min),center=(max+min)/2,y=n=>clip(29+(h-70)*(.5-(n-center)/gap),7,h-27);
  g.lineCap='round';g.textAlign='center';g.font='600 12px Segoe UI,Arial';g.direction='ltr';
@@ -293,7 +293,7 @@ $('toScale9').innerHTML=scaleOpts13();$('toScale9').value='1';$('toScale9').onch
   const b=$('bubble6');b.hidden=!ans||v.exam;if(b.hidden)return;
   const x=(v.seq[v.pos]+.5)/v.notes.length;
   b.style.left=(x*100)+'%';b.style.bottom=clip(14+65*(ans.pitch-v.key)/v.notes.at(-1),5,95)+'%';
-  b.style.background=ans.ok?'#2100bf':'#cb512e';b.style.setProperty('--p',ans.progress);
+  b.style.background=ans.ok?'#557088':'#cb512e';b.style.setProperty('--p',ans.progress);
  }
  async function start(cal=false){
   if(mic){if(mic.cal)finishRange();else stop(true);return}
