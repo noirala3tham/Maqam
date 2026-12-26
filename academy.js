@@ -789,7 +789,7 @@ function switchTo(page){bottom9(page);window.referenceGuide?.stop?.();
 }
 function updateLink(){
  const known=analysis?.out?.[0]?.id;
- $('toLesson').hidden=isActive();
+ $('toLesson').hidden=isActive()||known==null;
  $('toLesson').querySelector('span').textContent=known!=null?'تعلّم مقام '+label(known):'تدرّب على '+label(chosen);
 }
 $('toLesson').onclick=()=>{const k=analysis?.out?.[0]?.id??chosen;switchTo('learn');loadLesson(k)};
