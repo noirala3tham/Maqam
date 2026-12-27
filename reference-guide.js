@@ -69,9 +69,9 @@ async function build(host,key,sample){
  let start=0,len=15;
  const audio=host.id==='libraryReferenceGuide'?document.getElementById('exampleAudio27'):document.createElement('audio');
  const own=host.id!=='libraryReferenceGuide';
- if(own){audio.className='refGuideAudio';audio.controls=true;audio.preload='metadata';card.append(audio)}
+ if(own){audio.className='refGuideAudio';audio.controls=true;audio.preload='none';card.append(audio)}
  const source='./audio/'+encodeURIComponent(item.id)+'.mp3';
- if(audio.getAttribute('src')!==source)audio.src=source;
+ const ensureSource=()=>{if(audio.getAttribute('src')!==source)audio.src=source};
  const overview=card.querySelector('.refOverview'),zoom=card.querySelector('.refZoom'),status=card.querySelector('.refGuideStatus'),body=card.querySelector('.refChartBody');
  const position=card.querySelector('.refPosition'),durationSelect=card.querySelector('.refLength'),explain=card.querySelector('.refExplain'),play=card.querySelector('.refPlay'),imitate=card.querySelector('.refImitate');
  status.hidden=true;body.hidden=false;
@@ -100,14 +100,14 @@ async function build(host,key,sample){
  }
  function onOverview(event){
   const svg=overview.querySelector('svg');if(!svg)return;
-  const r=svg.getBoundingClientRect();start=clamp((r.right-event.clientX)/r.width*duration,0,Math.max(0,duration-1));audio.currentTime=start;draw();
+  const r=svg.getBoundingClientRect();start=clamp((r.right-event.clientX)/r.width*duration,0,Math.max(0,duration-1));if(audio.getAttribute('src')===source)audio.currentTime=start;draw();
  }
  const onTime=()=>updateCursor(),onPause=()=>updateCursor();
  audio.addEventListener('timeupdate',onTime);audio.addEventListener('play',onPause);audio.addEventListener('pause',onPause);
  overview.addEventListener('click',onOverview);
- position.oninput=()=>{start=+position.value;audio.currentTime=start;draw()};
+ position.oninput=()=>{start=+position.value;if(audio.getAttribute('src')===source)audio.currentTime=start;draw()};
  durationSelect.onchange=()=>{len=+durationSelect.value;draw()};
- play.onclick=async()=>{if(!audio.paused){audio.pause();return}if(audio.currentTime<start||audio.currentTime>start+len)audio.currentTime=start;try{await audio.play()}catch{explain.textContent='تعذّر تشغيل التسجيل. تحقق من اتصالك وحاول مرة أخرى.'}};
+ play.onclick=async()=>{if(!audio.paused){audio.pause();return}ensureSource();if(audio.currentTime<start||audio.currentTime>start+len)audio.currentTime=start;try{await audio.play()}catch{explain.textContent='تعذّر تشغيل التسجيل. تحقق من اتصالك وحاول مرة أخرى.'}};
  imitate.onclick=async()=>{if(typeof studio5==='undefined'||!studio5.fromExampleSegment){explain.textContent='المحاكاة غير متاحة الآن.';return}audio.pause();imitate.disabled=true;try{await studio5.fromExampleSegment(item,start,Math.min(len,duration-start),duration)}catch{explain.textContent='تعذّر فتح الجملة في المحاكاة. اختر موضعًا آخر ثم حاول مجددًا.'}finally{imitate.disabled=false}};
  active={audio,cleanup:()=>{audio.removeEventListener('timeupdate',onTime);audio.removeEventListener('play',onPause);audio.removeEventListener('pause',onPause);if(own){audio.pause();audio.removeAttribute('src')}}};
  draw();
