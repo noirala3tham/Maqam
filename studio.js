@@ -201,8 +201,8 @@ async function takeStream6(input={}){
     const data=await decode(blob);if(key!==task)return;
     const pcm=data.slice(Math.floor(offset*R),Math.floor((offset+len)*R));
     if(pcm.length<R)continue;
-    const name=readers[i][0]+' · '+surahs[s-1]+' · نحو '+clock(at);
-    await useNew(wav5(pcm,R),pcm,name,url+'#'+at+'-'+len);
+    const name=input.name||readers[i][0]+' · '+surahs[s-1]+' · نحو '+clock(at);
+    await useNew(wav5(pcm,R),pcm,name,url+'#'+at+'-'+len,null,!!input.guided);
     if(key===task)$('cutTip5').textContent='بداية المقطع تقريبية. استمع إليه واضبط الطرفين عند الحاجة.';
     return;
    }catch{}
@@ -249,10 +249,10 @@ async function fetchVerse(){
 
  function resetBring(){$('bring5').innerHTML=svg('headset')+'فتح الآية للتدريب'}
  function getCut(pcm){return split5(pcm,R)}
- async function useNew(blob,pcm,name,source='',verses=null){
+ async function useNew(blob,pcm,name,source='',verses=null,guided=false){
   const cuts=getCut(pcm);
   const entry={id:uid5(),type:'ref',at:Date.now(),name:name.slice(0,250),a:0,b:cuts[0][1],length:pcm.length/R,size:blob.size,source,verses};
-  display(entry,pcm,cuts);await store(entry,blob);await openFull10(blob);
+  display(entry,pcm,cuts);await store(entry,blob);if(!guided)await openFull10(blob);
  }
  async function store(item,blob){
   const ok=await vault.put(meta(item),blob);
@@ -1716,11 +1716,16 @@ window.addEventListener('resize',paintFull10);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFullMic10()});
 
 
+ async function fromExampleSegment(sample,at,len,duration){
+  const url=new URL('./audio/'+encodeURIComponent(sample.id)+'.mp3',location.href).href;
+  switchTo('studio');resetView();useMode9(true);
+  await takeStream6({url,at,len,duration,name:sample.title+' · '+sample.maqam,guided:true});
+ }
  function enter(){
   if(ref){drawWave();if(match?.line)drawChart()}paintTarget6();
   refresh();
  }
  refresh();
- return {enter,openFull10,exitFull10,start9,free9:()=>useMode9(false),radio8,storedPart6,demo7,resume7:loadRow,stopBank6,halt:haltStudio,fromFile:async(file)=>importAudio(file)};
+ return {enter,openFull10,exitFull10,start9,free9:()=>useMode9(false),radio8,storedPart6,demo7,resume7:loadRow,stopBank6,halt:haltStudio,fromFile:async(file)=>importAudio(file),fromExampleSegment};
 })();
 
