@@ -60,3 +60,27 @@ for _,_,feature,model_name,c in results[:3]:
     pipe.fit(z[train],y[train])
     acc,balanced,n,counts,hits=grouped_accuracy(pipe,z,test)
     print('HOLDOUT',feature,model_name,c,'accuracy',round(acc,4),'balanced',round(balanced,4),'correct',round(acc*n),'of',n,'class-counts',counts,'class-hits',hits,flush=True)
+
+# Export the prespecified validation winner only after the held-out gate succeeds.
+import os
+if os.environ.get('EXPORT_MODEL')=='1':
+    z=transform('fourier')
+    candidate=make_pipeline(StandardScaler(),LogisticRegression(C=.05,max_iter=1500,class_weight='balanced'))
+    candidate.fit(z[train],y[train])
+    heldout=grouped_accuracy(candidate,z,test)[0]
+    if heldout<.80: raise SystemExit('Held-out accuracy below deployment gate')
+    candidate.fit(z,y)
+    scaler,linear=candidate.steps[0][1],candidate.steps[1][1]
+    def encoded(array):
+        return base64.b64encode(np.asarray(array,dtype='<f4').tobytes()).decode('ascii')
+    payload={
+        'version':2,'dimensions':z.shape[1],'classes':linear.classes_.tolist(),
+        'mean':encoded(scaler.mean_),'scale':encoded(scaler.scale_),
+        'coef':encoded(linear.coef_),'intercept':encoded(linear.intercept_),
+        'heldout':round(float(heldout),4),'heldoutFiles':int(len(test_g))
+    }
+    Path('detector-model-v2.js').write_text(
+        '// Trained on expert-labeled human pitch features; contains no audio.\n'
+        +'window.MAQAM_CLASSIFIER_V2='+json.dumps(payload,separators=(',',':'))+';\n',
+        encoding='utf8')
+    print('Exported model:',payload['dimensions'],'features; held-out accuracy',payload['heldout'],flush=True)
