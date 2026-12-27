@@ -355,7 +355,7 @@ $('toScale9').innerHTML=scaleOpts13();$('toScale9').value='1';$('toScale9').onch
 // Consistency check over partially overlapping windows. Scores are not probabilities.
 function evidence8(frames,r){
  if(!r?.ml||!r.out||r.mixed||frames.length*hop<12)return r;
- const width=Math.floor(frames.length*.63),votes=[];
+ const width=Math.floor(frames.length*.55),votes=[];
  for(const at of [0,Math.floor((frames.length-width)/2),frames.length-width]){
   const f=frames.slice(at,at+width),info=measures(f);if(info.why)continue;
   const v=pitchVotes(f);if(!v)continue;const item=ranked(info,v);
@@ -363,7 +363,7 @@ function evidence8(frames,r){
  }
  if(votes.length<2)return r;
  const support=votes.filter(x=>x===r.out[0].id).length;
- return {...r,votes,support,weak:r.weak||support<2,conflict:support<2};
+ return {...r,votes,support,out:support<2?null:r.out,weak:r.weak||support<2,conflict:support<2};
 }
 function shortSections8(frames,r){
  if(r.sections||frames.length*hop<17||frames.length*hop>=30||!r.out)return r;
