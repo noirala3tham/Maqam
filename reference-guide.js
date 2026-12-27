@@ -2,62 +2,117 @@
 const refs=window.MAQAM_LEARNING_REFERENCES||{},examples=window.MAQAM_EXAMPLES27||[];
 const names={bayati:'بياتي',rast:'راست',hijaz:'حجاز',nahawand:'نهاوند',saba:'صبا',kurd:'كرد',ajam:'عجم',sikah:'سيكاه'};
 const keys=['bayati','hijaz','rast','saba','nahawand','kurd','ajam','sikah','nikriz'];
-let active=null;
-function stop(){if(active){active.pause();active=null}}
-function contour(ref){
- const pts=ref.points.filter(p=>p[0]>=ref.start&&p[0]<=ref.end&&Number.isFinite(p[1]));
- if(pts.length<2)return '<div class="refNoTrace">لا يتوفر مسار صوتي لهذا المقطع.</div>';
- const values=pts.map(p=>p[1]).sort((a,b)=>a-b),lo=values[Math.floor(values.length*.04)]-85,hi=values[Math.floor(values.length*.96)]+85,span=Math.max(220,hi-lo);
- const xy=p=>[772-(p[0]-ref.start)/(ref.end-ref.start)*744,250-(Math.max(lo,Math.min(hi,p[1]))-lo)/span*202];
- const path=pts.map((p,i)=>{const [x,y]=xy(p);return (i&&p[0]-pts[i-1][0]<.55?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join(' ');
- const nearest=t=>pts.reduce((best,p)=>Math.abs(p[0]-t)<Math.abs(best[0]-t)?p:best,pts[0]);
- const marks=ref.markers.map((t,i)=>{const [x,y]=xy(nearest(t));return '<g class="refMarkGroup refMark'+i+'" data-ref-index="'+i+'" tabindex="0" role="button" aria-label="استمع إلى الموضع '+(i+1)+'"><circle class="refMarkerHalo" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="17"/><circle class="refMarker" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="9"/><text x="'+x.toFixed(1)+'" y="'+(y+4).toFixed(1)+'" text-anchor="middle">'+(i+1)+'</text></g>'}).join('');
- const lines=[65,125,185,245].map(y=>'<path d="M28 '+y+'H772" class="refGrid"/>').join('');
- return '<svg viewBox="0 0 800 300" preserveAspectRatio="none" role="img" aria-label="مسار الطبقة في التلاوة؛ الزمن من اليمين إلى اليسار"><defs><linearGradient id="refTraceGradient" x1="0" x2="1"><stop stop-color="#c8a886"/><stop offset="1" stop-color="#92afc2"/></linearGradient></defs>'+lines+'<text class="refAxisText" x="760" y="27" text-anchor="end">طبقة أعلى</text><text class="refAxisText" x="760" y="277" text-anchor="end">طبقة أخفض</text><path d="'+path+'" class="refPathGlow"/><path d="'+path+'" class="refPath"/>'+marks+'<line class="refCursor" x1="772" x2="772" y1="42" y2="255"/><circle class="refPlayhead" cx="772" cy="245" r="7"/></svg>';
+const cues={
+ bayati:'استمع إلى طابع جنس البياتي، وخاصة المسافة بين درجة الاستقرار والدرجة الثانية. قارنها بتلاوة أخرى من المكتبة.',
+ rast:'أنصت إلى درجة الثالثة المميزة في جنس الراست وإلى مواضع العودة إلى القرار.',
+ hijaz:'أنصت إلى المسافة الواسعة المميزة داخل جنس الحجاز، مع الدرجة الثانية المنخفضة.',
+ nahawand:'انتبه إلى الثالثة الصغيرة في الجنس وإحساس العودة إلى درجة الاستقرار.',
+ saba:'انتبه إلى لون الصبا في الجنس الأول وطريقة استقرار الجملة، ثم قارنها بمثال آخر.',
+ kurd:'استمع إلى الدرجة الثانية المنخفضة في جنس الكرد وكيفية استقرار الجملة.',
+ ajam:'استمع إلى الثالثة الكبيرة في جنس العجم وإلى نبرة الاستقرار.',
+ sikah:'أنصت إلى قرار السيكاه المميز وحركة الدرجات من حوله.'
+};
+const cache=new Map();
+let active=null,sequence=0;
+const clock=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function stop(){if(active){active.audio.pause();active.cleanup();active=null}}
+async function fetchContour(id){
+ if(cache.has(id))return cache.get(id);
+ const response=await fetch('./audio-contours/'+encodeURIComponent(id)+'.json');
+ if(!response.ok)throw Error('contour');
+ const obj=await response.json();
+ if(!Array.isArray(obj.points)||!Number.isFinite(obj.duration)||obj.duration<=0)throw Error('contour');
+ cache.set(id,obj);return obj;
 }
-function build(host,key){
- stop();host.replaceChildren();const ref=refs[key],sample=examples.find(x=>x.id===ref?.id);
- if(!ref||!sample||!ref.points?.length){host.hidden=true;return}
+function scopePoints(points,a,b,max=750){
+ const list=points.filter(p=>p[0]>=a&&p[0]<=b);
+ if(list.length<=max)return list;
+ const step=Math.ceil(list.length/max),out=[];
+ for(let i=0;i<list.length;i+=step){const chunk=list.slice(i,i+step),voices=chunk.map(p=>p[1]).filter(Number.isFinite).sort((x,y)=>x-y);out.push([chunk[Math.floor(chunk.length/2)][0],voices.length?voices[Math.floor(voices.length/2)]:null,Math.max(...chunk.map(p=>p[2]||0))])}
+ return out;
+}
+function plotMarkup(points,a,b,selected,len,detail=false){
+ const list=scopePoints(points,a,b,detail?700:900);
+ const voiced=list.map(p=>p[1]).filter(Number.isFinite).sort((x,y)=>x-y);
+ if(!list.length||!voiced.length)return '<div class="refNoTrace">لا توجد طبقة صوتية واضحة في هذا الموضع. جرّب موضعًا آخر.</div>';
+ const lo=voiced[Math.floor(voiced.length*.05)]-120,hi=voiced[Math.floor(voiced.length*.95)]+120,span=Math.max(360,hi-lo);
+ const x=t=>772-clamp((t-a)/(b-a),0,1)*744;
+ const y=c=>250-(clamp(c,lo,lo+span)-lo)/span*200;
+ let path='',prev=null;
+ for(const p of list){if(!Number.isFinite(p[1])){prev=null;continue}const join=prev&&p[0]-prev<Math.max(1.2,(b-a)/list.length*3);path+=(join?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1);prev=p[0]}
+ const wave=list.filter((_,i)=>i%Math.max(1,Math.ceil(list.length/240))===0).map(p=>'<line class="refWave" x1="'+x(p[0]).toFixed(1)+'" x2="'+x(p[0]).toFixed(1)+'" y1="260" y2="'+(260-(p[2]||0)*50).toFixed(1)+'"/>').join('');
+ const area=detail?'':'<rect class="refSelection" x="'+x(Math.min(b,selected+len)).toFixed(1)+'" y="30" width="'+Math.abs(x(selected)-x(Math.min(b,selected+len))).toFixed(1)+'" height="235" rx="9"/>';
+ const grids=[60,125,190,255].map(v=>'<path class="refGrid" d="M28 '+v+'H772"/>').join('');
+ return '<svg viewBox="0 0 800 300" preserveAspectRatio="none" role="img" aria-label="'+(detail?'تفصيل الجملة المختارة':'حركة طبقة الصوت في كامل التسجيل؛ الزمن من اليمين إلى اليسار')+'"><defs><linearGradient id="refTraceGradient" x1="0" x2="1"><stop stop-color="#d9bb92"/><stop offset="1" stop-color="#9dc6d1"/></linearGradient></defs>'+grids+area+wave+'<path class="refPathGlow" d="'+path+'"/><path class="refPath" d="'+path+'"/><line class="refCursor" x1="772" x2="772" y1="34" y2="265"/><circle class="refPlayhead" cx="772" cy="250" r="7"/></svg>';
+}
+function motion(points,t){
+ const band=(a,b)=>points.filter(p=>p[0]>=a&&p[0]<=b&&Number.isFinite(p[1])).map(p=>p[1]).sort((x,y)=>x-y);
+ const before=band(Math.max(0,t-2),t),after=band(t,Math.min(points.at(-1)?.[0]||t+2,t+2));
+ if(!before.length||!after.length)return 'الموضع هادئ أو يصعب قياس طبقة الصوت فيه.';
+ const delta=after[Math.floor(after.length/2)]-before[Math.floor(before.length/2)];
+ return delta>95?'صعود في الطبقة بعد هذا الموضع.':delta< -95?'هبوط في الطبقة بعد هذا الموضع.':'استقرار نسبي للطبقة حول هذا الموضع.';
+}
+async function build(host,key,sample){
+ const ticket=++sequence;stop();host.replaceChildren();
+ const item=sample||examples.find(x=>x.maqam===key);
+ if(!item){host.hidden=true;return}
  host.hidden=false;
- const card=document.createElement('div');card.className='refCard';
- const head=document.createElement('div');head.className='refHead';
- const h=document.createElement('h3');h.textContent='تعلّم من تلاوة حقيقية';
- const small=document.createElement('p');small.textContent=sample.title+' · مقتطف من تسجيلات المكتبة';
- head.append(h,small);
- const plot=document.createElement('div');plot.className='refPlot';plot.innerHTML=contour(ref);
- const labels=document.createElement('div');labels.className='refPlotLabels';labels.innerHTML='<span>بداية المقطع</span><span>نهايته</span>';
- const buttons=document.createElement('div');buttons.className='refPoints';
- const explain=document.createElement('p');explain.className='refExplain';explain.setAttribute('role','status');
- const audio=document.createElement('audio');audio.preload='metadata';audio.playsInline=true;audio.src='./audio/'+encodeURIComponent(sample.id)+'.mp3';
- const play=document.createElement('button');play.type='button';play.className='refPlay';play.textContent='▶ استمع إلى المقطع';
- const maqamCues={
-  bayati:'استمع إلى لون البياتي في الجملة الأولى، وخصوصًا المسافة بين درجة الاستقرار والدرجة التالية؛ قارنها بمثال آخر من البياتي.',
-  rast:'أنصت إلى جنس الراست ودرجة ثالثته المميزة، ثم لاحظ مواضع الاستقرار والعودة إليها.',
-  hijaz:'أنصت إلى توتر الحجاز في بداية الجنس، ولاحظ المسافة الواسعة المميزة بين درجتيه الثانية والثالثة.',
-  nahawand:'انتبه لطابع الجنس مع الثالثة الصغيرة وكيف تعود الجملة إلى درجة الاستقرار.',
-  saba:'انتبه إلى طابع الصبا في الجنس الأول، ثم قارن طريقة الجملة في الاستقرار مع أمثلة الصبا الأخرى.',
-  kurd:'استمع إلى الدرجة الثانية المنخفضة في جنس الكرد وطريقة العودة إلى القرار.',
-  ajam:'استمع إلى الثالثة الكبيرة في جنس العجم وإحساسه المشرق عند الاستقرار.',
-  sikah:'أنصت إلى درجة استقرار السيكاه المميزة ونبرة الجنس المحيطة بها.'
- };
- const nearest=t=>ref.points.reduce((best,p)=>Math.abs(p[0]-t)<Math.abs(best[0]-t)?p:best,ref.points[0]);
- const motion=t=>{const before=nearest(Math.max(ref.start,t-.42))[1],after=nearest(Math.min(ref.end,t+.42))[1],d=after-before;return d>90?'صعود واضح في طبقة الصوت':d< -90?'هبوط واضح في طبقة الصوت':'استقرار نسبي في الطبقة'};
- const desc=ref.markers.map((t,i)=>['عند البداية','في وسط الجملة','عند النهاية'][i]+' · '+motion(t)+'. استمع لهذا الموضع وقارن ما قبله بما بعده.');
- const labels3=['١ · البداية','٢ · وسط الجملة','٣ · النهاية'];
- const picks=ref.markers.map((t,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+labels3[i]+'</b><small>'+motion(t)+'</small>';b.onclick=()=>{picks.forEach(x=>x.classList.remove('selected'));plot.querySelectorAll('.refMarkGroup').forEach(x=>x.classList.remove('active'));b.classList.add('selected');plot.querySelector('.refMark'+i)?.classList.add('active');explain.textContent=desc[i];start(Math.max(ref.start,t-.3))};buttons.append(b);return b});
- plot.querySelectorAll('.refMarkGroup').forEach((g,i)=>{g.addEventListener('click',()=>picks[i].click());g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();picks[i].click()}})});
- function start(t){document.getElementById('exampleAudio27')?.pause();if(active&&active!==audio)active.pause();active=audio;const seek=()=>{try{audio.currentTime=t}catch{}};if(audio.readyState>=1)seek();else audio.addEventListener('loadedmetadata',seek,{once:true});audio.play().then(()=>play.textContent='Ⅱ إيقاف مؤقت').catch(()=>{explain.textContent='تعذّر تشغيل الملف. تحقق من الاتصال ثم حاول مجددًا.'})}
- play.onclick=()=>{if(!audio.paused){audio.pause();return}start(audio.currentTime>=ref.end-.1||audio.currentTime<ref.start?ref.start:audio.currentTime)};
- audio.ontimeupdate=()=>{const ratio=Math.max(0,Math.min(1,(audio.currentTime-ref.start)/(ref.end-ref.start)));const dot=plot.querySelector('.refPlayhead');if(dot)dot.setAttribute('cx',(772-744*ratio).toFixed(1));const cursor=plot.querySelector('.refCursor');if(cursor){cursor.setAttribute('x1',(772-744*ratio).toFixed(1));cursor.setAttribute('x2',(772-744*ratio).toFixed(1))}if(audio.currentTime>=ref.end){audio.pause();audio.currentTime=ref.start}};
- audio.onpause=()=>play.textContent='▶ استمع إلى المقطع';
- audio.onerror=()=>explain.textContent='تعذّر تحميل المقطع حاليًا.';
- explain.textContent='اختر علامة على المسار لسماع موضعها ومعرفة حركة الطبقة فيه.';
- const cue=document.createElement('div');cue.className='refMaqamCue';cue.innerHTML='<span>دليل الاستماع</span><strong>لماذا '+names[key]+'؟</strong><p></p>';cue.querySelector('p').textContent=maqamCues[key]||'قارن طابع الجملة وأماكن استقرارها مع أمثلة المقام الأخرى.';
- const caveat=document.createElement('p');caveat.className='refCaveat';caveat.textContent='تصنيف المقام مأخوذ من المكتبة. الخط يوضح حركة الطبقة تقديريًا ولا يثبت المقام وحده؛ استمع إلى المسافات ومواضع الاستقرار.';
- card.append(head,plot,labels,buttons,explain,cue,play,caveat,audio);host.append(card);
+ const card=document.createElement('div');card.className='refCard refFullCard';
+ card.innerHTML='<div class="refHead"><h3>استمع وتتبّع التلاوة كاملة</h3><p></p></div><div class="refGuideStatus" role="status">أحمّل مسار التسجيل…</div><div class="refChartBody" hidden><div class="refChartTitle"><strong>التسجيل كاملًا</strong><span class="refDuration"></span></div><div class="refPlot refOverview"></div><div class="refPlotLabels"><span>البداية</span><span>النهاية</span></div><div class="refChartTitle"><strong>تفصيل الجملة المختارة</strong><span class="refWindowTime"></span></div><div class="refPlot refZoom"></div><div class="refSegmentControls"><label>ابدأ من <input class="refPosition" type="range" min="0" step=".5"><span class="refPositionTime"></span></label><label>طول الجملة <select class="refLength"><option value="10">10 ثوانٍ</option><option value="15" selected>15 ثانية</option><option value="25">25 ثانية</option><option value="40">40 ثانية</option></select></label></div><p class="refExplain" role="status"></p><div class="refMaqamCue"><span>دليل الاستماع</span><strong></strong><p></p></div><div class="refGuideActions"><button type="button" class="refPlay">▶ استمع من هنا</button><button type="button" class="refImitate">تدرّب على هذه الجملة ←</button></div><p class="refCaveat">هذه قياسات تقريبية لطبقة الصوت وحضور الصوت في كامل الملف. تصنيف المقام من المكتبة؛ المنحنى وحده لا يثبت المقام، وقد تتغير المقامات داخل التلاوة الطويلة.</p></div>';
+ card.querySelector('.refHead p').textContent=item.title+' · '+names[key];
+ host.append(card);
+ let data;
+ try{data=await fetchContour(item.id)}catch{if(ticket===sequence)card.querySelector('.refGuideStatus').textContent='تعذّر تحميل مسار هذا التسجيل. يمكنك تشغيل التلاوة من القائمة وتجربة تسجيل آخر.';return}
+ if(ticket!==sequence)return;
+ const points=data.points,duration=data.duration;
+ let start=0,len=15;
+ const audio=host.id==='libraryReferenceGuide'?document.getElementById('exampleAudio27'):document.createElement('audio');
+ const own=host.id!=='libraryReferenceGuide';
+ if(own){audio.className='refGuideAudio';audio.controls=true;audio.preload='metadata';card.append(audio)}
+ const source='./audio/'+encodeURIComponent(item.id)+'.mp3';
+ if(audio.getAttribute('src')!==source)audio.src=source;
+ const overview=card.querySelector('.refOverview'),zoom=card.querySelector('.refZoom'),status=card.querySelector('.refGuideStatus'),body=card.querySelector('.refChartBody');
+ const position=card.querySelector('.refPosition'),durationSelect=card.querySelector('.refLength'),explain=card.querySelector('.refExplain'),play=card.querySelector('.refPlay'),imitate=card.querySelector('.refImitate');
+ status.hidden=true;body.hidden=false;
+ card.querySelector('.refDuration').textContent=clock(duration);
+ card.querySelector('.refMaqamCue strong').textContent='ما الذي أسمعه في '+names[key]+'؟';
+ card.querySelector('.refMaqamCue p').textContent=cues[key]||'قارن المسافات بين الدرجات ومواضع الاستقرار مع أمثلة أخرى.';
+ function updateCursor(){
+  const t=audio.currentTime||0;
+  for(const [el,a,b] of [[overview,0,duration],[zoom,start,Math.min(duration,start+len)]]){
+   const x=(772-744*clamp((t-a)/(b-a||1),0,1)).toFixed(1);
+   el.querySelectorAll('.refCursor').forEach(node=>{node.setAttribute('x1',x);node.setAttribute('x2',x)});
+   el.querySelector('.refPlayhead')?.setAttribute('cx',x);
+  }
+  play.textContent=audio.paused?'▶ استمع من هنا':'Ⅱ إيقاف مؤقت';
+ }
+ function draw(){
+  start=clamp(start,0,Math.max(0,duration-1));
+  const end=Math.min(duration,start+len);
+  overview.innerHTML=plotMarkup(points,0,duration,start,len);
+  zoom.innerHTML=plotMarkup(points,start,end,start,len,true);
+  card.querySelector('.refWindowTime').textContent=clock(start)+' – '+clock(end);
+  card.querySelector('.refPositionTime').textContent=clock(start);
+  position.max=Math.max(0,duration-1);position.value=start;
+  explain.textContent=clock(start)+' · '+motion(points,start)+' استمع إلى الجملة ثم ردّدها بصوتك.';
+  updateCursor();
+ }
+ function onOverview(event){
+  const svg=overview.querySelector('svg');if(!svg)return;
+  const r=svg.getBoundingClientRect();start=clamp((r.right-event.clientX)/r.width*duration,0,Math.max(0,duration-1));audio.currentTime=start;draw();
+ }
+ const onTime=()=>updateCursor(),onPause=()=>updateCursor();
+ audio.addEventListener('timeupdate',onTime);audio.addEventListener('play',onPause);audio.addEventListener('pause',onPause);
+ overview.addEventListener('click',onOverview);
+ position.oninput=()=>{start=+position.value;audio.currentTime=start;draw()};
+ durationSelect.onchange=()=>{len=+durationSelect.value;draw()};
+ play.onclick=async()=>{if(!audio.paused){audio.pause();return}if(audio.currentTime<start||audio.currentTime>start+len)audio.currentTime=start;try{await audio.play()}catch{explain.textContent='تعذّر تشغيل التسجيل. تحقق من اتصالك وحاول مرة أخرى.'}};
+ imitate.onclick=async()=>{if(typeof studio5==='undefined'||!studio5.fromExampleSegment){explain.textContent='المحاكاة غير متاحة الآن.';return}audio.pause();imitate.disabled=true;try{await studio5.fromExampleSegment(item,start,Math.min(len,duration-start),duration)}catch{explain.textContent='تعذّر فتح الجملة في المحاكاة. اختر موضعًا آخر ثم حاول مجددًا.'}finally{imitate.disabled=false}};
+ active={audio,cleanup:()=>{audio.removeEventListener('timeupdate',onTime);audio.removeEventListener('play',onPause);audio.removeEventListener('pause',onPause);if(own){audio.pause();audio.removeAttribute('src')}}};
+ draw();
 }
-document.getElementById('exampleAudio27')?.addEventListener('play',stop);
-window.referenceGuide={lesson:id=>build(document.getElementById('lessonReferenceGuide'),keys[id]),library:key=>build(document.getElementById('libraryReferenceGuide'),key),stop};
+window.referenceGuide={lesson:id=>build(document.getElementById('lessonReferenceGuide'),keys[id]),library:(key,sample)=>build(document.getElementById('libraryReferenceGuide'),key,sample),stop};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',stop);
 window.referenceGuide.lesson(typeof chosen==='number'?chosen:0);
