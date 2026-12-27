@@ -12,11 +12,15 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Install audio tools
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           python -m pip install --upgrade pip
-          python -m pip install numpy aubio
+          python -m pip install 'numpy<2'
+          python -m pip install --no-build-isolation aubio
       - name: Analyze all supplied recordings
         run: python scripts/analyze-examples.py
       - name: Publish compact timelines
