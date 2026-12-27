@@ -1,0 +1,29 @@
+name: Analyze full recitation timelines
+on:
+  push:
+    paths:
+      - .github/workflows/analyze-examples.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install audio tools
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python -m pip install --upgrade pip
+          python -m pip install numpy aubio
+      - name: Analyze all supplied recordings
+        run: python scripts/analyze-examples.py
+      - name: Publish compact timelines
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio-contours/
+          git commit -m "Add full-length recitation pitch timelines" || exit 0
+          git pull --rebase origin main
+          git push
