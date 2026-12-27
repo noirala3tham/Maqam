@@ -367,20 +367,21 @@ function pitchVotes(frames){
   const previous=byFile.get(row.group);
   if(!previous||s>previous.s)byFile.set(row.group,{id:row.id,s});
  }
- const nearest=[...byFile.values()].sort((a,b)=>b.s-a.s).slice(0,25);
- const sums=new Float64Array(8),weights=new Float64Array(8);
- nearest.forEach((row,j)=>{
-  const w=Math.exp((row.s-nearest[0].s)*18)/(1+j*.15);
-  sums[row.id]+=w*row.s;weights[row.id]+=w;
+ // Compare the best independent recordings within each maqam. A global top-N
+ // list systematically excludes small classes (only six Kurd recordings here).
+ const neighbors=Array.from({length:8},()=>[]);
+ for(const row of byFile.values())neighbors[row.id].push(row.s);
+ const corpus=neighbors.map(values=>{
+  values.sort((a,b)=>b-a);
+  return values.length>1?.65*values[0]+.35*values[1]:values[0]||0;
  });
- const corpus=Array.from(sums,(sum,i)=>weights[i]?sum/weights[i]*Math.min(1,weights[i]/2):0);
  const normalize=a=>{
   const mean=Array.from(a).reduce((sum,x)=>sum+x,0)/8;
   const sd=Math.sqrt(Array.from(a).reduce((sum,x)=>sum+(x-mean)**2,0)/8)||1;
   return {mean,sd,values:Array.from(a,x=>(x-mean)/sd)};
  };
  const base=normalize(scores),trained=normalize(corpus);
- return Float64Array.from(scores,(_,i)=>base.mean+base.sd*(.4*base.values[i]+.6*trained.values[i]));
+ return Float64Array.from(scores,(_,i)=>base.mean+base.sd*(.25*base.values[i]+.75*trained.values[i]));
 }
 function measures(frames){
  const good=frames.filter(Boolean),raw=tones(frames);
