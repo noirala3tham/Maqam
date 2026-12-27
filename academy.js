@@ -166,6 +166,7 @@ function displayResult(result){
 }
 function shares12(r){
  if(!r?.ranking||r.ranking.length<5)return [];
+ if(r.modelV2)return r.ranking.slice(0,5).map(x=>({id:x.id,percent:Math.round(x.s*100)}));
  const top=r.ranking[0].s,weights=r.ranking.map(x=>Math.exp(Math.max(-18,Math.min(0,(x.s-top)*4))));
  const sum=weights.reduce((a,b)=>a+b,0)||1;
  return r.ranking.slice(0,5).map((x,i)=>({id:x.id,percent:Math.round(weights[i]*100/sum)}));
