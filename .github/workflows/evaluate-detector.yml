@@ -1,0 +1,20 @@
+name: Evaluate maqam classifier
+on:
+  push:
+    paths:
+      - .github/workflows/evaluate-detector.yml
+      - scripts/evaluate-detector.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scikit-learn
+      - run: python scripts/evaluate-detector.py
