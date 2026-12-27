@@ -88,7 +88,7 @@ async function build(host,key,sample){
   play.textContent=audio.paused?'▶ استمع من هنا':'Ⅱ إيقاف مؤقت';
  }
  function draw(){
-  start=clamp(start,0,Math.max(0,duration-1));
+  start=clamp(start,0,Math.max(0,duration-2));
   const end=Math.min(duration,start+len);
   overview.innerHTML=plotMarkup(points,0,duration,start,len);
   zoom.innerHTML=plotMarkup(points,start,end,start,len,true);
