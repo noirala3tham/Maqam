@@ -352,9 +352,56 @@ const userLearned=(()=>{
   return Array.from(labels,(id,i)=>({id,group:groups[2*i]+256*groups[2*i+1],x:raw.subarray(i*384,(i+1)*384)}));
  }catch{return []}
 })();
+const classifierV2=(()=>{
+ const m=window.MAQAM_CLASSIFIER_V2;
+ if(m?.version!==2||m.dimensions!==312)return null;
+ try{
+  const decode=(key,length)=>{
+   const bytes=Uint8Array.from(atob(m[key]),ch=>ch.charCodeAt(0));
+   if(bytes.length!==length*4)throw Error('Invalid classifier size');
+   const view=new DataView(bytes.buffer);
+   return Float32Array.from({length},(_,i)=>view.getFloat32(i*4,true));
+  };
+  const mean=decode('mean',312),scale=decode('scale',312),coef=decode('coef',8*312),intercept=decode('intercept',8);
+  const cos=new Float32Array(24*48),sin=new Float32Array(24*48);
+  for(let k=1;k<=24;k++)for(let j=0;j<48;j++){
+   const n=(k-1)*48+j,a=2*Math.PI*k*j/48;cos[n]=Math.cos(a);sin[n]=Math.sin(a);
+  }
+  return {mean,scale,coef,intercept,cos,sin};
+ }catch{return null}
+})();
+function classifierVotes(v){
+ const model=classifierV2;
+ if(!model)return null;
+ const f=new Float64Array(312);
+ for(let j=0;j<240;j++)f[j]=v[144+j]/255;
+ for(let ch=0;ch<3;ch++)for(let k=0;k<24;k++){
+  let re=0,im=0;
+  for(let j=0;j<48;j++){
+   const x=v[ch*48+j]/255,n=k*48+j;
+   re+=x*model.cos[n];im-=x*model.sin[n];
+  }
+  f[240+ch*24+k]=Math.hypot(re,im);
+ }
+ for(let j=0;j<312;j++)f[j]=(f[j]-model.mean[j])/model.scale[j];
+ const scores=new Float64Array(8);
+ let max=-Infinity;
+ for(let k=0;k<8;k++){
+  let sum=model.intercept[k],offset=k*312;
+  for(let j=0;j<312;j++)sum+=model.coef[offset+j]*f[j];
+  scores[k]=sum;max=Math.max(max,sum);
+ }
+ let total=0;
+ for(let k=0;k<8;k++){scores[k]=Math.exp(scores[k]-max);total+=scores[k]}
+ for(let k=0;k<8;k++)scores[k]/=total;
+ scores.modelV2=true;
+ return scores;
+}
 function pitchVotes(frames){
  const v=descriptor(frames);
  if(!v)return null;
+ const classified=classifierVotes(v);
+ if(classified)return classified;
  const scores=new Float64Array(8);
  for(const row of learned){
   const s=similarity(kernelParts(row.x,v));
@@ -407,7 +454,7 @@ function ranked(info,scores){
  const ranking=Array.from(scores,(s,id)=>({s,id})).sort((a,b)=>b.s-a.s);
  const [first,second]=ranking;
  const weak=first.s-second.s<.14||first.s<.42||info.voiced<7.5||info.distinct<4;
- return {...info,ranking:ranking.slice(0,8),weak,out:[{id:first.id}],ml:true};
+ return {...info,ranking:ranking.slice(0,8),weak,out:[{id:first.id}],ml:true,modelV2:!!scores.modelV2};
 }
 function detectPitch(frames,finish=false,anchor=null){
  if(anchor!==null)return decide(frames,anchor);
@@ -445,6 +492,7 @@ function detectPitch(frames,finish=false,anchor=null){
    blend[j]=.62*raw[j]+.38*mean;
   }
  }
+ blend.modelV2=!!raw.modelV2;
  const unique=new Set(ok.filter(r=>!r.result.weak).map(r=>r.result.out[0].id));
  return {...ranked(info,blend),sections,mixed:unique.size>=2};
 }
