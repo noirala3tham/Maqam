@@ -19,8 +19,7 @@ jobs:
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           python -m pip install --upgrade pip
-          python -m pip install 'numpy<2'
-          python -m pip install --no-build-isolation aubio
+          python -m pip install numpy
       - name: Analyze all supplied recordings
         run: python scripts/analyze-examples.py
       - name: Publish compact timelines
