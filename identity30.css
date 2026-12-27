@@ -280,3 +280,34 @@ body:not(.night7) .referenceGuide .refExplain{color:#2b4554;background:#d6e3ea}
 body:not(.night7) .referenceGuide .refMaqamCue{background:#dce8ee;border-color:#b7cbd5}
 body:not(.night7) .referenceGuide .refMaqamCue span{color:#806b4b}
 @media(max-width:600px){.referenceGuide .refCard{padding:16px!important;border-radius:21px!important}.referenceGuide .refPlot{height:290px}.referenceGuide .refHead{display:block}.referenceGuide .refHead p{margin-top:6px}.referenceGuide .refPoints{gap:6px}.referenceGuide .refPoints button{padding:9px 7px;min-height:79px}.referenceGuide .refPoints button b{font-size:.84rem}.referenceGuide .refPoints button small{font-size:.7rem}.referenceGuide .refMaqamCue{padding:14px}.referenceGuide .refPlotLabels{font-size:.78rem}}
+
+
+/* Full recording reference, overview and chosen phrase */
+.referenceGuide .refFullCard .refHead{margin-bottom:14px}
+.referenceGuide .refChartBody[hidden],.referenceGuide .refGuideStatus[hidden]{display:none}
+.referenceGuide .refGuideStatus{padding:24px;border:1px dashed #c7d4dc70;border-radius:16px;color:#e7eff2}
+.referenceGuide .refChartTitle{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:18px 0 9px;color:#f3f6f7}
+.referenceGuide .refChartTitle strong{font-size:1.04rem}
+.referenceGuide .refChartTitle span{font-size:.84rem;color:#d0dce2;direction:ltr}
+.referenceGuide .refPlot.refOverview{height:clamp(220px,25vw,290px);cursor:crosshair}
+.referenceGuide .refPlot.refZoom{height:clamp(185px,20vw,230px)}
+.referenceGuide .refPlot .refWave{stroke:#b9d1d8;stroke-width:2;stroke-opacity:.28}
+.referenceGuide .refPlot .refSelection{fill:#e5c8a92b;stroke:#ead8bf88;stroke-width:1}
+.referenceGuide .refSegmentControls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;margin:18px 0}
+.referenceGuide .refSegmentControls label{display:grid;gap:7px;color:#e8eef1;font-size:.91rem}
+.referenceGuide .refSegmentControls label:first-child{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.referenceGuide .refSegmentControls input{width:100%;accent-color:#bdccd5;cursor:pointer}
+.referenceGuide .refSegmentControls select{border:1px solid #d4e2ea5c;border-radius:12px;background:#dae5eb21;color:#f5f7f8;padding:10px 12px;font:inherit}
+.referenceGuide .refSegmentControls select option{color:#283743}
+.referenceGuide .refSegmentControls .refPositionTime{min-width:3em;text-align:left;direction:ltr;font-variant-numeric:tabular-nums}
+.referenceGuide .refGuideActions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.referenceGuide .refImitate{border:1px solid #d6e4ec89;border-radius:12px;background:#d2e2e837;color:#f8fafb;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;box-shadow:inset 0 1px #fff3}
+.referenceGuide .refImitate:hover{background:#d2e2e859}
+.referenceGuide .refImitate:disabled{opacity:.6;cursor:wait}
+.referenceGuide .refNoTrace{padding:52px 16px;text-align:center;color:#dce5e9}
+.referenceGuide .refGuideAudio{display:block!important;width:100%;margin-top:16px}
+body:not(.night7) .referenceGuide .refChartTitle,body:not(.night7) .referenceGuide .refSegmentControls label{color:#2b4453}
+body:not(.night7) .referenceGuide .refChartTitle span{color:#526777}
+body:not(.night7) .referenceGuide .refSegmentControls select{color:#2d4350;background:#e2ebef;border-color:#b9cbd4}
+body:not(.night7) .referenceGuide .refImitate{color:#2d4654;background:#d4e4eb;border-color:#b3c8d4}
+@media(max-width:600px){.referenceGuide .refPlot.refOverview{height:220px}.referenceGuide .refPlot.refZoom{height:200px}.referenceGuide .refSegmentControls{grid-template-columns:1fr;gap:12px}.referenceGuide .refSegmentControls label:first-child{grid-template-columns:1fr auto}.referenceGuide .refSegmentControls label:first-child input{grid-column:1/-1;grid-row:2}.referenceGuide .refGuideActions button{flex:1 1 100%}.referenceGuide .refChartTitle strong{font-size:.95rem}}
