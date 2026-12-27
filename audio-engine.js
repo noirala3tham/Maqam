@@ -381,7 +381,7 @@ function pitchVotes(frames){
   return {mean,sd,values:Array.from(a,x=>(x-mean)/sd)};
  };
  const base=normalize(scores),trained=normalize(corpus);
- return Float64Array.from(scores,(_,i)=>base.mean+base.sd*(.25*base.values[i]+.75*trained.values[i]));
+ return Float64Array.from(scores,(_,i)=>base.mean+base.sd*(.4*base.values[i]+.6*trained.values[i]));
 }
 function measures(frames){
  const good=frames.filter(Boolean),raw=tones(frames);
