@@ -32,7 +32,7 @@ const log6=(()=>{
   $('plan6').replaceChildren();
   for(const [type,name,n,page] of taskList){
    const btn=document.createElement('button'),count=day.filter(e=>e.type===type&&(type!=='scale'||e.n===e.total)).length;
-   btn.textContent=(count>=n?'✓ ':'')+name+' · '+count+' / '+n;btn.className='mini5';
+   btn.textContent=(count>=n?'تم ':'')+name+' · '+count+' / '+n;btn.className='mini5';
    btn.onclick=()=>{$('day6').close();switchTo(page);if(page==='ladder'){$('drill6').value='up';ladder6.reset()}};$('plan6').append(btn);
   }
   const sc=recent.filter(e=>e.type==='scale'),weak=sc.slice(0,8).filter(e=>e.weak>0);
@@ -44,7 +44,7 @@ const log6=(()=>{
    $('metric6').append(text);
   }
   $('past6').replaceChildren();
-  for(const x of recent.slice(0,9)){const p=document.createElement('p');p.textContent=new Date(x.at).toLocaleDateString('ar-EG')+' · '+(x.type==='voice'?'محاكاة تلاوة':x.type==='ear'?'اختبار سمع '+(x.n?'✓':'· راجع السؤال'):s6List[x.m].name+' · '+x.n+' من '+x.total+' درجات');$('past6').append(p)}
+  for(const x of recent.slice(0,9)){const p=document.createElement('p');p.textContent=new Date(x.at).toLocaleDateString('ar-EG')+' · '+(x.type==='voice'?'محاكاة تلاوة':x.type==='ear'?'اختبار سمع '+(x.n?'تم':'· راجع السؤال'):s6List[x.m].name+' · '+x.n+' من '+x.total+' درجات');$('past6').append(p)}
   $('day6').showModal();
  }
  $('openDay6').onclick=()=>{ladder6.stop();show()};
@@ -176,7 +176,7 @@ function renderRibbon9(lesson){
   if(voice){const col=voice.ok?teal:bad;draw(X,Y,X,y(voice.n),col,2);dot(X,y(voice.n),8,'white');dot(X,y(voice.n),6,col)}
  }
  const next=seq[pos+1],delta=next==null?null:notes[next]-notes[seq[pos]];
- $(lesson?'lessonNext9':'next9').textContent=done?'✓ اكتمل المسار':delta==null?'ثبّت الدرجة الأخيرة':(delta>0?'التالي ↗ اصعد ':delta<0?'التالي ↘ انزل ':'التالي · اثبت ')+(delta?Math.abs(delta)+' سنت':'');
+ $(lesson?'lessonNext9':'next9').textContent=done?'اكتمل المسار':delta==null?'ثبّت الدرجة الأخيرة':(delta>0?'التالي  اصعد ':delta<0?'التالي  انزل ':'التالي · اثبت ')+(delta?Math.abs(delta)+' سنت':'');
 }
 function followLine9(v,a){
  if(v.exam||v.cal)return;
@@ -212,7 +212,7 @@ function linkLesson9(){
  $('levels9').replaceChildren();
  for(const [name,drill] of [['الصعود','up'],['النزول','down'],['التموّج','turn'],['القفلة','end'],['الذاكرة','exam']]){
   const done=log6.data.events.some(x=>x.type==='scale'&&x.m===n&&x.drill===drill&&x.n===x.total);
-  const b=document.createElement('button');b.className='mini5';b.textContent=(done?'✓ ':'')+name;
+  const b=document.createElement('button');b.className='mini5';b.textContent=(done?'تم ':'')+name;
   b.onclick=()=>{if(!mic){if(drill==='exam')bottom9('ladder');$('drill6').value=drill;reset();$('lmain9').scrollIntoView({block:'start'})}};$('levels9').append(b);
  }
 }
@@ -273,7 +273,7 @@ $('toScale9').innerHTML=scaleOpts13();$('toScale9').value='1';$('toScale9').onch
    log6.log('scale',v.pos,v.seq.length,+$('modeL6').value,v.misses[weak]>6?weak:0,{hadMiss:v.misses[weak]>6,drill:kind()});linkLesson9();
    if(summary){
     const tip=v.misses[weak]>6?'راجع '+(kind()==='quarter'?'النغمة '+(weak+1):scaleName6[weak])+' ببطء. '+(v.high>v.low*1.6?'تميل إلى الارتفاع عن الهدف.':v.low>v.high*1.6?'تميل إلى الانخفاض عن الهدف.':''):'أعد الجملة بطبقة مريحة.';
-    message(v.pos===v.seq.length?'✓ أكملت التمرين':'ثبّتَّ '+v.pos+' من '+v.seq.length,tip,v.pos===v.seq.length?'on6':'');
+    message(v.pos===v.seq.length?'أكملت التمرين':'ثبّتَّ '+v.pos+' من '+v.seq.length,tip,v.pos===v.seq.length?'on6':'');
    }
   }else if(summary)message('توقّف التمرين','لم يُلتقط صوت مستقر كافٍ.');
  }
@@ -332,7 +332,7 @@ $('toScale9').innerHTML=scaleOpts13();$('toScale9').value='1';$('toScale9').onch
     if(now-lastMsg>95||ans?.passed){
      lastMsg=now;
      if(v.exam)message('ردّد من الذاكرة','تقدّم درجة في كل مرة. يمكنك إنهاء الاختبار متى شئت.');
-     else if(ans?.passed)message('✓ أحسنت',v.seq[v.pos]>v.seq[v.pos-1]?'اصعد إلى الدرجة التالية':'انزل إلى الدرجة التالية','on6');
+     else if(ans?.passed)message('أحسنت',v.seq[v.pos]>v.seq[v.pos-1]?'اصعد إلى الدرجة التالية':'انزل إلى الدرجة التالية','on6');
      else if(!ans)message('دورك الآن','ردّد النغمة المضيئة أو اضغط «اسمع الدرجة المطلوبة».');
      else message(direction6(ans.diff,v.tol),Math.round(asHz(ans.pitch))+' هرتز · '+(ans.ok?'ثبات '+Math.round(100*ans.progress)+'٪':'الفرق '+Math.round(Math.abs(ans.diff))+' سنت'),ans.ok?'on6':'off6');
     }
@@ -435,7 +435,7 @@ function expanded6(r,frames){
  const text=(user?'قرارك المختار':Number.isFinite(r?.root)?'القرار المقدّر':'قرار مفترض من آخر نغمة مستقرة')+' نحو '+Math.round(asHz(root))+' هرتز. ';
  const notes=choices.map(c=>Math.round(asHz(c))).join('، ');
  const different=r?.out&&near.length&&!near.some(q=>q.l.id===lessons[r.out[0].id]?.ref);
- info.textContent=(different?'اختلفت نتيجة الفواصل عن ترجيح النموذج. راجع القرار والقفلة قبل اعتماد أيّ منهما. ':'')+text+(near.length?'توافقت '+near[0].hit+' من '+choices.length+' درجات مع السلم الأقرب. اضغط الاسم لتجربته.':'لم أجد تقاربًا كافيًا مع السلالم بهذا القرار.')+' التردّدات المرصودة بالهرتز — '+notes+'.';
+ info.textContent=(different?'اختلفت نتيجة الفواصل عن ترجيح الكاشف. راجع القرار والقفلة قبل اعتماد أيّ منهما. ':'')+text+(near.length?'توافقت '+near[0].hit+' من '+choices.length+' درجات مع السلم الأقرب. اضغط الاسم لتجربته.':'لم أجد تقاربًا كافيًا مع السلالم بهذا القرار.')+' التردّدات المرصودة بالهرتز — '+notes+'.';
  for(const q of near.slice(0,5)){
   const b=document.createElement('button');b.className='mini5';
   b.textContent=q.l.name;b.onclick=()=>ladder6.open(s6List.indexOf(q.l));buttons.append(b);
