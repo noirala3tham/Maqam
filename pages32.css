@@ -309,3 +309,50 @@ body:not(.night7) dialog :is(.recordingRow20,.textCard23,.workbox){
 #maqamUpdateNotice button:first-of-type{background:#e3cdab;color:#24302c;border-color:#e3cdab;font-weight:700}
 #examples27 #exampleCount27{min-height:28px;color:var(--page-muted)!important}
 @media(max-width:530px){#maqamUpdateNotice{bottom:calc(76px + env(safe-area-inset-bottom));padding:12px 16px}}
+
+/* Contrast audit: lesson navigation and detector headings on both themes. */
+body.night7 #detect :is(#headline,h2,summary){
+ color:#f7f4eb!important;
+}
+body:not(.night7) #detect #caption{color:#67563f!important}
+body.night7 #learn .routePane h2,
+body.night7 #learn :is(#map9,#basicsBtn,#previous),
+body.night7 #learn :is(.contextLinks19 summary,details.more summary,.adjust label){
+ color:#f7f4eb!important;
+}
+body.night7 #learn :is(#academies9,#map9,#basicsBtn,#openL6){
+ background:#ffffff18!important;border-color:#ffffff4f!important;color:#f7f4eb!important;
+}
+body.night7 #learn #lessonList button:not([aria-current]){
+ background:#ffffff12!important;
+}
+#learn #lessonList button b{color:var(--page-ink)!important}
+body.night7 #learn #lessonList button[aria-current] b{color:#25302c!important}
+body:not(.night7) #learn #lessonList button[aria-current] b{color:#fffdf8!important}
+@media(max-width:360px){
+ #learn .routePane{padding:16px!important}
+ #learn #lessonList button{min-width:116px;padding:8px 12px}
+ #learn .routePane .row7{gap:8px}
+ #learn .routePane .row7 button{min-height:44px;max-width:100%}
+}
+
+body.night7 :is(#detect,#learn){
+ background:linear-gradient(145deg,#283330f2,#202a29f6)!important;
+ color:#f7f4eb!important;border-color:#ffffff3d!important;
+ --ink:#f7f4eb;--deep:#f7f4eb;--muted:#cbd0c9;--emerald:#e2c99d;
+}
+body.night7 #learn .routePane{
+ background:linear-gradient(145deg,#ffffff16,#ffffff08)!important;
+ border-color:#ffffff36!important;
+}
+body.night7 #studio .sTop .mini5,
+body.night7 #studio .contextLinks19{
+ background:#ffffff16!important;color:#f7f4eb!important;border-color:#ffffff3c!important;
+}
+body.night7 #detect .monitor{
+ background:radial-gradient(circle at 50% 38%,#b3b6a736,transparent 64%),linear-gradient(145deg,#ffffff15,#ffffff07)!important;
+}
+
+#learn .okDot{font-size:.7rem!important;font-weight:700}
+#studio .legend10 span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:#d3bc91;vertical-align:middle}
+#studio .legend10 span:nth-child(2):before{background:#90a8a2}
