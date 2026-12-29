@@ -9,7 +9,7 @@ async function dashboard7(){remember9();
  const d=log6.data,day=d.events.filter(x=>new Date(x.at).toDateString()===new Date().toDateString());
  for(const [id,kind,total] of [['a7','scale',1],['b7','ear',3],['c7','voice',2]]){
   const count=day.filter(x=>x.type===kind&&(kind!=='scale'||x.n===x.total)).length;
-  $(id).textContent=(count>=total?'✓ اكتمل':'المنجز')+'  '+Math.min(total,count)+' من '+total;
+  $(id).textContent=(count>=total?'اكتمل':'المنجز')+'  '+Math.min(total,count)+' من '+total;
   $(id).style.setProperty('--pct7',Math.min(100,count/total*100)+'%');
  }
  $('ladText7').textContent=s6List[d.mode].name+' · ابدأ من '+d.base+' هرتز';
@@ -52,7 +52,7 @@ function routine9(){
  $('daily9').replaceChildren();
  for(const [label,type,goal,action] of tasks){
   const n=today.filter(x=>x.type===type&&(type!=='scale'||x.n===x.total)).length;
-  const b=document.createElement('button');b.className='mini5';b.textContent=label+' · '+(n>=goal?'✓':n+' / '+goal);b.onclick=action;$('daily9').append(b);
+  const b=document.createElement('button');b.className='mini5';b.textContent=label+' · '+(n>=goal?'تم':n+' / '+goal);b.onclick=action;$('daily9').append(b);
  }
  const since=new Date();since.setHours(0,0,0,0);since.setDate(since.getDate()-6);
  const week=events.filter(x=>x.at>=+since),count=new Set(week.filter(x=>x.type==='scale'&&x.n===x.total&&x.total>=8).map(x=>x.m)).size;
