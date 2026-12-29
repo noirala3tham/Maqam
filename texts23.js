@@ -1,7 +1,7 @@
 'use strict';
 window.texts23=(()=>{
  const $id=id=>document.getElementById(id),kinds={poem:'قصيدة',prayer:'ابتهال',nasheed:'نشيد',muwashah:'موشح'};
- let current=null,lines=[],selected=new Set(),editId=null,openToken=0;
+ let current=null,lines=[],selected=new Set(),editId=null,openToken=0,renderToken=0;
  const clean=s=>String(s||'').trim().replace(/\s+/g,' ');
  const maqam=id=>s6List.find(x=>x.id===id)?.name||'لم يحدَّد المقام بعد';
  const parse=s=>String(s).replace(/\r/g,'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
@@ -11,10 +11,11 @@ window.texts23=(()=>{
   current=null;$id('textBrowse23').hidden=false;$id('textChoose23').hidden=true;render();
  }
  async function render(){
-  const root=$id('textList23'),kind=$id('kindFilter23').value,query=clean($id('searchText23').value).toLocaleLowerCase('ar');
+  const ticket=++renderToken,root=$id('textList23'),kind=$id('kindFilter23').value,query=clean($id('searchText23').value).toLocaleLowerCase('ar');
   root.replaceChildren();status('textListStatus23','');
   try{
    const list=(await items()).filter(x=>(kind==='all'||x.kind===kind)&&(!query||(x.name+' '+maqam(x.maqamId)).toLocaleLowerCase('ar').includes(query)));
+   if(ticket!==renderToken)return;
    if(!list.length){status('textListStatus23',query||kind!=='all'?'لا توجد نصوص مطابقة.':'مكتبتك النصية فارغة. اضغط «أضف نصًا» لتضع قصيدة أو ابتهالًا أو نشيدًا.');return}
    status('textListStatus23',list.length+' نصًا محفوظًا على هذا الجهاز.');
    for(const item of list){
@@ -29,7 +30,7 @@ window.texts23=(()=>{
     const deleteButton=document.createElement('button');deleteButton.type='button';deleteButton.className='remove5';deleteButton.textContent='حذف';deleteButton.setAttribute('aria-label','حذف '+item.name);deleteButton.onclick=()=>removeText(item);
     actions.append(editButton,deleteButton);card.append(openButton,actions);root.append(card);
    }
-  }catch{status('textListStatus23','تعذّر فتح النصوص المحفوظة في هذا المتصفح.')}
+  }catch{if(ticket===renderToken)status('textListStatus23','تعذّر فتح النصوص المحفوظة في هذا المتصفح.')}
  }
  async function open(item){
   const ticket=++openToken;status('textChooseStatus23','');
