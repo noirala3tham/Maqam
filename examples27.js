@@ -5,6 +5,7 @@ const browse=$('exampleBrowse27'),grid=$('exampleGrid27'),detail=$('exampleDetai
 const sel=$('exampleMaqam27'),search=$('exampleSearch27'),list=$('exampleList27'),more=$('exampleMore27'),audio=$('exampleAudio27'),count=$('exampleCount27'),now=$('exampleNow27'),status=$('exampleStatus27');
 let limit=24,filtered=[],current=null,lessonKey='';
 sel.innerHTML=Object.entries(names).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('');
+const normalize=s=>String(s||'').normalize('NFKC').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLocaleLowerCase('ar');
 const fmt=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
 function stopAudio(){audio.pause();audio.removeAttribute('src');current=null;now.textContent='اختر تلاوة من القائمة';status.textContent=''}
 function showGrid(){stopAudio();window.referenceGuide?.stop();detail.hidden=true;browse.hidden=false;grid.replaceChildren();
@@ -18,7 +19,7 @@ function showGrid(){stopAudio();window.referenceGuide?.stop();detail.hidden=true
   button.append(heading,sub,arrow);button.onclick=()=>choose(key);grid.append(button);
  }}
 function choose(key){if(!names[key])return showGrid();stopAudio();browse.hidden=true;detail.hidden=false;sel.value=key;title.textContent='مقام '+names[key];search.value='';limit=24;render();window.referenceGuide?.library(key)}
-function render(){filtered=data.filter(x=>x.maqam===sel.value&&(!search.value||x.title.includes(search.value.trim())));count.textContent=filtered.length+' تلاوة مصنّفة';list.replaceChildren();
+function render(){filtered=data.filter(x=>x.maqam===sel.value&&(!search.value||normalize(x.title).includes(normalize(search.value.trim()))));count.textContent=filtered.length?filtered.length+' تلاوة مصنّفة':(search.value.trim()?'لا توجد تلاوات تطابق البحث. جرّب اسمًا أقصر.':'لا توجد تلاوات في هذا المقام.');list.replaceChildren();
  filtered.slice(0,limit).forEach((x,i)=>{const row=document.createElement('button');row.type='button';row.className='exampleRow27'+(current?.id===x.id?' selected':'');row.innerHTML='<span class="exampleIndex27">'+String(i+1).padStart(2,'0')+'</span><span class="exampleTitle27"></span><small>'+fmt(x.bytes)+'</small><span aria-hidden="true">▶</span>';row.querySelector('.exampleTitle27').textContent=x.title;row.onclick=()=>play(x);list.append(row)});more.hidden=filtered.length<=limit}
 function play(x){current=x;audio.src='./audio/'+encodeURIComponent(x.id)+'.mp3';now.textContent=x.title+' · '+names[x.maqam];status.textContent='جارِ تحميل التلاوة…';window.referenceGuide?.library(x.maqam,x);audio.play().then(()=>status.textContent='').catch(()=>status.textContent='اضغط تشغيل من المشغّل. إذا لم يفتح الملف، تحقق من اتصالك.');render()}
 function open(key){document.querySelector('header nav [data-page="examples27"]')?.click();if(names[key])choose(key);else showGrid()}
