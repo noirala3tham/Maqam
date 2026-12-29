@@ -368,3 +368,35 @@ body.night7 #detect #choose{
 body.night7 #learn .contextLinks19 summary{
  background:#ffffff11!important;color:#f7f4eb!important;border:1px solid #ffffff35!important;
 }
+
+/* Secondary routes: readable surfaces on narrow phones. */
+body.night7 :is(#training,#guide){
+ background:linear-gradient(145deg,#283330f2,#202a29f6)!important;
+ color:#f7f4eb!important;border-color:#ffffff3d!important;
+ --ink:#f7f4eb;--deep:#f7f4eb;--muted:#cbd0c9;--emerald:#e2c99d;
+}
+body.night7 :is(#training,#guide) :is(h1,h2,h3,summary,label){
+ color:#f7f4eb!important;
+}
+body.night7 #training :is(.greenText,#points){color:#e2c99d!important}
+body.night7 #training #restart{
+ color:#f7f4eb!important;background:#ffffff18!important;border-color:#ffffff4a!important;
+}
+body.night7 #training #question{color:#25302c!important}
+body.night7 #guide #directory :is(small,.openArrow){color:#cbd0c9!important}
+body.night7 #ladder .lcontrols6{
+ background:linear-gradient(145deg,#ffffff18,#ffffff09)!important;
+ border-color:#ffffff3b!important;
+}
+@media(max-width:530px){
+ #ladder .lcontrols6{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ #ladder .lcontrols6>*{grid-column:1/-1;min-width:0;max-width:100%}
+ #ladder .lcontrols6 :is(label,button,select){min-width:0;max-width:100%}
+ #ladder .lcontrols6 label,#ladder .lcontrols6 button{width:100%}
+ #ladder .lcontrols6 #cal6{min-height:48px}
+ #coach8 .reports8{grid-template-columns:minmax(0,1fr)!important}
+ #coach8 .reports8 section{min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+}
+@media(max-width:360px){
+ #ladder .lcontrols6 .two6{grid-template-columns:minmax(0,1fr)!important}
+}
