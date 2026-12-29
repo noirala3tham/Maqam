@@ -108,7 +108,7 @@ window.textReciter25=(()=>{
    row.append(name,percent,bar);root.append(row);
   });
   const name=r.out?.length?modes[r.out[0].id].name:null;
-  set('practiceVerdict25',!name?'النتيجة غير محسومة؛ البدائل المعروضة للمقارنة فقط.':r.weak||r.mixed||r.conflict?'الأقرب '+name+'، لكن الترجيح غير محسوم. قارن السماع وأعد جملة أوضح.':'الأقرب من صوتك '+name+'. هذا ترجيح آلي ولا يثبت إتقان مقام الأداء المختار.');
+  set('practiceVerdict25',!name?'النتيجة غير محسومة؛ البدائل المعروضة للمقارنة فقط.':r.weak||r.mixed||r.conflict?'الأقرب '+name+'، لكن الترجيح غير محسوم. قارن السماع وأعد جملة أوضح.':'الأقرب من صوتك '+name+'. هذا ترجيح صوتي ولا يثبت إتقان مقام الأداء المختار.');
  }
  function tick(s){
   if(session!==s||s.finishing)return;
