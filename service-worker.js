@@ -1,17 +1,19 @@
 'use strict';
-const version='maqam59-all-pages-20261228',base=self.registration.scope,prefix='maqam-shell-'+base+'-',key=prefix+version;
-const files=["academy.js?v=20261228-v2","app.js?v=20261226-glass2","user-model.js?v=20261225-expertphrases","detector-model-v2.js?v=20261228-v2","audio-engine.js?v=20261228-v2","axis10.js?v=20261226-serene","coach.js","comparison.js","index.html","install.js","manifest.webmanifest?v=20261226-serene","melody.js","lame.min.js","mp3-save18.js","recordings20.js","scales.js","shell11.js","storage.js","studio.js?v=20261227-full-contour","style11.css?v=20261226-serene","ui28.css?v=20261226-serene","glass29.css?v=20261226-serene","identity30.css?v=20261227-full-contour","design31.css?v=20261228-ambient1","pages32.css?v=20261228-allpages1","icon30.svg?v=20261226-serene","assets/GE-SS-Two-Bold.otf","styles.css?v=20261226-serene","tracker.js","training.js?v=20261228-consensus","text-reciter25.js?v=20261226-serene","texts23.js","examples27-data.js","learning-references.js","reference-guide.js?v=20261227-full-contour3","examples27.js?v=20261227-full-contour"];
+const version='maqam60-audit-20261229',base=self.registration.scope,prefix='maqam-shell-'+base+'-',key=prefix+version;
+const files=["academy.js?v=20261229-audit","app.js?v=20261226-glass2","user-model.js?v=20261225-expertphrases","detector-model-v2.js?v=20261228-v2","audio-engine.js?v=20261228-v2","axis10.js?v=20261226-serene","coach.js","comparison.js","index.html","install.js?v=20261229-audit","manifest.webmanifest?v=20261226-serene","melody.js","lame.min.js","mp3-save18.js","recordings20.js","scales.js","shell11.js","storage.js","studio.js?v=20261227-full-contour","style11.css?v=20261226-serene","ui28.css?v=20261226-serene","glass29.css?v=20261226-serene","identity30.css?v=20261227-full-contour","design31.css?v=20261228-ambient1","pages32.css?v=20261229-audit","icon30.svg?v=20261226-serene","icon192.png","icon512.png","assets/GE-SS-Two-Bold.otf","styles.css?v=20261226-serene","tracker.js","training.js?v=20261228-consensus","text-reciter25.js?v=20261226-serene","texts23.js","examples27-data.js","learning-references.js","reference-guide.js?v=20261229-audit","examples27.js?v=20261229-audit"];
 const shell=new Set(files.map(f=>new URL(f,base).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(key);
- await Promise.allSettled([...shell].map(url=>cache.add(new Request(url,{cache:'reload'}))));
+ await cache.addAll([...shell].map(url=>new Request(url,{cache:'reload'})));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==key)await caches.delete(k);
+ const old=(await caches.keys()).filter(k=>k.startsWith(prefix)&&k!==key);
+ for(const k of old)await caches.delete(k);
  await self.clients.claim();
- const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
- for(const client of windows)if(client.url.startsWith(base))try{await client.navigate(client.url)}catch{}
+ if(old.length){const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  for(const client of windows)if(client.url.startsWith(base))client.postMessage({type:'MAQAM_UPDATE_READY'});
+ }
 })()));
 self.addEventListener('fetch',event=>{
  const req=event.request;
