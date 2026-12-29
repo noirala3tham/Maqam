@@ -400,3 +400,14 @@ body.night7 #ladder .lcontrols6{
 @media(max-width:360px){
  #ladder .lcontrols6 .two6{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* Override the legacy dark-theme text rule that darkened these page headings. */
+body.night7 #guide.paper #guideHead,
+body.night7 #training.paper #trainingHead,
+body.night7 #training.paper #quizBank6 summary,
+body.night7 #training.paper .examOpt label,
+body.night7 #guide.paper .directoryHead label{
+ color:#f7f4eb!important;
+}
+body.night7 #training.paper #question,
+body.night7 #training.paper #question span{color:#25302c!important}
