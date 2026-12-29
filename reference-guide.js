@@ -113,7 +113,5 @@ async function build(host,key,sample){
  draw();
 }
 window.referenceGuide={lesson:id=>build(document.getElementById('lessonReferenceGuide'),keys[id]),library:(key,sample)=>build(document.getElementById('libraryReferenceGuide'),key,sample),stop};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',stop);
-window.referenceGuide.lesson(typeof chosen==='number'?chosen:0);
 })();
