@@ -108,7 +108,7 @@ async function renderText6(el,s,a,b){
   for(let k=a;k<=b;k++){const span=document.createElement('span');span.textContent=v.lines[k-1]+' ﴿'+k.toLocaleString('ar-EG')+'﴾ ';span.dataset.ayah=k;el.append(span)}
   const small=document.createElement('small');small.textContent='النص العثماني من '+v.source;el.append(small);
  }else{
-  const link=document.createElement('a');link.href='https://quran.com/'+s+'/'+a;link.rel='noreferrer';link.target='_blank';link.textContent='تعذّر جلب النص. اقرأ على Quran.com ↗';el.append(link);
+  const link=document.createElement('a');link.href='https://quran.com/'+s+'/'+a;link.rel='noreferrer';link.target='_blank';link.textContent='تعذّر جلب النص. اقرأ على Quran.com ';el.append(link);
  }
 }
 function markText6(t){wordMark9(t);
@@ -568,7 +568,7 @@ async function fetchVerse(){
    const panel=$('focus8');panel.hidden=false;
    for(const x of areas){
     const b=document.createElement('button');b.className='mini5';
-    b.textContent=x.t.toFixed(1)+' ث · '+(x.delta>0?'↓ انزل':'↑ اصعد')+' '+Math.round(Math.abs(x.delta))+' سنت';
+    b.textContent=x.t.toFixed(1)+' ث · '+(x.delta>0?' انزل':' اصعد')+' '+Math.round(Math.abs(x.delta))+' سنت';
     b.onclick=()=>{setFocus(x.t);$('hearPair5').onclick()};panel.append(b);
    }
   }
@@ -706,7 +706,7 @@ async function fetchVerse(){
   }
   for(const [ix,row] of wanted.entries()){
    const div=document.createElement('div');div.className='savedRow5';
-   const title=document.createElement('b');title.textContent=parent?'المحاولة '+(wanted.length-ix)+' · '+dateShort(row.at):(row.star?'★ ':'')+row.name+(row.tag?' · '+row.tag:'');
+   const title=document.createElement('b');title.textContent=parent?'المحاولة '+(wanted.length-ix)+' · '+dateShort(row.at):(row.star?'مفضّل · ':'')+row.name+(row.tag?' · '+row.tag:'');
    const sub=document.createElement('span');
    sub.textContent=parent?'الجملة '+rangeName(row.a,row.b)+' · '+(Number.isFinite(row.err)?'فرق معتاد '+row.err+' سنت':'المقارنة غير محسومة'):clock(row.length)+' · '+dateShort(row.at);
    const tools=document.createElement('div');tools.className='sGroup';
@@ -884,7 +884,7 @@ function beginFollow6(v){
    const now=nearby.filter(p=>p.t<=follow.t+.075),future=nearby.filter(p=>p.t>=follow.t+.27);
    const change=middleNumber(future.map(p=>p.c))-middleNumber(now.map(p=>p.c));
    const clear=now.length>=2&&future.length>=3&&nearby.every((p,i)=>!i||p.t-nearby[i-1].t<.14);
-   $('nextMove6').textContent=over?'':clear?(change>82?'بعد لحظة ↗ صعود عند القارئ':change< -82?'بعد لحظة ↘ هبوط عند القارئ':''):'';
+   $('nextMove6').textContent=over?'':clear?(change>82?'بعد لحظة  صعود عند القارئ':change< -82?'بعد لحظة  هبوط عند القارئ':''):'';
   }
   $('liveClock6').textContent=clip(follow.t,0,dur()).toFixed(1)+' / '+dur().toFixed(1)+' s';
   paintTarget6(v);markText6(follow.t);
@@ -926,12 +926,12 @@ tag6.innerHTML='<option value="">دون تصنيف</option>'+s6List.filter(l=>l.
 function showTags6(){
  if(!ref)return;
  tag6.value=ref.tag||'';$('note6').value=ref.note||'';
- $('star6').textContent=ref.star?'★ مفضّلة':'☆ أضف للمفضّلة';$('star6').setAttribute('aria-pressed',String(!!ref.star));
+ $('star6').textContent=ref.star?'مفضّلة':'أضف للمفضّلة';$('star6').setAttribute('aria-pressed',String(!!ref.star));
  $('tagDone6').textContent='';
 }
 $('star6').onclick=async()=>{
  if(!ref)return;clearTimeout(cutTimer);ref.star=!ref.star;
- $('star6').textContent=ref.star?'★ مفضّلة':'☆ أضف للمفضّلة';$('star6').setAttribute('aria-pressed',String(!!ref.star));await store(ref);
+ $('star6').textContent=ref.star?'مفضّلة':'أضف للمفضّلة';$('star6').setAttribute('aria-pressed',String(!!ref.star));await store(ref);
 };
 $('saveTag6').onclick=async()=>{
  if(!ref)return;clearTimeout(cutTimer);ref.tag=tag6.value;ref.note=$('note6').value.trim().slice(0,900);
@@ -1016,7 +1016,7 @@ $('startBank6').onclick=async()=>{
   const choices=randomOrder([row.tag,...randomOrder(names.filter(n=>n!==row.tag)).slice(0,3)]);
   for(const label of choices)$('bankOptions6').append(actionBtn(label,()=>{
    stopSchool();const ok=label===row.tag;
-   node.textContent=(ok?'✓ طابق اختيارك التصنيف. ':'تصنيفك المحفوظ هو '+row.tag+'. ')+row.name;
+   node.textContent=(ok?'تم طابق اختيارك التصنيف. ':'تصنيفك المحفوظ هو '+row.tag+'. ')+row.name;
    for(const btn of $('bankOptions6').children){btn.disabled=true;if(btn.textContent===row.tag)btn.style.background='#d1dbe3'}
    log6.log('ear',ok?1:0);
   },'mini5'));
@@ -1088,7 +1088,7 @@ async function demo7(){
  else{const pcm=sample7(R);await useNew(wav5(pcm,R),pcm,'تمرين صوتي · صعود وقفلة','practice:scale7')}
  if(tab==='studio'&&ref?.source==='practice:scale7'){
   setCut(0,ref.length);$(guided9?'masterPanel9':'targetBox6').scrollIntoView({block:'center'});
-  say(guided9?'مسار توضيحي بنغمات مولّدة، من دون تلاوة.':'مثال بنغمات مولّدة للتدريب. اضغط «النغمة وحدها» ثم جرّب الترديد.');
+  say(guided9?'مسار توضيحي بنغمات توضيحية، من دون تلاوة.':'مثال بنغمات توضيحية للتدريب. اضغط «النغمة وحدها» ثم جرّب الترديد.');
  }
 }
 
@@ -1112,12 +1112,12 @@ const radio8=(()=>{
    const s=j+1,k=key(reader,s),isStar=store.favs.includes(k),saved=off.has(k);
    if(q&&!digits(title).includes(q)&&Number(q)!==s||kind==='stars8'&&!isStar||kind==='saved8'&&!saved)continue;
    const btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-pressed',String(sura===s));
-   btn.innerHTML='<i>'+pad3(s)+'</i><b>'+title+'</b><small>'+(isStar?'★ ':'')+(saved?'✓ ': '')+lengths[j]+(lengths[j]>=3&&lengths[j]<=10?' آيات':' آية')+'</small><svg><use href="#play"/></svg>';
+   btn.innerHTML='<i>'+pad3(s)+'</i><b>'+title+'</b><small>'+(isStar?'مفضّل · ':'')+(saved?'تم ': '')+lengths[j]+(lengths[j]>=3&&lengths[j]<=10?' آيات':' آية')+'</small><svg><use href="#play"/></svg>';
    btn.onclick=()=>{change(reader,s);play();$('track8').scrollIntoView({block:'nearest'})};list.append(btn);n++;
   }
   $('number8').textContent=n?n+' من 114 سورة':kind==='stars8'?'لا توجد مفضّلات لهذا القارئ.':kind==='saved8'?'لا توجد سور محفوظة لهذا القارئ.':'لم نجد سورة بهذا الاسم.';
   $('track8').textContent='سورة '+surahs[sura-1];$('sub8').textContent=readers[reader][0];
-  $('fav8').textContent=fav()?'★ في المفضّلة':'☆ المفضّلة';
+  $('fav8').textContent=fav()?'في المفضّلة':'المفضّلة';
   $('offline8').textContent=download?'إلغاء الحفظ':off.has(id())?'إزالة النسخة المحلية':'حفظ للاستماع دون إنترنت';
   $('source8').href=reader===2?'https://way2quran.com/ar/reciters/ahmed-bin-talib-hamid/hafs-an-asim':'https://www.mp3quran.net/ar/'+site6[reader];
   $('verses8').textContent=reader===2?'التدريب بالتوقيت':'اختيار آيات';
@@ -1438,17 +1438,17 @@ function paintMaster9(reset=false){
  for(const [i,a] of phases9.entries()){
   const b=document.createElement('button'),done=i<6?!!(d.bits&(1<<i)):d.done;
   b.type='button';b.setAttribute('aria-pressed',String(i===step9));b.className=done?'passed9':'';
-  b.innerHTML='<i>'+(done?'✓':i+1)+'</i><span>'+a[0]+'</span>';b.title=a[1];
+  b.innerHTML='<i>'+(done?'تم':i+1)+'</i><span>'+a[0]+'</span>';b.title=a[1];
   b.onclick=()=>{if(loading||mic5)return;stopSound();step9=i;$('noteMaster9').textContent='';paintMaster9()};flow.append(b);
  }
- $('task9').textContent=step9===7&&d.done?'✓ اجتزت الجملة':data[1];$('guide9').textContent=data[2];
+ $('task9').textContent=step9===7&&d.done?'اجتزت الجملة':data[1];$('guide9').textContent=data[2];
  const hasNext=canAdvance9();
  $('nextMaster9').hidden=!d.done||step9<6||!hasNext;$('skip9').hidden=!hasNext;
  $('retryMaster9').hidden=step9!==6;
  const btn=$('goMaster9');
  icon(btn,step9>=2&&step9<=5?'mic':'play');
  btn.querySelector('span').textContent=step9===6?(match?.line?'اسمع الفرق':'ارجع للاختبار'):data[3];
- if(step9===7)$('guide9').textContent=d.done?'أفضل نتيجة في اختبار الذاكرة '+d.best+'٪ من نقاط النغمة ضمن الهامش. '+(hasNext?'تابع إلى الجزء التالي.':'انتهت الأجزاء المتاحة لهذا التسجيل.'):'أكمل الخطوات التي لم تحمل علامة ✓ ثم اجتز اختبار الذاكرة.';
+ if(step9===7)$('guide9').textContent=d.done?'أفضل نتيجة في اختبار الذاكرة '+d.best+'٪ من نقاط النغمة ضمن الهامش. '+(hasNext?'تابع إلى الجزء التالي.':'انتهت الأجزاء المتاحة لهذا التسجيل.'):'أكمل الخطوات التي لم تحمل علامة الإتمام ثم اجتز اختبار الذاكرة.';
 }
 function canAdvance9(){
  return pieces.some(p=>p[1]>ref.b+.3&&p[0]>=ref.b-.25)||ref.b<ref.length-1.5||!!(ref.verses&&Number.isInteger(ref.verses.reader)&&ref.verses.b<lengths[ref.verses.s-1]);
@@ -1709,7 +1709,7 @@ async function library10(){
  const refs=items.filter(x=>x.type==='ref').sort((a,b)=>b.at-a.at);
  if(!refs.length){const p=document.createElement('p');p.className='empty10';p.textContent='لا توجد تسجيلات محفوظة بعد. أضف تلاوة أو أنشودة، أو اختر قارئًا.';list.append(p)}
  for(const row of refs){
-  const b=document.createElement('button');b.className='learnCard10';const info=document.createElement('div'),name=document.createElement('b'),time=document.createElement('small');name.textContent=row.name;time.textContent=clock(row.length)+' · على هذا الجهاز';info.append(name,time);b.append(info,document.createTextNode('←'));b.onclick=()=>loadRow(row);list.append(b);
+  const b=document.createElement('button');b.className='learnCard10';const info=document.createElement('div'),name=document.createElement('b'),time=document.createElement('small');name.textContent=row.name;time.textContent=clock(row.length)+' · على هذا الجهاز';info.append(name,time);b.append(info,document.createTextNode(''));b.onclick=()=>loadRow(row);list.append(b);
  }
 }
 window.addEventListener('resize',paintFull10);
