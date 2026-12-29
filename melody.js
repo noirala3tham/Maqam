@@ -28,7 +28,7 @@ function sample7(sr){
  }
  return melody7(pts,7.5,sr);
 }
-const labels7={up:'↗ صعود',down:'↘ هبوط',hold:'ثبات',turn:'تموّج',rest:'فاصل صوتي',end:'نهاية الجملة'};
+const labels7={up:' صعود',down:' هبوط',hold:'ثبات',turn:'تموّج',rest:'فاصل صوتي',end:'نهاية الجملة'};
 function gestures7(pts,len){
  const out=[];
  function add(type,a,b,delta=0){out.push({type,a:Math.max(0,a),b:Math.min(len,b),delta:Math.round(delta)})}
