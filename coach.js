@@ -53,7 +53,7 @@ const judge8=(()=>{
  };
  function show(r,frames){
   $('judge8').hidden=false;$('label8').value='';$('savedNote8').textContent='';
-  $('consensus8').textContent=r.votes?'عدد الأجزاء المتداخلة الموافقة لترجيح المقطع الكامل هو '+r.support+' من '+r.votes.length+'. '+(r.conflict?'تباينت النتائج، استمع لجملة أقصر.':'هذا اختبار ثبات، ولا يمثّل نسبة دقّة.'):(r.ml?'يقارن النموذج ثماني عائلات مقامية. استخدم جملة أطول لمراجعة ثبات الترجيح.':'راجع النغمات والقرار قبل اختيار اسم المقام.');
+  $('consensus8').textContent=r.votes?'عدد الأجزاء المتداخلة الموافقة لترجيح المقطع الكامل هو '+r.support+' من '+r.votes.length+'. '+(r.conflict?'تباينت النتائج، استمع لجملة أقصر.':'هذا اختبار ثبات، ولا يمثّل نسبة دقّة.'):(r.ml?'يقارن الكاشف ثماني عائلات مقامية. استخدم جملة أطول لمراجعة ثبات الترجيح.':'راجع النغمات والقرار قبل اختيار اسم المقام.');
   vec=ready(frames);$('save8').disabled=!vec;paint();
  }
  return {show,stop(){round++}};
@@ -98,13 +98,13 @@ async function coach8(){routine9();
  add(latest?'كرّر جملتك الأخيرة':'اختر تلاوة قصيرة',latest?'قارن محاولتين لنفس الجملة مع الحفاظ على طبقة مريحة.':'اختر القارئ والسورة، ثم ابدأ بمحاكاة جملة قصيرة.','ابدأ المحاكاة',latest?resume:()=>switchTo('listen8'));
  add('ثلاثة أسئلة سمعية','ميّز مسار كل مقام بالسماع.','ابدأ الاختبار',()=>switchTo('training'));
  const first=tasks[0];$('why8').textContent=e.length?'التدريب المقترح الآن':'أول خطوة في تدريبك';$('advice8').textContent=first.head;$('coachNote8').textContent=first.note;$('go8').textContent=first.action;$('go8').onclick=first.run;
- for(const t of tasks.slice(1,4)){const b=document.createElement('button');b.textContent=t.head+' ←';b.onclick=t.run;$('work8').append(b)}
+ for(const t of tasks.slice(1,4)){const b=document.createElement('button');b.textContent=t.head+' ';b.onclick=t.run;$('work8').append(b)}
  if(!latest){$('trend8').textContent='سجّل محاولة في المحاكاة. بعد المقارنة ستظهر هنا نتائج الجملة وتاريخها.';return}
  const info=document.createElement('p'),d=group.length>1?group[1].err-latest.err:null;
  info.textContent=latest.name+' · '+clock(latest.a)+' – '+clock(latest.b)+' · '+(d===null?'كرّر هذا الجزء لقياس التغيّر.':!d?'الفرق مماثل للمحاولة السابقة.':(d>0?'انخفض الفرق بمقدار ':'زاد الفرق بمقدار ')+Math.abs(d)+' سنت عن المحاولة السابقة.');
  $('trend8').append(info);
  for(const row of group.slice(0,6)){
-  const b=document.createElement('button'),text=document.createElement('span'),result=document.createElement('b');text.textContent=new Date(row.at).toLocaleString('ar',{dateStyle:'short',timeStyle:'short'});result.textContent=row.err+' سنت ←';b.append(text,result);b.onclick=()=>{switchTo('studio');studio5.resume7(row)};$('trend8').append(b);
+  const b=document.createElement('button'),text=document.createElement('span'),result=document.createElement('b');text.textContent=new Date(row.at).toLocaleString('ar',{dateStyle:'short',timeStyle:'short'});result.textContent=row.err+' سنت ';b.append(text,result);b.onclick=()=>{switchTo('studio');studio5.resume7(row)};$('trend8').append(b);
  }
 }
 $('history8').onclick=log6.show;
