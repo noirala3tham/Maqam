@@ -727,7 +727,7 @@ function curve(notes,color,labels=false){
 }
 function drawCompare(){
  $('rival').innerHTML=optionsFor(chosen);$('rival').value=other;
- $('contrastPlot').innerHTML='<svg aria-label="درجات '+label(chosen)+' بالأخضر ودرجات '+label(other)+' بالبنفسجي" viewBox="0 0 450 165">'+curve(lessons[chosen].notes,'#56728a',true)+curve(lessons[other].notes,'#65849f')+'</svg>';
+ $('contrastPlot').innerHTML='<svg aria-label="درجات '+label(chosen)+' ودرجات '+label(other)+' في مسارين منفصلين" viewBox="0 0 450 165">'+curve(lessons[chosen].notes,'#56728a',true)+curve(lessons[other].notes,'#65849f')+'</svg>';
  $('exampleA').querySelector('span').textContent=label(chosen);$('exampleB').querySelector('span').textContent=label(other);
  $('difference').textContent=compareText(chosen,other);
 }
