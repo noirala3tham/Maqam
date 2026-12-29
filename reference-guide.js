@@ -16,7 +16,7 @@ const cache=new Map();
 let active=null,sequence=0;
 const clock=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-function stop(){if(active){active.audio.pause();active.cleanup();active=null}}
+function stop(){sequence++;if(active){active.audio.pause();active.cleanup();active=null}}
 async function fetchContour(id){
  if(cache.has(id))return cache.get(id);
  const response=await fetch('./audio-contours/'+encodeURIComponent(id)+'.json');
@@ -54,7 +54,7 @@ function motion(points,t){
  return delta>95?'صعود في الطبقة بعد هذا الموضع.':delta< -95?'هبوط في الطبقة بعد هذا الموضع.':'استقرار نسبي للطبقة حول هذا الموضع.';
 }
 async function build(host,key,sample){
- const ticket=++sequence;stop();host.replaceChildren();
+ stop();const ticket=++sequence;host.replaceChildren();
  const item=sample||examples.find(x=>x.maqam===key);
  if(!item){host.hidden=true;return}
  host.hidden=false;
