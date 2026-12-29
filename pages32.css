@@ -356,3 +356,15 @@ body.night7 #detect .monitor{
 #learn .okDot{font-size:.7rem!important;font-weight:700}
 #studio .legend10 span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:#d3bc91;vertical-align:middle}
 #studio .legend10 span:nth-child(2):before{background:#90a8a2}
+
+/* Quiet accent: primary action and disclosures share the sand and graphite palette. */
+body.night7 #detect #start{
+ background:linear-gradient(135deg,#dbc6a1,#b9a17c)!important;color:#25302c!important;
+ border-color:#ecdcc1!important;box-shadow:inset 0 1px #fff7e2a8,0 16px 28px -20px #000b!important;
+}
+body.night7 #detect #choose{
+ background:#ffffff14!important;color:#f7f4eb!important;border-color:#ffffff4a!important;
+}
+body.night7 #learn .contextLinks19 summary{
+ background:#ffffff11!important;color:#f7f4eb!important;border:1px solid #ffffff35!important;
+}
