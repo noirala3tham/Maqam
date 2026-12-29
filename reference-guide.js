@@ -59,7 +59,7 @@ async function build(host,key,sample){
  if(!item){host.hidden=true;return}
  host.hidden=false;
  const card=document.createElement('div');card.className='refCard refFullCard';
- card.innerHTML='<div class="refHead"><h3>استمع وتتبّع التلاوة كاملة</h3><p></p></div><div class="refGuideStatus" role="status">أحمّل مسار التسجيل…</div><div class="refChartBody" hidden><div class="refChartTitle"><strong>التسجيل كاملًا</strong><span class="refDuration"></span></div><div class="refPlot refOverview"></div><div class="refPlotLabels"><span>البداية</span><span>النهاية</span></div><div class="refChartTitle"><strong>تفصيل الجملة المختارة</strong><span class="refWindowTime"></span></div><div class="refPlot refZoom"></div><div class="refSegmentControls"><label>ابدأ من <input class="refPosition" type="range" min="0" step=".5"><span class="refPositionTime"></span></label><label>طول الجملة <select class="refLength"><option value="10">10 ثوانٍ</option><option value="15" selected>15 ثانية</option><option value="25">25 ثانية</option><option value="40">40 ثانية</option></select></label></div><p class="refExplain" role="status"></p><div class="refMaqamCue"><span>دليل الاستماع</span><strong></strong><p></p></div><div class="refGuideActions"><button type="button" class="refPlay">▶ استمع من هنا</button><button type="button" class="refImitate">تدرّب على هذه الجملة ←</button></div><p class="refCaveat">هذه قياسات تقريبية لطبقة الصوت وحضور الصوت في كامل الملف. تصنيف المقام من المكتبة؛ المنحنى وحده لا يثبت المقام، وقد تتغير المقامات داخل التلاوة الطويلة.</p></div>';
+ card.innerHTML='<div class="refHead"><h3>استمع وتتبّع التلاوة كاملة</h3><p></p></div><div class="refGuideStatus" role="status">أحمّل مسار التسجيل…</div><div class="refChartBody" hidden><div class="refChartTitle"><strong>التسجيل كاملًا</strong><span class="refDuration"></span></div><div class="refPlot refOverview"></div><div class="refPlotLabels"><span>البداية</span><span>النهاية</span></div><div class="refChartTitle"><strong>تفصيل الجملة المختارة</strong><span class="refWindowTime"></span></div><div class="refPlot refZoom"></div><div class="refSegmentControls"><label>ابدأ من <input class="refPosition" type="range" min="0" step=".5"><span class="refPositionTime"></span></label><label>طول الجملة <select class="refLength"><option value="10">10 ثوانٍ</option><option value="15" selected>15 ثانية</option><option value="25">25 ثانية</option><option value="40">40 ثانية</option></select></label></div><p class="refExplain" role="status"></p><div class="refMaqamCue"><span>دليل الاستماع</span><strong></strong><p></p></div><div class="refGuideActions"><button type="button" class="refPlay"> استمع من هنا</button><button type="button" class="refImitate">تدرّب على هذه الجملة </button></div><p class="refCaveat">هذه قياسات تقريبية لطبقة الصوت وحضور الصوت في كامل الملف. تصنيف المقام من المكتبة؛ المنحنى وحده لا يثبت المقام، وقد تتغير المقامات داخل التلاوة الطويلة.</p></div>';
  card.querySelector('.refHead p').textContent=item.title+' · '+names[key];
  host.append(card);
  let data;
@@ -85,7 +85,7 @@ async function build(host,key,sample){
    el.querySelectorAll('.refCursor').forEach(node=>{node.setAttribute('x1',x);node.setAttribute('x2',x)});
    el.querySelector('.refPlayhead')?.setAttribute('cx',x);
   }
-  play.textContent=audio.paused?'▶ استمع من هنا':'Ⅱ إيقاف مؤقت';
+  play.textContent=audio.paused?' استمع من هنا':'Ⅱ إيقاف مؤقت';
  }
  function draw(){
   start=clamp(start,0,Math.max(0,duration-2));
