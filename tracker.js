@@ -1,7 +1,7 @@
 'use strict';
 function direction6(delta,tol=46){
  const a=Math.abs(delta);
- return a<=tol?'✓ ممتاز، اثبت':(delta<0?'↑ اصعد':'↓ انزل')+(a<105?' قليلًا':a<240?' أكثر':' تدريجيًا');
+ return a<=tol?'ممتاز، اثبت':(delta<0?' اصعد':' انزل')+(a<105?' قليلًا':a<240?' أكثر':' تدريجيًا');
 }
 function tracker6(points,{fixed=false,speed=1,shift=null}={}){
  const first=points[0],end=points.at(-1);
