@@ -205,7 +205,7 @@ function report(r,done=false,manual=false){
   const clear=!!(r?.out?.length&&r.ml&&!r.weak&&!r.mixed&&!r.conflict);
   clarity.dataset.state=clear?'enough':'uncertain';
   $('clarityTitle21').textContent=clear?'كافٍ للتحليل · الأقرب '+modes[r.out[0].id].name:'غير محسوم';
-  $('clarityDetail21').textContent=clear?'النغمات الملتقطة تسمح بترجيح آلي. قارن البدائل الخمسة؛ هذه ليست شهادة مؤكدة بالمقام.':r?.mixed?'تغيّر الترجيح بين الجمل. اختر جزءًا واحدًا للمراجعة.':r?.conflict?'تعارضت أجزاء المقطع؛ جرّب جملة واحدة بصوت واضح.':r?.weak?'البدائل متقاربة. اقرأ جملة أطول مع قفلة واضحة.':r?.out?.length?'الأقرب '+modes[r.out[0].id].name+' من مقارنة فواصل تجريبية؛ يلزم صوت أوضح للتحقق.':(words[r?.why]||words.short);
+  $('clarityDetail21').textContent=clear?'النغمات الملتقطة تسمح بترجيح صوتي. قارن البدائل الخمسة؛ هذه ليست شهادة مؤكدة بالمقام.':r?.mixed?'تغيّر الترجيح بين الجمل. اختر جزءًا واحدًا للمراجعة.':r?.conflict?'تعارضت أجزاء المقطع؛ جرّب جملة واحدة بصوت واضح.':r?.weak?'البدائل متقاربة. اقرأ جملة أطول مع قفلة واضحة.':r?.out?.length?'الأقرب '+modes[r.out[0].id].name+' من مقارنة فواصل تجريبية؛ يلزم صوت أوضح للتحقق.':(words[r?.why]||words.short);
  }
  const locked=!!$('rootChoice').value;
  $('compare').hidden=!r?.out;
@@ -226,7 +226,7 @@ function report(r,done=false,manual=false){
    const tail=r.mixed?'تغيّر الترجيح بين الأجزاء. راجع كل جزء في الأسفل.':done?'هذا ترجيح من النغمات الملتقطة. قد يتغيّر مع جملة أخرى.':'تابع حتى نهاية الجملة للحصول على ترجيح المقطع كاملًا.';
    const msg=r.weak?'الترجيح ضعيف. أقرب احتمال آخر هو '+b+'. '+(done?'جرّب جملة أطول بصوت منفرد.':'أكمل جملتك حتى الوقف.'):tail;
    setHeadline(subject,r.mixed?'تغيّر الترجيح بين الأجزاء':r.conflict?'الترجيح غير مستقر':r.weak?'المقام غير محسوم':'الأقرب إلى '+a,r.mixed?'راجع الأجزاء منفردة. اختلاف الترجيحات لا يثبت انتقالًا مقاميًا.':r.conflict?'اختلفت المقاطع المتداخلة. راجع الجملة والقرار قبل اعتماد النتيجة.':r.weak?'تتقارب الاحتمالات. استمع للخيارات وجرّب جملة أطول تنتهي بوقفة واضحة.':msg);
-   $('quality').textContent=r.weak?'ترجيح ضعيف':'تقدير آلي';
+   $('quality').textContent=r.weak?'ترجيح ضعيف':'ترجيح صوتي';
 
   }else{
    $('quality').textContent='مقارنة الفواصل';
@@ -238,7 +238,7 @@ function report(r,done=false,manual=false){
   }
  }else if(done){
   $('quality').textContent='غير محسوم';
-  setHeadline(subject,locked?'الفواصل غير حاسمة':'لم يتّضح المقام',locked?'لم تتوافق الدرجات مع القرار المختار. عُد إلى الخيار التلقائي لاسترجاع نتيجة النموذج.':words[r?.why||'short']);
+  setHeadline(subject,locked?'الفواصل غير حاسمة':'لم يتّضح المقام',locked?'لم تتوافق الدرجات مع القرار المختار. عُد إلى الخيار التلقائي لاسترجاع نتيجة الكاشف.':words[r?.why||'short']);
  }else{
   const pause=live&&sessionTime-live.lastVoice>3;
   $('quality').textContent=pause?'بانتظار الصوت':'قيد القياس';
@@ -646,7 +646,7 @@ const MW='https://www.maqamworld.com/ar/maqam/';
 const refLink=ref=>MW+ref+'.php';
 const storeKey='maqam.learn.4';
 const label=i=>lessons[i].title;
-const doneSymbol='<span class="okDot" aria-label="اكتمل">✓</span>';
+const doneSymbol='<span class="okDot" aria-label="اكتمل">تم</span>';
 const inRange=i=>Number.isInteger(i)&&i>=0&&i<lessons.length;
 function blankProgress(){return {v:4,id:0,steps:Array(9).fill(0),cards:[],logs:[]}}
 function validProgress(o){
@@ -1005,7 +1005,7 @@ function answerEar(id){
  const opts=[...$('answers').children];
  for(const opt of opts){
   opt.disabled=true;const i=+opt.dataset.id;
-  if(i===answer){opt.classList.add('correct');opt.textContent='✓ '+label(i)}
+  if(i===answer){opt.classList.add('correct');opt.textContent='تم '+label(i)}
   else if(i===id){opt.classList.add('wrong');opt.textContent='× '+label(i)}
  }
  const alt=ok?+opts.find(b=>+b.dataset.id!==answer).dataset.id:id;
@@ -1040,7 +1040,7 @@ $('next').onclick=()=>quiz.total===5?recap():askEar();
 const motifs=[
  ['بياتي شوري','ركّز على الخامسة بعد الرابعة، ثم اسمع اتّساع القفزة إلى السادسة.',[0,150,300,500,600,900,1000,900,600,500,300,150,0]],
  ['الحسيني','كرّرنا الخامسة في مثال بياتي ثم عدنا إلى الرابعة.',[0,150,300,500,700,700,700,500,500,300,150,0]],
- ['المحيّر','نموذج للنزول من جواب البياتي إلى القرار.',[1200,1050,850,700,500,700,500,300,150,0]],
+ ['المحيّر','مثال للنزول من جواب البياتي إلى القرار.',[1200,1050,850,700,500,700,500,300,150,0]],
  ['حجازكار','تدرّج يربط الحجاز في الأسفل بالنكريز من الرابعة.',[0,100,400,500,700,800,1100,1200,1100,800,700,500,400,100,0],130.81],
  ['شدّ عربان','استمع إلى تمرين حجازكار من صول. هذا تمرين على نقل الطبقة.',[0,100,400,500,700,800,1100,1200,1100,800,700,500,400,100,0],196],
  ['شاهناز','استمع إلى تمرين حجازكار من ري. قارنه بمثال شدّ عربان.',[0,100,400,500,700,800,1100,1200,1100,800,700,500,400,100,0],146.83],
@@ -1081,7 +1081,7 @@ function miniLesson(i){
 function addMini(i){
  const [,description,notes,base=155]=miniLesson(i);
  const player=document.createElement('div');player.className='miniLesson';
- player.innerHTML='<b>تمرين سمعي قصير</b><p>'+description+'</p><div class="duet"><button class="solid">'+svg('play')+'<span>استمع</span></button><button class="outline">'+svg('play')+'<span>ببطء</span></button></div><small>مثال مولّد يوضّح الفكرة المذكورة فقط.</small>';
+ player.innerHTML='<b>تمرين سمعي قصير</b><p>'+description+'</p><div class="duet"><button class="solid">'+svg('play')+'<span>استمع</span></button><button class="outline">'+svg('play')+'<span>ببطء</span></button></div><small>نغمات توضيحية لفهم الفكرة المذكورة فقط.</small>';
  const buttons=player.querySelectorAll('button');
  buttons.forEach((b,k)=>b.onclick=()=>sound(b,notes,{base,beat:k?.6:.35}));
  const body=$('cardBody');body.insertBefore(player,body.querySelector('a'));
@@ -1116,7 +1116,7 @@ function showCard(i){
  $('cardName').textContent=n;
  const related=i<9?i:f===3?-1:f;
  const choices=randomOrder([truth,b,c]);
- $('cardBody').innerHTML='<div class="greenText">'+(f===3?'مقام مستقل وفق هذا الدليل':'عائلة '+families[f])+'</div><p>'+msg+'</p><a href="'+refLink(ref)+'" target="_blank" rel="noopener noreferrer">افتح مرجع المقام ↗</a>'+
+ $('cardBody').innerHTML='<div class="greenText">'+(f===3?'مقام مستقل وفق هذا الدليل':'عائلة '+families[f])+'</div><p>'+msg+'</p><a href="'+refLink(ref)+'" target="_blank" rel="noopener noreferrer">افتح مرجع المقام </a>'+
  (related<0?'':'<button class="textbtn" id="relatedLesson">'+svg('sound')+(i<9?'درس '+n:'تدرّب على أصل العائلة · '+label(f))+'</button>')+
  '<div class="cardCheck"><b>'+q+'</b><div>'+choices.map((x,k)=>'<button class="outline" data-option="'+k+'">'+x+'</button>').join('')+'</div><p id="cardReply" role="status"></p></div><button class="textbtn" id="nextCard">البطاقة التالية ‹</button>';
  addMini(i);
@@ -1144,7 +1144,7 @@ function openStats(){
  $('statsBody').innerHTML='<div class="metrics"><div><b>'+sumStages()+' / 27</b>خطوة</div><div><b>'+record.cards.length+' / '+atlas.length+'</b>بطاقة</div><div><b>'+(logs.length?correct+' / '+logs.length:'—')+'</b>إجابة صحيحة</div></div><p class="muted">تُحسب خطوة السماع بعد اكتمال الجملة، والمقارنة بعد سماع المثالين، والترديد بعد مطابقة الدرجات بالميكروفون. إحصاءات السمع تشمل آخر 200 إجابة.</p>'+
  '<table><thead><tr><th>الدرس</th><th>سمعت</th><th>قارنت</th><th>ردّدت</th><th>السمع</th></tr></thead><tbody>'+route.map(i=>{
   const attempts=logs.filter(([a])=>a===i);
-  return '<tr><td>'+label(i)+'</td>'+[1,2,4].map(b=>'<td>'+(record.steps[i]&b?'✓':'—')+'</td>').join('')+'<td dir="ltr">'+(attempts.length?attempts.filter(([a,b])=>a===b).length+' / '+attempts.length:'—')+'</td></tr>'
+  return '<tr><td>'+label(i)+'</td>'+[1,2,4].map(b=>'<td>'+(record.steps[i]&b?'تم':'—')+'</td>').join('')+'<td dir="ltr">'+(attempts.length?attempts.filter(([a,b])=>a===b).length+' / '+attempts.length:'—')+'</td></tr>'
  }).join('')+'</tbody></table>';
  const todo=route.find(i=>record.steps[i]!==7),btn=$('suggest');
  if(errors.length){
